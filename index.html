@@ -1728,27 +1728,29 @@ body.v3 .rcom .cmute{margin-top:8px}
 #labView #labV2 .v2Over{position:absolute;top:clamp(18px,1.8cqi,28px);right:var(--pad);display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:var(--accentText);font:700 14px/1 Manrope,system-ui,sans-serif;cursor:pointer}
 #labView #labV2 .v2Over svg{width:14px;height:14px}
 #labView #labV2 .v2Over:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-#labView #labV2 .v2Side>h2 span{display:block;font-size:clamp(44px,calc(100cqi/7.44),var(--cap,56px));line-height:.9} /* the line is 7.38 times its type size, so it fills the column on one line; below 44px it wraps */
+#labView #labV2 .v2Side>h2 span{display:block;font-size:clamp(36px,calc(100cqi/9.1),var(--cap,46px));line-height:.9} /* coach 2026-12-18: about 18% smaller (was up to 56px) */ /* the line is 7.38 times its type size, so it fills the column on one line; below 44px it wraps */
 #labView #labV2.hdr #labSit{display:block;margin:0}
 #labView #labV2.hdr #labSit .gAct{width:auto;min-width:0;margin:0;border:0}
 #labView #labV2.hdr #labSit .gDef{margin-top:4px;padding-top:0;border:0}
 #labView #labV2.hdr #labSit .gDef[hidden]{display:none}
 /* the three choice rows share one layout: label on the left, options on the right, wrapping as needed */
-#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact){display:grid;grid-template-columns:112px minmax(0,1fr);align-items:baseline;column-gap:12px;width:auto;min-width:0;margin:0;padding:0;border:0}
-#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.stp{display:block;padding:7px 0;line-height:1.35}
-#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-left:-10px}
+#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact){display:grid;grid-template-columns:140px minmax(0,1fr);align-items:baseline;column-gap:12px;width:auto;min-width:0;margin:0;padding:0;border:0}
+#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.stp{display:block;padding:7px 10px 7px 0;line-height:1.35}
+#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.stp,#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.stp *{font:500 12px/1.35 Manrope,system-ui,sans-serif!important;letter-spacing:0;text-transform:none;color:var(--mute);opacity:.85} /* decision labels: one column width, smaller and lighter than the responses (coach 2026-12-18) */
+#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact)>.row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin-left:-8px}
 #labView #labV2.hdr #labSit :is(.gX1,.gDef,.gOff,.gReact){border-top:1px solid rgba(17,17,17,.1);padding-top:3px;margin-top:3px}
-#labView #labV2.hdr #labSit .v2Path{display:block;width:auto;min-height:30px;margin:6px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--mute);font:500 13px/1.35 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+#labView #labV2.hdr #labSit .v2Path{display:flex;align-items:center;gap:6px;width:fit-content;min-height:30px;margin:6px 0 0 auto;padding:0;border:0;border-radius:0;background:none;color:var(--mute);font:500 13px/1.35 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}
+#labView #labV2.hdr #labSit .v2Path svg{flex:none;width:15px;height:15px} /* bottom right, with a small visibility icon (coach 2026-12-18) */
 #labView #labV2.hdr #labSit .v2Path:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 #labView #labV2.hdr #labSit .v2Path:disabled{opacity:.45;cursor:default;text-decoration:none}
 #labView #labV2.hdr #labSit :is(.gX1,.gOff,.gReact)>.stp{font:600 13px/1.35 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
 /* one treatment for every option: neutral ink, vermilion when selected */
-#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact) button{min-height:30px;padding:0 10px;border-radius:999px;background:none;color:var(--ink);font-weight:600;text-decoration:none}
+#labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact) button{min-height:28px;padding:0 8px;border-radius:999px;background:none;color:var(--ink);font-weight:600;text-decoration:none}
 #labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact) button:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 #labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact) button[aria-pressed=true]{background:var(--rOff);color:#fff;font-weight:700;text-decoration:none}
 #labView #labV2.hdr #labSit :is(.gAct,.gX1,.gDef,.gOff,.gReact) button[aria-pressed=true]::before{color:#fff}
 /* every animation choice carries the Initiating Action play icon: the same glyph, size and spacing; vermilion when selected */
-#labView #labV2.hdr :is(#labSit .gX1 button,#labSit .gDef button,#labSit .gOff button,#labSit .gReact button,#labSide .lReacts button,#labSide .lActs .an)::before{content:"\25B6\00A0";display:inline-block;width:auto;height:auto;margin:0;border-radius:0;background:none;vertical-align:baseline;font-size:14px}
+#labView #labV2.hdr :is(#labSit .gX1 button,#labSit .gDef button,#labSit .gOff button,#labSit .gReact button,#labSide .lReacts button,#labSide .lActs .an)::before{content:"\25B6\00A0";display:inline-block;width:auto;height:auto;margin:0;border-radius:0;background:none;vertical-align:baseline;font-size:11px}
 #labView #labV2.hdr #labSide .lReacts button.on::before{color:var(--rOff)}
 #labView #labV2.hdr #labSide .lActs .an{justify-content:flex-start;column-gap:0}
 #labView #labV2.hdr #labSide .lActs .tg{margin-left:auto;padding-left:12px}
@@ -1847,7 +1849,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 @container (max-width:900px){
   #labView #labV2 .v2Play,#labView #labV2 .v2Two,#labView #labV2 .v2Split,#labView #labV2 .v2Teach,#labView #labV2 .v2Rows .v2More,#labView #labV2 .v2Next .g{grid-template-columns:minmax(0,1fr)}
   #labView #labV2.hdr .labBar button{width:40px;min-height:40px}
-  #labView #labV2 .v2Side>h2{--cap:50px} /* in one column it stays below the page heading */
+  #labView #labV2 .v2Side>h2{--cap:41px} /* in one column it stays below the page heading */
   #labView :is(#labV2,.lxPage) .v2Play{display:block}#labView :is(#labV2,.lxPage) .v2Court{z-index:2;background:#F5F3EE;padding-right:var(--in)}#labView :is(#labV2,.lxPage) .v2Court .labCourtWrap{margin-inline:auto}#labView :is(#labV2,.lxPage) .v2Side{max-width:none;padding-inline:var(--pad)}
   #labView :is(#labV2,.lxPage) .v2Open .hCourt{width:110cqi;top:-14cqi} /* lessons 03-07 stack exactly as HDR does */
 }
@@ -2474,6 +2476,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 <span class="ngap nTeach"></span><span class="nh mono nTeach">Teach</span>
 <button data-route="resources" title="Coaching Resources"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="nt">Coaching Resources</span></button>
 <button data-route="team" title="My Team"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.9 3 2.9 3 5.6"/></svg></span><span class="nt">My Team</span><span class="nb">Preview</span></button>
+<button data-route="noblesville" title="Noblesville 7th West"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/></svg></span><span class="nt">Noblesville 7th West</span></button><!-- standalone page (coach 2026-12-18): header only; content to be decided -->
 <!-- internal development environment: the Lab lessons are now Basketball IQ lessons (2026-12-17); the route stays --><span class="ngap navRetired"></span><span class="nh mono navRetired">Development</span>
 <button data-route="lab" class="navRetired" title="Instructional Lab (experimental)"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2v6a2 2 0 0 0 .2 1l5.6 10a2 2 0 0 1-1.8 3H6a2 2 0 0 1-1.8-3L9.8 9a2 2 0 0 0 .2-1V2M6.5 15h11M8.5 2h7"/></svg></span><span class="nt">Instructional Lab</span></button>
 <p class="nfoot">Saved in this browser only. No accounts or sync.</p><button type="button" class="nbuild" id="navBuild" title="Copy build information"></button></nav>
@@ -2616,6 +2619,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 <section class="page" id="plannerView" hidden></section>
 <section class="page" id="resourcesView" hidden></section>
 <section class="page" id="teamView" hidden></section>
+<section class="page" id="noblesvilleView" hidden></section>
 <!-- ===================== INSTRUCTIONAL LAB — MARKUP (experimental page) ===================== -->
 <section class="page" id="labView" hidden>
  <div class="hdr" id="labV2" hidden></div><!-- Help Defender Reads V2: built by v2Build -->
@@ -4617,6 +4621,7 @@ RENDER.playbook=()=>{const pg=head($('#playbookView'),'Create / My Playbook','My
 
 /* ---- Coaching Resources: canonical action and principle definitions ---- */
 const BALL_ACTS=['finish','interiorPass','kickOut','pitchBack','maintainDribble'];
+RENDER.noblesville=()=>{head($('#noblesvilleView'),'Workspace','Noblesville 7th West')}; /* standalone page: header only for now (coach 2026-12-18) */
 RENDER.resources=(o)=>{const pg=head($('#resourcesView'),'Teach / Coaching Resources','Coaching resources','Reusable offensive actions and principles from the Basketball IQ library. The same definitions supply the lesson commentary.');
   const acts=sceneActions(),A=RL.actions||{},keys=Object.keys(A);
   const groups=[['Off-ball actions',keys.filter(k=>!A[k].potential&&!BALL_ACTS.includes(k))],['Ball-handler actions',keys.filter(k=>!A[k].potential&&BALL_ACTS.includes(k))],['Potential containment actions',keys.filter(k=>A[k].potential&&coachReady('action',A[k]))]];
@@ -5416,10 +5421,11 @@ const v2U=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return [x/l
 function v2DefAt(c,T,n){const st=stateAt(c,T),f=st.ph&&st.ph.defFrom[n],t=st.ph&&st.ph.defTo[n],d=f&&t?null:defense(st.pos,st.ball,c.play.defense);return lerp(f||d[n],t||d[n],st.e)}
 function v2SdGeo(j){if(LAB_X!==LAB_V2||j==null||j<0)return null;const R=labRead(j),T=R.T-1e-6,st=stateAt(R.c,T),x4=v2DefAt(R.c,T,4),p3=st.pos[3],p4=st.pos[4],ball=[st.ball.x,st.ball.y];
   const u=v2U(x4,V2_SD_CATCH),spot=[x4[0]+u[0]*3.05,x4[1]+u[1]*3.05];
-  if(v2D(x4,p4)>12||spot[0]>-8.5||v2D(spot,p4)<5)return null;
+  const commit=labLooks()[j]&&labLooks()[j].label===V2_NAME.commit; /* Commit to Help: X4 has sunk toward the lane, about 12.4 ft from 4 */
+  if(v2D(x4,p4)>(commit?13:12)||spot[0]>-8.5||v2D(spot,p4)<5)return null;
   const b=v2U(spot,ball),bk=v2U([0,0],[u[0]+b[0],u[1]+b[1]]),k=Math.min(4,v2D(p3,spot)/2),cp=[spot[0]+bk[0]*k,spot[1]+bk[1]*k],
     bez=s=>[0,1].map(i=>(1-s)*(1-s)*p3[i]+2*(1-s)*s*cp[i]+s*s*spot[i]),path=[.34,.67].map(bez).concat([spot]),
-    x3=v2DefAt(R.c,T,3),x3end=[spot[0]+b[0]*3.4,spot[1]+b[1]*3.4],len=path.reduce((s,q,i)=>s+v2D(i?path[i-1]:p3,q),0);
+    x3=v2DefAt(R.c,T,3),x3end=commit?x3:[spot[0]+b[0]*3.4,spot[1]+b[1]*3.4],len=path.reduce((s,q,i)=>s+v2D(i?path[i-1]:p3,q),0);
 
   
   /* coach sketch 2026-12-17: 4 V-cuts in along the baseline (4.2 ft toward the basket, under X4's line) to set up X4, plants, then comes
@@ -5437,11 +5443,11 @@ function v2SdGeo(j){if(LAB_X!==LAB_V2||j==null||j<0)return null;const R=labRead(
     cu=v2U(ex,V2_SD_CATCH),hip=k=>[V2_SD_CATCH[0]-cu[0]*k+pd[0]*0,V2_SD_CATCH[1]-cu[1]*k],
     trail=[ring(-110),ring(-60),ring(-15),[ex[0]+bo[0]*-.6,ex[1]+bo[1]*-.6],hip(3.4)],
     chase=[ring(-110),ring(-60),ring(-15),[ex[0]+bo[0]*-.6,ex[1]+bo[1]*-.6],hip(3)];
-  return {spot,back:bk,path,x4,x3,x3end,p3,p4,vcut,plant,cut,trail,chase,dur:Math.max(1.1,+(len/9.5).toFixed(2)),
-    track:[.25,.5,.75].map(s=>{const q=bez(s),o0=[x3[0]-p3[0],x3[1]-p3[1]],o1=[x3end[0]-spot[0],x3end[1]-spot[1]];return [q[0]+o0[0]+(o1[0]-o0[0])*s,q[1]+o0[1]+(o1[1]-o0[1])*s]}).concat([x3end])}}
+  return {commit,spot,back:bk,path,x4,x3,x3end,p3,p4,vcut,plant,cut,trail,chase,dur:Math.max(1.1,+(len/9.5).toFixed(2)),
+    track:commit?[x3,x3,x3,x3]:[.25,.5,.75].map(s=>{const q=bez(s),o0=[x3[0]-p3[0],x3[1]-p3[1]],o1=[x3end[0]-spot[0],x3end[1]-spot[1]];return [q[0]+o0[0]+(o1[0]-o0[0])*s,q[1]+o0[1]+(o1[1]-o0[1])*s]}).concat([x3end])}}
 /* the set, from that geometry: 3 screens with X3 going with 3; then 3 is stationary and 4 V-cuts, X4 holding where the screen meets X4 */
 function v2SdSet(g){const v=v2U(g.x4,g.p4);return [
-  {dur:g.dur,note:'3 cuts down to X4 and screens X4\'s high side, across the line X4 needs to chase 4. X3 goes with 3, a step off on the ball side, seeing 3 and the ball.',moves:[{p:3,t:'screen',path:g.path,back:g.back},{p:4,t:'cut',delay:.45,path:[g.vcut]}],defs:{3:g.x3end,4:g.x4},ldp:{3:{path:g.track}}},
+  {dur:g.dur,note:g.commit?'3 cuts down to X4 and screens X4\'s high side, across the line X4 needs to chase 4. X3 is committed to the ball, so nobody goes with 3.':'3 cuts down to X4 and screens X4\'s high side, across the line X4 needs to chase 4. X3 goes with 3, a step off on the ball side, seeing 3 and the ball.',moves:[{p:3,t:'screen',path:g.path,back:g.back},{p:4,t:'cut',delay:.45,path:[g.vcut]}],defs:{3:g.x3end,4:g.x4},ldp:{3:{path:g.track}}},
   {dur:.6,note:'3 is set: feet wide, stationary, legal. 4 plants off the V-cut and changes direction to use the screen.',moves:[{p:4,t:'cut',sharp:true,path:[g.plant]}],defs:{4:[g.x4[0]+v[0]*.25,g.x4[1]+v[1]*.25]}}]}
 /* the authored reactions after the set move with the screen: points near the authored screen shift with it, fading out by 11 ft, so
    4 still comes off 3's outside shoulder and X4 still goes over the top or trails around 3. Spots far from the screen are unchanged. */
@@ -5451,7 +5457,8 @@ function v2SdWarp(ph,g){const d=[g.spot[0]-LAB_SD_SPOT[0],g.spot[1]-LAB_SD_SPOT[
 const v2SdHasSet=seq=>!!(seq[0]&&seq[0].moves&&seq[0].moves.some(m=>m.p===3&&m.t==='screen'));
 function v2SdSeq(seq,g,both){const rest=(v2SdHasSet(seq)?seq.slice(2):seq).map(ph=>v2SdWarp(ph,g));let done=!v2SdHasSet(seq);
   const fix=rest.map(ph=>{if(done||!ph.moves||!ph.moves.some(m=>m.p===4&&m.t==='cut'))return ph;done=true;const l4=ph.ldp&&ph.ldp[4];return {...ph,moves:ph.moves.map(m=>m.p===4&&m.t==='cut'?{...m,path:g.cut,sharp:false}:m),...(l4&&l4.times?{ldp:{...ph.ldp,4:{...l4,path:g.trail,times:[.5,.64,.77,.89,1]}},defs:{...ph.defs,4:g.trail[g.trail.length-1]}}:l4&&both?{ldp:{...ph.ldp,4:{path:g.chase,times:[.4,.55,.69,.83,1]}},defs:{...ph.defs,4:g.chase[g.chase.length-1]}}:{})}}); /* both: X4 goes around 3's shoulder behind 4, never under the screen */ /* 4 comes tighter, so X4 is held by 3 a beat longer before trailing */
-  return v2SdHasSet(seq)?v2SdSet(g).concat(fix):fix}
+  const out=v2SdHasSet(seq)?v2SdSet(g).concat(fix):fix;
+  return g.commit?out.map(ph=>{const q={...ph,defs:{...(ph.defs||{}),3:g.x3}};if(q.ldp&&q.ldp[3]){const {3:_,...l}=q.ldp;q.ldp=l}return q}):out} /* Commit to Help: X3 holds its help on the ball throughout */
 function labSetSeq(){const a=labAct();if(!a||a.key!=='screenDown')return null;const p=labPlay(),r=labReacts(a).filter(y=>y.demo).map(y=>labResolve(y.demo)).find(q=>q&&q.look===LAB.look);if(!r)return null;
   if(r.lab){const ph=labPhases(flatten(p,[r.look]).phases,r.look),g=v2SdGeo(LAB.look);if(LAB_X===LAB_V2&&!g)return null;const set=g?v2SdSet(g):LAB_SD_COMMON,src=ph.concat(set);return {c:labLdp(compile({...p,phases:src}),src),T0:ph.length,key:g?'v2sd':labSetKey(LAB_SD_COMMON[0])}}
   const k=labCompile(r.ch),T0=k.f.points[1].at;return {c:k.c,T0,key:labSetKey(k.f.phases[T0])}}
@@ -5878,12 +5885,12 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
        {...STU.phases[0],dur:1,note:'X3 stunts at the ball to slow the drive, keeping 3 in view. The pass to 3 is open only for a moment.',defs:{1:[4.8,19.2],3:[-4,19.8],4:[-9.6,7.4]},vis:{help:3,lane:3,notes:[{t:'Stunt',def:3,dx:-1,dy:-2.4,tone:'def'}]}},
        {...STU.phases[1],dur:1.3,note:'X1 gets back in front and contains the drive at the nail. X3 recovers to 3.',defs:{1:[.6,15.7],3:[-13.8,19.8],4:X4},vis:{help:3,notes:[{t:'Recovers',def:3,dx:-1,dy:-2.4,tone:'def'},{t:'Back in front',def:1,dx:-1,dy:-2.2,tone:'def'}]}}],
      decision:dec([R3_POT.lift,R3_POT.screen,R3_POT.hold],[ms(STU.oc,STU.phases.slice(2)),lift])},
-    {label:N.commit,short:'Commit to Help',init:'mid',lab:true,desc:'X1 cannot stop the drive. X3 is in position and commits to the ball.',opts:['maintainSpacing','lift'],
+    {label:N.commit,short:'Commit to Help',init:'mid',lab:true,desc:'X1 cannot stop the drive. X3 is in position and commits to the ball.',opts:['maintainSpacing','screenDown','lift'], /* Screen Down added (coach 2026-12-18) */
      teach:{...T.A,name:'Commit to Help',observe:'X1 is beaten and cannot stop the drive. X3 is in position, so X3 leaves 3 and commits to the ball. X4 stays low, X5 stays with 5 and X2 drops toward the drive.',
-       understand:'X3 cannot stop the ball and guard 3 at the same time. Because 3 stayed wide, X3 has a long way back. The same defenders can still take the pass away, so 1 reads the window before throwing it. If 3 is already available for a pass, maintaining spacing may be the most advantageous response. Lift only to improve an existing passing angle or spacing relationship, not simply because X3 moved.'},
+       understand:'X3 cannot stop the ball and guard 3 at the same time. Because 3 stayed wide, X3 has a long way back. The same defenders can still take the pass away, so 1 reads the window before throwing it. This help is necessary: X1 cannot stop the ball. Maintaining spacing may present an immediate scoring opportunity: if 3 is already available, the pass is there and the closeout is long. Screening down can instead create an advantage for a teammate: with X3 on the ball, X4 has to handle the screen alone. Neither is automatically right; read the passing window and the help. Lift only to improve an existing passing angle or spacing relationship, not simply because X3 moved.'},
      phases:[lead([9.4,24.8],'1 attacks the middle and beats X1. 2 fills behind the drive. X3 reads that X1 cannot recover.'),
        {...COM.phases[0],note:'1 gets into the lane with X1 trailing. X3 commits to stop the ball. X4 stays low and X2 drops toward the drive. 3 holds the wing, reading.',defs:{...COM.phases[0].defs,1:[4.9,17.6],2:[13.4,15.2],4:[-9,7.8]},vis:{help:3,notes:[out('Help commits')]}}],
-     decision:dec([R3_POT.lift,R3_POT.hold],[ms(COM.oc,kick),liftC])},
+     decision:dec([R3_POT.lift,R3_POT.screen,R3_POT.hold],[ms(COM.oc,kick),liftC])},
     {label:N.per,short:'Maintain Positioning',init:'perim',base:true,lab:true,desc:'X3 adjusts to the ball and 3, without helping or denying.',opts:['dho','maintainSpacing','screenDown'],
      teach:{...LAB_TOWARD.teach,name:'Maintain Positioning',observe:'1 dribbles across the top toward 3 with X1 in front. 3 is now one pass away, so X3 moves closer to 3 but stays in the gap, off the passing lane.',
        understand:'X3 has not given anything away. The pass to 3 is available, but X3 can close out to it. 1 can also bring the ball to 3. Keep reading whether X3 stays in the gap or steps into the passing lane.'},
@@ -5899,7 +5906,7 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
        {dur:1.2,note:'The pass to 3 is denied. 1 moves it to 2 and X2 closes out. 3 keeps the weak side spread.',pass:[1,2],defs:{2:[14.4,21.2],3:[-13.2,19.8]}}])])},
     /* an execution breakdown, not a response to choose: X3 leaves 3 although X1 has the ball. The kick-out is the authored one */
     {label:N.extra,init:'mid',lab:true,bad:true,desc:'X3 leaves 3 to help on a drive X1 already contains.',opts:['maintainSpacing'],
-     teach:{...T.A,name:'Unnecessary help',observe:'X1 is in front of the ball and contains the drive, but X3 leaves 3 to help anyway. There was no threat that needed a second defender.',understand:'X3 gave up 3 without stopping anything. 3 does not need to move: holding the wing keeps the pass available and the closeout long.'},
+     teach:{...T.A,name:'Unnecessary help',observe:'X1 is in front of the ball and contains the drive, but X3 leaves 3 to help anyway. There was no threat that needed a second defender.',understand:'This is unnecessary help. When X1 is beaten, committing to the ball is necessary help; here X1 has the drive contained, so X3 gave up 3 without stopping anything. 3 does not need to move: holding the wing keeps the pass available and the closeout long.'},
      phases:[{...R3_CUTOFF,note:'1 drives to the nail. 2 lifts behind the drive. X1 contains it, but X3 leaves 3 to help.',defs:{...R3_CUTOFF.defs,3:[-4.8,17.2],4:X4},vis:{help:3,notes:[out('Leaves 3'),outlet]}}],decision:dec([R3_POT.hold],[ms({...COM.oc,if:'IF X3 helps when X1 has the ball…',result:'X3 helped on a drive X1 already had. Because 3 stayed wide, 1 passes to 3 and X3 has a long closeout.'},kick)])},
     /* X1 is beaten and X4 commits (coach brief 2026-12-17, Foundations: Containment, Help & Recovery, Rotations). The drive gets deeper than
        X3's help: X4 steps up from the weak side and stops the ball outside the restricted area, X1 chases to recover, X3 splits 3 and 4 while
@@ -5914,12 +5921,20 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
      decision:dec([],[])}];
   /* which options fit each response, and the reactions shown from it */
   const A=k=>LAB_ACTIONS.find(a=>a.key===k),sd=A('screenDown'),bk=A('backdoor'),x2=ph=>ph.defs&&ph.defs[2]?{...ph,defs:{...ph.defs,2:[14.4,21.2]}}:ph,mdl=sd.sitReactions['Sinking into help: middle drive'];
-  Object.assign(LAB_SITS,{[N.mid]:['screenDown','maintainSpacing'],[N.stunt]:['maintainSpacing','screenDown'],[N.commit]:['maintainSpacing'],[N.per]:['dho','maintainSpacing'],[N.deny]:['backdoor','dho'],[N.extra]:['maintainSpacing']});
+  Object.assign(LAB_SITS,{[N.mid]:['screenDown','maintainSpacing'],[N.stunt]:['maintainSpacing','screenDown'],[N.commit]:['maintainSpacing','screenDown'],[N.per]:['dho','maintainSpacing'],[N.deny]:['backdoor','dho'],[N.extra]:['maintainSpacing']});
   LAB_DEMOS.v2Trail=LAB_DEMOS.sdTrail.map((ph,i)=>i?ph:{...ph,note:LAB_SD_COMMON[0].note+' X3 sees 3 leave the wing and goes with 3, keeping the ball in view.'});LAB_DEMOS.v2Switch=LAB_DEMOS.sdSwitch.map(x2);LAB_DEMOS.v2Recover=LAB_DEMOS.sdRecover.map(x2);
   const mid=mdl.map((r,i)=>i===1?{...r,adv:'3, the screener, is the open player: space to the corner for a shot.',branches:r.branches.slice(0,1)}:r), /* X1 has contained the ball, so X1 is in the line of a pass to the rim */
     per=mdl.map((r,i)=>i===1?sd.reactions[1]:{...r,demo:{lab:['v2Trail',,'v2Switch','v2Recover'][i]}}); /* from the top X3 is in the line of the skip to the corner: explained, not shown */
   const trails=r=>r.name==='X4 caught or trails'?{...r,name:'X4 Trails'}:r.name==='Both defenders commit to 4'?{...r,name:'X4 Trails & X3 Helps'}:r; /* V2 name (coach brief 2026-12-17); V1 keeps its approved label */
-  [N.mid,N.stunt].forEach(n=>sd.sitReactions[n]=mid.map(trails));[N.per,N.deny].forEach(n=>sd.sitReactions[n]=per.map(trails));
+  [N.mid,N.stunt].forEach(n=>sd.sitReactions[n]=mid.map(trails));
+  /* Commit to Help (coach 2026-12-18): X3 is on the ball, so nobody goes with 3. The dynamic screen and X4's trail or over-the-top route are the existing ones; X3 holds its help */
+  const tr=LAB_DEMOS.sdTrail,nox3=ph=>{if(!ph.ldp||!ph.ldp[3])return ph;const {3:_,...l}=ph.ldp;return {...ph,ldp:l}};
+  LAB_DEMOS.v2cTrail=[tr[0],tr[1],tr[2],{...nox3(tr[3]),note:'The window is open: X4 is trailing and X3 is still committed to the ball. 1 passes to 4. 3 releases to the corner.'},tr[4]];
+  LAB_DEMOS.v2cOver=[...LAB_SD_COMMON,
+    {dur:1.5,note:'4 comes off hard. X4 fights over the top and stays attached to 4. X3 is still committed to the ball, so nobody is with 3.',moves:[LAB_SD_CUT],ldp:{4:{path:[...LAB_SD_OVER,[-17.0,16.6]],delay:.1}},defs:{4:[-16.8,16.4]}},
+    {dur:1.3,note:'3, the screener, re-spaces to the corner. 1 kicks it out to 3 before X3 can recover.',pass:[1,3],moves:[{p:3,t:'cut',path:[[-20.0,6.4],[-21.4,3.6]]}]}];
+  sd.sitReactions[N.commit]=[{name:'X4 Trails',read:'X4 is late getting around the screen.',adv:'4 has separation and receives the ball for a shot: X4 was held up by the screen, and X3 is still on the ball.',who:4,demo:{lab:'v2cTrail'}},
+    {name:'X4 Goes Over',read:'X4 fights over the screen and stays with 4.',adv:'X3 is still committed to the ball, so 3, the screener, is open: 3 re-spaces to the corner for the kick-out.',who:3,demo:{lab:'v2cOver'}}];[N.per,N.deny].forEach(n=>sd.sitReactions[n]=per.map(trails));
   bk.sitReactions={[N.deny]:bk.reactions.map(r=>{const o=['Lane open','Corner help','Both denied'].find(l=>r.demo.out===l),{demo,more,...q}=r;return o?{...q,demo:{look:N.deny,opt:'Backdoor',out:o}}:q})};
   /* Shared decision point (coach brief 2026-12-17). Each initiating action plays its opening and pauses before X3 has to act; every response
      continues from that one state. The opening is the first part of the authored drive or dribble (same path), with X1 in front, 2's authored
@@ -5987,7 +6002,7 @@ function v2Offense(g){g.querySelectorAll('.gOff,.gReact,.v2Path').forEach(n=>n.r
   /* the defense's reactions to 3's option, moved here from the side panel (same buttons and behaviour); shown once they are available */
   const a=labAct(),rs=a&&!(D&&D.setup&&!D.paused)?labReacts(a):[];
   if(rs.length){const rr=row('gReact',a.key==='screenDown'?'How does the defense react?':a.head||'How the defense reacts');rs.forEach((y,i)=>{const b=mk('button',null,y.name);b.type='button';b.setAttribute('aria-pressed',LAB.react===i);b.onclick=()=>labPickReact(i);rr.append(b)})}
-  const hid=ready&&LAB.hide===LAB.look,h=mk('button','v2Path',hid?'Show the paths':'Hide the paths');h.type='button';h.disabled=!ready||!!LAB.act;h.setAttribute('aria-pressed',hid);h.onclick=()=>{LAB.hide=LAB.hide===LAB.look?null:LAB.look;labPaint();labSide()};g.append(h)}
+  const hid=ready&&LAB.hide===LAB.look,h=mk('button','v2Path');h.innerHTML=(hid?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.3"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>')+(hid?'Show the paths':'Hide the paths');h.type='button';h.disabled=!ready||!!LAB.act;h.setAttribute('aria-pressed',hid);h.onclick=()=>{LAB.hide=LAB.hide===LAB.look?null:LAB.look;labPaint();labSide()};g.append(h)}
 const v2Base=()=>{const I=labInitOf(LAB.look);return labLooks().findIndex(L=>L.init===(I===LAB_AWAY?'mid':I.key)&&L.base)};
 /* an option shows from its read: chosen before any response, it is shown from the base response (Stays with 3 on the drive), which is then marked as X3's response */
 function v2Act(k){if(LAB.act===k)return labAll();if(V2SEL===null){const mid=labInitOf(LAB.look).key==='mid';V2SEL=mid&&V2X1==='beat'?v2Mid().beat[0][0]:v2Base();if(mid&&!V2X1)V2X1='rec';LAB.look=V2SEL;LAB.start=false;LAB.sel=true}labStopDemo();LAB.act=k;LAB.react=null;LAB.reveal=false;if(labSet())return;labPaint();labSide()}

@@ -4,6 +4,34 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Help Defender Reads refinements; Noblesville 7th West page (pending review)
+
+**Decision panel (UI)**
+- "Read before you move." is about 18% smaller (up to 46px, was 56px).
+- Every decision row uses one 140px label column, so all responses start at the same point. Long labels wrap; they are never cut off.
+- Decision labels are smaller and lighter (12px, muted) than the selectable responses.
+- Play icons and pill padding are slightly smaller.
+- Unchanged: vermilion selected pills, unboxed unselected options and faint dividers.
+- "Hide the paths" sits at the bottom right with a small eye icon (struck through when the paths are hidden).
+- All decision stages stay visible.
+
+**Commit to Help (basketball)**
+- When X1 is beaten and X3 commits, the responses are Maintain Spacing, Screen Down and Lift. Nothing is preselected.
+- Screen Down reuses the dynamic screen geometry, 4's V-cut and X4's routes. X3 stays committed on the ball, so nobody goes with 3. X4 has sunk toward the lane in this read, so the screen geometry accepts X4 up to 13 ft from 4 here only (12 ft elsewhere).
+- Two reactions:
+  - **X4 Trails:** 4 is open at the wing.
+  - **X4 Goes Over:** 3, the screener, is open; 3 re-spaces to the corner for the kick-out.
+- Commentary: this help is necessary. Maintaining spacing may present an immediate scoring opportunity; screening down can create an advantage for a teammate. Neither is automatically right.
+- X1 recovers keeps Commit to Help. Its commentary now names it unnecessary help and contrasts it with the necessary help when X1 is beaten.
+- All other reads, options, reactions and animations are unchanged.
+
+**Noblesville 7th West**
+- A standalone page with a header only, at `#/noblesville`.
+- Last item in the sidebar, with a flag icon. Collapsed, it shows the icon only.
+- Direct address, refresh and back/forward work. The navigation is otherwise unchanged.
+
+The build identifier still shows "Local build" (deploy stamping on hold).
+
 ## 2026-12-18 — Five standalone offensive actions (pending review)
 
 - **New Offensive Actions, beside Zoom and Pistol** (Basketball IQ → Actions, and the lesson selector): Baseline Drive — Pitch Back; Baseline Drift — Extra Pass; Pass — Screen Away; Pass — Screen Away & Slip; DHO — Penetration & Continuity. Each uses the existing lesson page, court, players, pathways and Play/Restart controls, and adds Copy animation beside Restart.
