@@ -4,6 +4,21 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Positioning Lab (development only; pending review)
+
+- New page "Positioning Lab" (`#/poslab`) at the bottom of the side navigation under a Development label, behind `POSLAB_ON`. Setting it to false hides the nav item and sends the route to the Overview.
+- One large graphite half court, using the shared Foundations court, markers and typography, with compact controls:
+  - Five-out and Four-out, one-in alignments; drag offensive players; give the ball to any player.
+  - Select a defender on the court or from the buttons; adjust its help setting, distance and depth; Use defaults; reference lines toggle.
+  - The selected defender's values and constraints, plus a table for all five.
+  - Reset, and Copy coordinates (JSON of the alignment, ball, offense, defense and settings).
+- Defenders come only from `defTeam`/`defPlace`. State is in memory only and nothing is saved. The page is structured (state → solve → paint) for later phases, which are not built.
+- Calibration fixes to the positioning model found in the lab:
+  - Slot to slot (about 19 ft) counts as one pass.
+  - A post player's defender may be in the paint and gets a tight auto default (15%, 1.2 ft).
+  - On-ball coordinates are rounded.
+- No lessons, animations or other pages changed.
+
 ## 2026-12-18 — Zoom: 1 lifts with 2's penetration; Dynamic Offensive Positioning Standard recorded (pending review)
 
 - Zoom: after the pin-down, 1 lifts out of the screen as 2 turns the corner, to the right wing at the drive's free-throw-line depth (20.2, 16.8). That puts 1 outside the arc, with a flat pitch-back about 21 ft from 2's last spot. 1 stays at least 9.7 ft from 2 and 7.1 ft from 5. The phase note and the lesson's How it works list mention the lift.
