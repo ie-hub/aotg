@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Navigation: DEV tag removed from Foundations (pending review)
+
+- The Foundations nav item no longer shows the "Dev" tag, and its tooltip now reads just "Foundations".
+
 ## 2026-12-18 — Movement & Execution: Corner-to-Wing Flare added (pending review)
 
 - New animation and drill record, Corner-to-Wing Flare (`aotg_corner-wing-flare`, `MPW_PLAY`), fourth in Movement & Execution. It is built on the Screen Down base: same alignment, drive from the opposite slot, two-foot stop, controls, passing and staggered shots.
