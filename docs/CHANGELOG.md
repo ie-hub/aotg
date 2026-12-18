@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Push/Pull: Maintain / Unnecessary Movement diagrams removed (pending review)
+
+- Visualizing Push, Pull and Maintain now holds only the Read the Defender court and its commentary. The C · Maintain and C · Unnecessary Movement pair is no longer shown; its scenes and text (`keep`, `drift`, `vis.c1`, `vis.c2`) stay in the code.
+
 ## 2026-12-18 — Push/Pull: Read the Defender court, With the Action callout, two removals (pending review)
 
 - Visualizing Push, Pull and Maintain: the A · Push and B · Pull diagrams are combined into one graphite court ("Read the Defender", scene `ppRead`) with compact commentary beside it on desktop and below it on mobile.
