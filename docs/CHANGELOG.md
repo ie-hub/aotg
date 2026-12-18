@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Build label hidden
+
+- The "Local build" label at the bottom of the nav is no longer shown, at any width or with the nav collapsed. The element and its build-stamp script stay, hidden, so it can be shown again.
+
 ## 2026-12-18 — Approach page: title and closing statement
 
 - The closing statement on the Approach (Philosophy) page now reads: "Art of the Game is a resource for exploring basketball’s concepts, connections and possibilities, with the freedom to apply them in ways that fit your own coaching philosophy." It replaces "The goal is not to tell you how to play basketball. It is to help you see the game differently."

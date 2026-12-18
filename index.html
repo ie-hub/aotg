@@ -325,6 +325,7 @@ body.navCollapsed #shell{--navw:65px}
 /* build identifier (2026-12-18): the deployed commit and time, for telling a code issue from a stale deployment or cached page; copies on click */
 #appnav button.nbuild{display:block;flex:none;margin:auto 0 0;min-height:0;width:auto;padding:14px 20px 0;border:0;background:none;text-align:left;font:400 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.03em;color:var(--nvMute);opacity:.7;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-sizing:border-box}
 #appnav button.nbuild:hover,#appnav button.nbuild:focus-visible{background:none;color:var(--nvMute);opacity:1}
+#appnav button.nbuild[hidden]{display:none!important} /* build label hidden (coach 2026-12-18); the element and its script stay */
 body.navCollapsed #appnav .nt,body.navCollapsed #appnav .nb,body.navCollapsed #appnav .nh,body.navCollapsed #appnav .nfoot,body.navCollapsed #appnav button.nbuild{display:none}
 body.navCollapsed #appnav button{justify-content:center;padding:0}
 #content{min-height:0;overflow:auto;display:flex;flex-direction:column;outline:none}
@@ -2553,7 +2554,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 <button data-route="noblesville" title="Noblesville 7th West"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/></svg></span><span class="nt">Noblesville 7th West</span></button><!-- standalone page (coach 2026-12-18): header only; content to be decided -->
 <!-- internal development environment: the Lab lessons are now Basketball IQ lessons (2026-12-17); the route stays --><span class="ngap navRetired"></span><span class="nh mono navRetired">Development</span>
 <button data-route="lab" class="navRetired" title="Instructional Lab (experimental)"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2v6a2 2 0 0 0 .2 1l5.6 10a2 2 0 0 1-1.8 3H6a2 2 0 0 1-1.8-3L9.8 9a2 2 0 0 0 .2-1V2M6.5 15h11M8.5 2h7"/></svg></span><span class="nt">Instructional Lab</span></button>
-<p class="nfoot">Saved in this browser only. No accounts or sync.</p><button type="button" class="nbuild" id="navBuild" title="Copy build information"></button></nav>
+<p class="nfoot">Saved in this browser only. No accounts or sync.</p><button type="button" class="nbuild" id="navBuild" title="Copy build information" hidden></button></nav>
 <div id="navScrim"></div><div id="lessonScrim" hidden></div>
 <div id="content" tabindex="-1">
 <!-- ===================== ART OF THE GAME — MARKUP (opening page; working brand, no global rename) ===================== -->
