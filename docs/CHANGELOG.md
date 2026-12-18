@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Court positioning registry, Phase 1
+
+- **New single source of truth:** `AOTG_COURT` in `index.html` (between the "AOTG COURT REGISTRY" markers, just after the positioning engine is set up). It holds court geometry; 14 named positions (top, slot, wing, corner, block, mid-post, elbow, high post, nail, short corner) and variations (high wing, low wing, deep corner, dunker spot); the five-out and four-out, one-in alignment templates; the offensive movement standards; the defensive principles (it points to the positioning engine, v1.1.0, which stays the authority); references to the shared scenarios (Zoom, Pistol, High Entry, Snap); and a list of known legacy divergences.
+- **Offsets and custom alignments:** `pos(id, side, [dx,dy])` and `align(template, overrides)`, where an override is a raw spot or a named spot with an offset.
+- **Floor Spacing:** a new section, Court Positioning & Terminology, with three diagrams drawn only from the registry: Perimeter Positions, Interior Positions and the Complete Court Reference. It is labelled provisional for coach review.
+- **Not migrated:** no existing play, scene or legacy constant (NAIL, R3, FIVE_OUT, each play's starting spots) was changed. They are listed in `AOTG_COURT.legacy` for review in Phases 2 to 5 (on the roadmap).
+- **Validated:** every perimeter spot sits outside the arc and every interior spot inside it; the five-out template matches `FIVE_OUT` exactly; overrides resolve as expected. The diagrams were checked at 1440 px and 390 px, with no console errors, and the other Floor Spacing figures and lessons still render.
+- **Limitation:** position names, spots and label placements are a draft until the coach approves them.
+
 ## 2026-12-18 — Approach closing statement shortened
 
 - The Approach page's closing statement now reads "Art of the Game is a resource for exploring basketball’s concepts, connections and possibilities." The clause ", with the freedom to apply them in ways that fit your own coaching philosophy" is removed.

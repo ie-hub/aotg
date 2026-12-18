@@ -203,6 +203,16 @@ These are instructional formats, not separate software systems.
 
 - **HDR V2 screen down, future defensive response: X4 Goes Under** (coach brief 2026-12-17, not built). X4 goes under 3's screen instead of trailing, which opens a potential flare for 4. Retained for a later brief, with the curl and flare branches.
 
+## Court positioning registry: phased migration (approved 2026-12-18)
+
+The single source of truth is `AOTG_COURT` (see Development Standard §4). Inconsistencies are fixed by migrating one area at a time, not by correcting coordinates piecemeal across the site. Legacy constants are not replaced globally until their dependencies have been reviewed. Intentional offsets and custom alignments stay available where the basketball situation calls for them.
+
+1. **Phase 1, done 2026-12-18 (awaiting visual approval):** the registry, and the three Court Positioning & Terminology diagrams in Floor Spacing.
+2. **Phase 2, Foundations:** review each Foundations figure's spots against the registry. Move the ones that should match and record the intentional offsets.
+3. **Phase 3, Offensive Activation and Basketball IQ:** review the R3 alignment, NAIL (0, 19.6 against the registry nail at 0, 19) and the lesson starting spots.
+4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
+5. **Phase 5, dynamic positioning engine:** let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
+
 ## Next
 - **Initial Practice Analytics** (Phase 1): built and approved 2026-12-16. Time follows each activity's one primary category; secondary tags never add minutes.
 - **Curriculum (Phase 2; the main effort after analytics, and after coach approval of the baseline):**
