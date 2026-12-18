@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Floor Spacing: Similar Depth becomes Limited Depth (pending review)
+
+- Renamed "Similar depth" to "Limited depth".
+- New in-possession alignment: 1 with the ball in the right slot, 2 right wing, 3 left slot, 4 left wing, 5 high post. Neither corner and no low-post area is occupied. Defenders: X1 on the ball, X2 in denial, X3 in the gap, X4 sunk to help side, X5 ball-side of 5. The accessible description is updated to match.
+- Commentary replaced with the coach's text: "The offense has width but lacks depth, allowing defenders to remain compact and limit driving and passing windows."
+- Varied Depth, the graphite court, markers, sizes and layout are unchanged.
+
 ## 2026-12-18 — Floor Spacing: Improved Spacing diagram refined (pending review)
 
 - The isolated oval is replaced with a soft, tapering driving gap that starts just past X1 and fades toward the paint, so the lane does not read as uncontested.
