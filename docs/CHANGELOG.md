@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Approach page: title and closing statement
+
+- The closing statement on the Approach (Philosophy) page now reads: "Art of the Game is a resource for exploring basketball’s concepts, connections and possibilities, with the freedom to apply them in ways that fit your own coaching philosophy." It replaces "The goal is not to tell you how to play basketball. It is to help you see the game differently."
+- The page's large title now reads "Art of the Game." (was "The Art of the Game."), keeping the same two lines and the vermilion period.
+
 ## 2026-12-18 — AOTG logo in the header
 
 - The "ART OF THE GAME" wordmark in the top bar is replaced by the AOTG logo: 44 px, or 38 px under 860 px.
