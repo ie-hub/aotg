@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Approach closing statement shortened
+
+- The Approach page's closing statement now reads "Art of the Game is a resource for exploring basketball’s concepts, connections and possibilities." The clause ", with the freedom to apply them in ways that fit your own coaching philosophy" is removed.
+
 ## 2026-12-18 — Build label hidden
 
 - The "Local build" label at the bottom of the nav is no longer shown, at any width or with the nav collapsed. The element and its build-stamp script stay, hidden, so it can be shown again.
