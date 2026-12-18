@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Court positions approved
+
+- The coach approved the position names and spots in the court registry (`AOTG_COURT`) and the three Court Positioning & Terminology diagrams. The "Provisional illustration · coach review" label is removed, and the registry comment and the roadmap record the approval. Phase 1 of the migration is complete; Phases 2 to 5 remain on the roadmap.
+
 ## 2026-12-18 — Court positioning registry, Phase 1
 
 - **New single source of truth:** `AOTG_COURT` in `index.html` (between the "AOTG COURT REGISTRY" markers, just after the positioning engine is set up). It holds court geometry; 14 named positions (top, slot, wing, corner, block, mid-post, elbow, high post, nail, short corner) and variations (high wing, low wing, deep corner, dunker spot); the five-out and four-out, one-in alignment templates; the offensive movement standards; the defensive principles (it points to the positioning engine, v1.1.0, which stays the authority); references to the shared scenarios (Zoom, Pistol, High Entry, Snap); and a list of known legacy divergences.

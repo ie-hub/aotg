@@ -207,7 +207,7 @@ These are instructional formats, not separate software systems.
 
 The single source of truth is `AOTG_COURT` (see Development Standard §4). Inconsistencies are fixed by migrating one area at a time, not by correcting coordinates piecemeal across the site. Legacy constants are not replaced globally until their dependencies have been reviewed. Intentional offsets and custom alignments stay available where the basketball situation calls for them.
 
-1. **Phase 1, done 2026-12-18 (awaiting visual approval):** the registry, and the three Court Positioning & Terminology diagrams in Floor Spacing.
+1. **Phase 1, done and approved 2026-12-18:** the registry, and the three Court Positioning & Terminology diagrams in Floor Spacing.
 2. **Phase 2, Foundations:** review each Foundations figure's spots against the registry. Move the ones that should match and record the intentional offsets.
 3. **Phase 3, Offensive Activation and Basketball IQ:** review the R3 alignment, NAIL (0, 19.6 against the registry nail at 0, 19) and the lesson starting spots.
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.

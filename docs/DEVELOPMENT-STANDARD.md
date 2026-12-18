@@ -117,7 +117,7 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - player capabilities;
   - the timing of the developing advantage.
   Record the reasoning in a comment beside the authored path. Reference case: Zoom, where 1 lifts to the drive's depth behind 2's penetration. A future engine would calculate these destinations; until then they are authored by hand.
-- **Court positioning registry (Phase 1, recorded 2026-12-18).** `AOTG_COURT` is the single source of truth for court geometry, named positions and variations, alignment templates, the movement standards above, defensive principles (through the positioning engine) and references to shared scenarios.
+- **Court positioning registry (Phase 1, recorded and approved by the coach 2026-12-18).** `AOTG_COURT` is the single source of truth for court geometry, named positions and variations, alignment templates, the movement standards above, defensive principles (through the positioning engine) and references to shared scenarios.
   - New work takes spots from it: `AOTG_COURT.pos('wing','L')`, or `AOTG_COURT.align('five-out',{5:['corner','R',[-1,1.5]]})` for an intentional offset or a custom alignment. Record the reason for an offset in a comment.
   - Existing plays and legacy constants keep their authored coordinates until their phase of the migration (Product Backlog) reviews their dependencies. Do not replace them globally.
   - Position names and spots change only with coach approval.
