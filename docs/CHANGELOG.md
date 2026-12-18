@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — 7th West: Movement & Execution & Shooting
+
+- Noblesville 7th West, Take It to the Court: the first group's heading now reads "Movement & Execution & Shooting". The subtitle "Develop screening, cutting and timing." is unchanged.
+- The change is display only (`NB7W.court.titles`). The group key and Help Defender Reads are unchanged.
+
 ## 2026-12-18 — High Entry 4-on-4 with 1, 2, 3 and 5; Zoom 2's path set to the four coach points
 
 - **High Entry (Actions & Live Play card only):**
