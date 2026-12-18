@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Movement & Execution: Corner-to-Wing Flare added (pending review)
+
+- New animation and drill record, Corner-to-Wing Flare (`aotg_corner-wing-flare`, `MPW_PLAY`), fourth in Movement & Execution. It is built on the Screen Down base: same alignment, drive from the opposite slot, two-foot stop, controls, passing and staggered shots.
+- Sequence: as 1 drives to the nail, 4 comes up from the corner and sets a flare screen inside 3, back to the corner. 3 steps up and in, plants, comes off the screener's outside shoulder (at least 3.8 ft between centers) and fades to the vacated corner. The kick-out leads 3 to the catch and 3 shoots. 4 opens toward the basket. Then 1 and 4 each receive a pass from a passer and shoot.
+- Card text: "As penetration develops, the corner player sets a flare screen for the wing, creating perimeter separation and another scoring opportunity."
+- The original Flare is renamed "Screen Down — Flare" (display name only; its id and animation are unchanged).
+- Checked frame by frame with no errors.
+
 ## 2026-12-18 — Noblesville 7th West: responsive card rows (pending review)
 
 - Understand the Game: equal flexible columns (`repeat(auto-fit, minmax(min(100%,220px),1fr))`) replace the fixed five-column grid. The three Foundation cards now span the full width, narrow as cards are added, and wrap below about 220 px each. No empty columns are reserved.
