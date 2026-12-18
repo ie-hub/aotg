@@ -212,6 +212,14 @@ These are instructional formats, not separate software systems.
   4. The remaining approved foundational concepts.
 - **Instructional Scenario Navigation & Discoverability** (High, before coach beta). See Pre-launch. Any new interaction is built as a Category C experiment on a branch.
 - The next lesson is chosen after review: for example Penetration Containment, the dedicated Screen Down lesson, or a foundational lesson.
+- **Baseline Penetration refinement, benchmarked on Help Defender Reads** (recorded 2026-12-18; not scheduled, not rebuilt). Bring Baseline Penetration up to Help Defender Reads' standard in:
+  - visual hierarchy and court presentation;
+  - progressive defensive reads;
+  - offensive response options;
+  - animation controls and branching interactions;
+  - concise instructional commentary;
+  - recognition before execution.
+  Keep what is distinct about baseline penetration: the drift, the pitch-back, interior movement, and weak-side defensive rotations. It is off the Noblesville 7th West page until then. The lesson itself stays in Basketball IQ, unchanged. Return it to 7th West (its `NB7W.read` entry is kept in a comment) once the experience is developed.
 
 ## Curriculum priorities
 Domains, classification and approved concepts: curriculum standard §13. Coverage, gaps and overlaps: `BASKETBALL-CURRICULUM-MAP.md`.

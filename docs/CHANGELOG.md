@@ -4,6 +4,17 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Noblesville 7th West: team priorities, Timing, grouped court section; Baseline Penetration off the page for now (pending review)
+
+- Three team priorities under the title replace the introductory line: Space the floor, Read the defense, Move with purpose. They sit in equal columns with a vermilion full stop and stack on phones.
+- Understand the Game adds the Timing Foundation, for four equal columns. These wrap 4, then 2 + 2, then 1, never 3 + 1. Push / Pull is not restored.
+- Read the Game shows Help Defender Reads alone, across the full width and compact. Baseline Penetration is off this page only; the Basketball IQ lesson is unchanged. Its refinement is recorded on the roadmap.
+- Take It to the Court is now in two groups, each with a quiet heading, one line of description and a hairline divider:
+  - Movement & Execution: Screen Down, Curl, Screen Down — Flare, Corner-to-Wing Flare.
+  - Actions & Live Play: Zoom, Pistol.
+  Each group spreads evenly across the width and wraps responsively. Titles, courts and playback rows still line up across each row.
+- No new panels or card styles. Content still comes from Help Defender Reads' list (`hdrCourt`), and animations and 4-on-4 Live are unchanged. Checked at 1440, 1024 and 390 px.
+
 ## 2026-12-18 — Positioning Lab (development only; pending review)
 
 - New page "Positioning Lab" (`#/poslab`) at the bottom of the side navigation under a Development label, behind `POSLAB_ON`. Setting it to false hides the nav item and sends the route to the Overview.
