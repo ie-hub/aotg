@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Gap Creation & Recognition: callout removed (pending review)
+
+- Playing Without the Ball: removed the callout "Don’t close your teammate’s gap." The coaching cue with the same words in Teach & Reinforce is unchanged.
+
 ## 2026-12-18 — Gap Creation & Recognition: Maintaining Position removed (pending review)
 
 - Creating and Changing Gaps: removed the "Maintaining Position" item ("Holding an effective position can preserve a useful attacking area." / "Movement is not automatically beneficial."). The other five items and the closing statement are unchanged.
