@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Recognition: baseline penetration diagram refined (pending review)
+
+- Figure D (Changing responsibilities) is now a static Foundations scene (`drBL`) built from Help Defender Reads: Baseline (Weak-side corner help), instead of a frame of the Baseline Penetration lesson.
+- 1 continues on the authored under-basket path (`LBX_DRV`) to `LBX_UNDER_PT`, with the completed dribble shown from the faded start. X1 trails on the baseline side, clear of the pitch-back.
+- 2 is lower on the right wing for a better pitch-back angle. X2 drops toward the drive. X4 is at the front of the rim (committed help, ringed). X3 is in weak-side help between 3 and the ball. X5 stays with 5.
+- Dashed options: pitch-back from 1's actual position (clear of the rim and backboard), 4's drift and slide up, and 5's circle to the middle (the authored `LBX_CIRCLE` path; 5 is not moved). The caption's note says these are available reads, not simultaneous movements.
+- Baseline Penetration and Help Defender Reads animations are unchanged.
+
 ## 2026-12-18 — Help & Recovery: Full Commitment uses the Help Defender Reads frame (pending review)
 
 - The Full Commitment diagram now uses the exact court state at the instructional pause of Help Defender Reads: Middle & Perimeter → Middle Penetration → X1 is beaten → X4 commits to help. All ten positions and the ball were read from the lesson.
