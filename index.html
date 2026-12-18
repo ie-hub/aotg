@@ -2556,7 +2556,6 @@ body.v3 .rcom .cmute{margin-top:8px}
 <section class="page" id="philosophyView" hidden><article class="aotg" aria-labelledby="aotgH"><svg class="aCourt" viewBox="-26 -1 52 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g class="aLines" fill="none" vector-effect="non-scaling-stroke">
 <rect x="-25" y="0" width="50" height="42"/><rect x="-6" y="0" width="12" height="19"/><path d="M-6 19A6 6 0 0 0 6 19"/><path d="M-6 19A6 6 0 0 1 6 19" stroke-dasharray=".9 .7"/>
 <path d="M-19.75 0V5.25A19.75 19.75 0 0 0 19.75 5.25V0"/><line x1="-3" y1="4" x2="3" y2="4"/><circle cx="0" cy="5.25" r=".75"/><path d="M-6 42A6 6 0 0 1 6 42"/></g><g class="aScene"></g></svg>
-<span class="aLabel">Philosophy</span>
 <h1 id="aotgH" tabindex="-1">The Art of<br>the Game<span class="aDot">.</span></h1>
 <p class="aTag">Five players. <span>Endless possibilities.</span></p>
 <span class="aRule" aria-hidden="true"></span>
@@ -5011,7 +5010,7 @@ const ovCourt=()=>{const v=document.createElementNS('http://www.w3.org/2000/svg'
 function goCat(c){CIQ.libCat=c;CIQ.libSt='All';CIQ.libQ='';CIQ.libScroll=0;const q=$('#libQ');if(q)q.value='';ciqGo('library')}
 RENDER.overview=()=>{const pg=$('#overviewView');pg.textContent='';const cat=catalog();
   const hero=cel('section','v3hero');const h=cel('h1',null,null,{tabindex:'-1'});h.innerHTML='See the game <span class="gold">differently<i class="hDot">.</i></span>';{const c=ovCourt();c.setAttribute('preserveAspectRatio','xMidYMin slice');hero.append(c)}
-  hero.append(cel('div','eyebrow','Art of the Game / Coaching workspace'),h,cel('p','lede','Deepen your understanding of basketball, explore its possibilities and bring that understanding to the court.'));pg.append(hero);
+  hero.append(h,cel('p','lede','Deepen your understanding of basketball, explore its possibilities and bring that understanding to the court.'));pg.append(hero);
   /* Two open exploration paths (no required sequence, progress or locked content). The featured lessons and the
      offensive category shortcuts were removed from the Overview only; their content stays in Basketball IQ. */
   shead(pg,'Explore the Game Your Way');{const sh=pg.lastElementChild;sh.id='ovPaths';sh.tabIndex=-1;sh.style.scrollMarginTop='80px';sh.style.outline='none';sh.prepend(cel('div','ovLbl','Learn'))}const ep=cel('div','wflows paths');

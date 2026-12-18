@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Small labels removed above two titles
+
+- Removed the "Philosophy" label above "The Art of the Game" on the Philosophy page.
+- Removed the "Art of the Game / Coaching workspace" label above "See the game differently." on the Overview.
+- Nothing else changed. Checked both pages.
+
 ## 2026-12-18 — Light theme only; theme menu removed
 
 - The Dark / Light / Hybrid menu in the top bar is removed, and the site always uses the light theme. That holds for visitors whose system is set to dark mode, and for visitors who had saved Dark or Hybrid. The page also starts light, so it never flashes dark while loading.
