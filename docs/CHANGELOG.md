@@ -4,6 +4,17 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Floor Spacing: Dynamic Spacing diagram, compact See It in Action, Coaching Cues and Curriculum Connection hidden (pending review)
+
+- Dynamic Spacing diagram (new scene `mpDev`; the old `mpDuring` drawing is kept but unused):
+  - 1 drives from the right slot and stops near the free-throw nail: dotted circle at the start, solid dribble path, filled circle at the finish, X1 in front.
+  - 2, 3, 4 and 5 stay at their starting spots. Dashed arrows (the established potential-movement convention) show 2's lift behind the drive, 3's two options (backdoor cut behind X3, screen down for 4) and a short cue of 5 stepping in to seal X5. 4 holds.
+  - The "Outlet" label is gone. The accessible description is updated.
+- Dynamic Spacing commentary replaced with the coach's introduction and five bullets. Heading and the closing line "Not every player moves whenever the ball moves." are unchanged.
+- See It in Action: now one statement ("Explore how spacing and purposeful movement create opportunities as the defense adjusts.") beside a Watch in Basketball IQ button that opens Help Defender Reads, in the same compact layout as the Advantage Framework. The individual lesson cards (`FDN_02.see`) stay in the data.
+- Teach & Reinforce: Coaching Cues no longer shown (`FDN_02.cues` kept). Discussion Questions unchanged.
+- Curriculum Connection section removed from display (`FDN_02.next` kept).
+
 ## 2026-12-18 — Floor Spacing: Similar Depth becomes Limited Depth (pending review)
 
 - Renamed "Similar depth" to "Limited depth".
