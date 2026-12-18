@@ -4,6 +4,19 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Flare: the cutter's path corrected to the approved guide points (pending review)
+
+- **Flare only**, in the shared animation (Take it to the court, Drill Library). Screen Down and Curl unchanged.
+- **V-cut:** from (20.90, 4.40) in through (17.50, 4.16) to a plant at (14.24, 4.33).
+- **Approach:** one smooth curve through (15.60, 4.85), (16.15, 6.00), (16.24, 7.50) and (16.05, 8.85) up to (15.30, 10.31), 2.2 ft from the screener.
+- **Flare:** plant, then one smooth curve through (16.75, 10.74), (18.10, 11.84) and (19.10, 12.70) to the catch at (20.21, 13.77).
+- **Smoothness:** each segment is a single phase, since movement eases to a stop at a phase boundary. The cutter stops only at the two plants and the catch, and no turn is sharper than 7 degrees between samples.
+- **Screen:** position (13.14, 10.03) and angle unchanged. It is set at the end of the drive phase, a full phase before the cutter reaches it.
+- **Pass and shot:** the kick-out from the nail is in the flare phase (21.6 ft, 5.3 ft clear of the screener). The cutter catches 0.7 ft before the finish, settles and shoots from (20.21, 13.77).
+- **Timing:** approach 1.3 s, flare and pass 1.4 s; the drill now has 8 phases (was 9). The shooting order (4, then 1, then 3) and passers are unchanged.
+- **Wording:** the finish is 21.9 ft from the basket, just inside the three-point line, so Flare's text now says the catch is "on the wing" instead of "behind the arc".
+- Validated: path points, stops, smoothness, screen timing, catch, pass clearance, shot location, full playback; Screen Down and Curl identical; no script errors.
+
 ## 2026-12-18 — Pistol starting alignment; Zoom screen inside the arc (pending review)
 
 Both changed in the shared animations, so Basketball IQ, Take it to the court and the Drill Library all show them.
