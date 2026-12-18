@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="aotg-build" content="local"><!-- to be stamped at deploy ("short-hash full-hash UTC-time") once Pages publishes through GitHub Actions; until then every copy shows "Local build" -->
 <title>Art of the Game</title>
 <meta name="claude:search" content="An animated basketball playbook and play creator. Pick a play from the library to watch players cut, screen, dribble and pass on a hardwood half court, step through it phase by phase, or draw your own play and it animates automatically. Plays can be saved, copied as code, and exported as video or GIF. Like a coach's whiteboard or play diagram tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -320,7 +321,10 @@ body.navCollapsed #shell{--navw:65px}
 #appnav .navRetired{display:none!important}
 #appnav .ngap{display:block;flex:none;height:1px;margin:18px 20px;background:var(--nvLine)}
 #appnav .nfoot{margin:auto 0 0;padding:20px 20px 0;font-size:12px;color:var(--nvMute);line-height:1.45}
-body.navCollapsed #appnav .nt,body.navCollapsed #appnav .nb,body.navCollapsed #appnav .nh,body.navCollapsed #appnav .nfoot{display:none}
+/* build identifier (2026-12-18): the deployed commit and time, for telling a code issue from a stale deployment or cached page; copies on click */
+#appnav button.nbuild{display:block;flex:none;margin:auto 0 0;min-height:0;width:auto;padding:14px 20px 0;border:0;background:none;text-align:left;font:400 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.03em;color:var(--nvMute);opacity:.7;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-sizing:border-box}
+#appnav button.nbuild:hover,#appnav button.nbuild:focus-visible{background:none;color:var(--nvMute);opacity:1}
+body.navCollapsed #appnav .nt,body.navCollapsed #appnav .nb,body.navCollapsed #appnav .nh,body.navCollapsed #appnav .nfoot,body.navCollapsed #appnav button.nbuild{display:none}
 body.navCollapsed #appnav button{justify-content:center;padding:0}
 #content{min-height:0;overflow:auto;display:flex;flex-direction:column;outline:none}
 #content>main{flex:1}
@@ -426,6 +430,7 @@ body:not(.playerMode) #pvLesson,body:not(.playerMode) #pvTag{display:none}
   #appnav{position:fixed;top:0;left:0;bottom:0;width:min(280px,86vw);z-index:60;transform:translateX(-102%);visibility:hidden;transition:transform .2s ease,visibility 0s .2s;box-shadow:0 0 40px rgba(0,0,0,.4)}
   body.drawer #appnav{transform:none;visibility:visible;transition:transform .2s ease}
   body.navCollapsed #appnav .nt,body.navCollapsed #appnav .nb,body.navCollapsed #appnav .nh,body.navCollapsed #appnav .nfoot{display:revert}
+  body.navCollapsed #appnav button.nbuild{display:block}
   body.navCollapsed #appnav button{justify-content:flex-start;padding:0 20px}
   #appnav button{min-height:46px}
   body.drawer #navScrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50}
@@ -2468,7 +2473,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 <button data-route="team" title="My Team"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.9 3 2.9 3 5.6"/></svg></span><span class="nt">My Team</span><span class="nb">Preview</span></button>
 <!-- internal development environment: the Lab lessons are now Basketball IQ lessons (2026-12-17); the route stays --><span class="ngap navRetired"></span><span class="nh mono navRetired">Development</span>
 <button data-route="lab" class="navRetired" title="Instructional Lab (experimental)"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2v6a2 2 0 0 0 .2 1l5.6 10a2 2 0 0 1-1.8 3H6a2 2 0 0 1-1.8-3L9.8 9a2 2 0 0 0 .2-1V2M6.5 15h11M8.5 2h7"/></svg></span><span class="nt">Instructional Lab</span></button>
-<p class="nfoot">Saved in this browser only. No accounts or sync.</p></nav>
+<p class="nfoot">Saved in this browser only. No accounts or sync.</p><button type="button" class="nbuild" id="navBuild" title="Copy build information"></button></nav>
 <div id="navScrim"></div><div id="lessonScrim" hidden></div>
 <div id="content" tabindex="-1">
 <!-- ===================== ART OF THE GAME — MARKUP (opening page; working brand, no global rename) ===================== -->
@@ -4479,6 +4484,13 @@ $('#navBtn').onclick=()=>{if(mqMobile.matches){document.body.classList.contains(
   const c=!document.body.classList.contains('navCollapsed');document.body.classList.toggle('navCollapsed',c);
   CIQ.autoRail=false;prefs.navCollapsed=c;savePrefs();syncNavBtn();requestAnimationFrame(size)}; /* the only control that expands or collapses the sidebar (coach brief 2026-12-18); the state is kept on every page */
 $('#navScrim').onclick=()=>closeDrawer(true);
+/* build identifier: read from the stamp the deploy writes into this page, so it names the build this browser actually loaded */
+(()=>{const b=$('#navBuild'),m=document.querySelector('meta[name=aotg-build]'),[short,full,iso]=((m&&m.content)||'local').split(' '),d=iso?new Date(iso):null;
+  const p2=n=>String(n).padStart(2,'0'),when=d&&!isNaN(d)?d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+' '+p2(d.getHours())+':'+p2(d.getMinutes()):'',label=short==='local'||!when?'Local build':'Build '+short+' · '+when;
+  b.textContent=label;b.setAttribute('aria-label',label+'. Copy build information');
+  b.onclick=async()=>{const info=short==='local'||!when?'Art of the Game · local build (not deployed) · '+location.href:'Art of the Game · build '+short+' · commit '+full+' · deployed '+iso+' (UTC) · '+location.href;let ok=false;
+    try{await navigator.clipboard.writeText(info);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=info;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+    b.textContent=ok?'Copied':'Copy failed';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=label,1400)}})();
 mqMobile.addEventListener('change',()=>{document.body.classList.remove('drawer');syncNavBtn();requestAnimationFrame(size)});
 document.querySelectorAll('#appnav [data-route]').forEach(b=>b.onclick=()=>{const r=b.dataset.route;ciqGo(r==='studio'?'studio':r)});
 $('#rBack').onclick=()=>ciqGo('library');

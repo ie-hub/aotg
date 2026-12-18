@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Build identifier in the sidebar (pending review; stamping on hold)
+
+- **What it shows:** a discreet line at the bottom of the expanded sidebar, in small, muted mono text; hidden when the sidebar is collapsed. Clicking it copies the build details and briefly shows "Copied".
+- **Stamping on hold:** the line reads the `aotg-build` stamp in `index.html`. Filling that stamp at deploy needs a GitHub Actions publishing step, which waits until Pages is switched to "GitHub Actions" (the coach's call, 2026-12-18). Until then every copy, the live site included, shows "Local build".
+- **Once stamped:** it will read, for example, "Build 5400965 · 18 Dec 09:05", and copy the short and full commit, UTC deploy time and page address. Because the stamp is written into the deployed page itself, a cached page will show its own older build.
+- Unchanged: sidebar width (236 px expanded, 65 px collapsed), navigation and design.
+- Validated with an unstamped and a test-stamped copy: label, position, fit in all three themes, hidden when collapsed, copy text, navigation unaffected; no script errors.
+
 ## 2026-12-18 — Flare: the cutter's path corrected to the approved guide points (pending review)
 
 - **Flare only**, in the shared animation (Take it to the court, Drill Library). Screen Down and Curl unchanged.
