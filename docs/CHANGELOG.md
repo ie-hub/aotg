@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Perception & Awareness: screen coverage example (pending review)
+
+- Defensive Awareness › Defending the Ball › Screens: added "For example, has coach implemented staying with your man, switching, trailing over or under." Nothing else changed.
+
 ## 2026-12-18 — Advantage Framework: See It in Action simplified; Coaching Cues hidden (pending review)
 
 - See It in Action now shows only the heading, one statement ("Explore how a screen down creates an advantage when two defenders commit to the cutter.") and the Watch in Basketball IQ button, side by side on desktop and stacked on mobile. The scenario title, "In the Demonstration" breakdown and "Teaching Considerations" are no longer shown. Their data (`FDN_01.demo`) and the Basketball IQ scenario are unchanged; the button opens the same scenario.
