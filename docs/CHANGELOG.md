@@ -4,6 +4,17 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — High Entry: continuous opposite-side action; Zoom: 5 starts on the left lane line
+
+- **High Entry (the 7th West / Help Defender Reads 4-on-4 card):**
+  - New start: 1 high with the ball, just right of the middle (3.6, 34); 5 on the left lane line, halfway up (-6, 11). 2 and 3 are unchanged.
+  - 1 dribbles toward the right wing as 5 lifts up the lane to the top. 1 passes to 5 and clears straight to the right corner, in one continuous move across two phases with no stop. 1 sets no screen: there is no screen move, bar or wording for 1, and 3 is the only screener.
+  - On the catch, 5 turns and dribbles toward the left side right away. 3's down screen starts at the same instant as 5's dribble and 1's clear. 5 is never stationary between the catch and the handoff.
+  - 2 V-cuts, plants and comes tight off 3's screen (2.5 ft). 2 and 5 arrive together for the handoff (2.8 ft apart).
+  - From the handoff on, unchanged: 2 attacks the middle, 5 rolls, 3 lifts to the left wing (about 19 ft from 2 at the end), 1 holds the corner (24 ft). Then live 4-on-4.
+  - Verified on the 7th West card itself, from the first frame to the last. The drill record's setup, execution and cue match.
+- **Zoom (both formats):** 5 starts on the left lane line (-6, 11.6) instead of the right (4.4, 11.6), and lifts up the left lane line to the same catch spot at the top. Everything from the catch on is identical: positions, timing and spacing. The drill record's setup matches.
+
 ## 2026-12-18 — Zoom: new starting alignment
 
 - **New start (the shared Zoom, so the three-player version and the 7th West 4-on-4 both change):**
