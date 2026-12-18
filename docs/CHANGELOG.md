@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Light theme only; theme menu removed
+
+- The Dark / Light / Hybrid menu in the top bar is removed, and the site always uses the light theme. That holds for visitors whose system is set to dark mode, and for visitors who had saved Dark or Hybrid. The page also starts light, so it never flashes dark while loading.
+- A saved theme preference is left untouched in `ciq-prefs` and is simply not used. The dark and hybrid styles remain in the file, so they can return by restoring the menu.
+- Checked Philosophy, Overview, Foundations, Offensive Activation, Noblesville 7th West and Help Defender Reads with a saved dark preference and a dark system setting.
+
 ## 2026-12-18 — High Entry: a single 4-on-4 initiating action (pending review)
 
 - The High Entry card in Actions & Live Play (Noblesville 7th West and Help Defender Reads' Take it to the court) is now one 4-on-4 action with 2, 3, 4 and 5. 1 is not on the floor.

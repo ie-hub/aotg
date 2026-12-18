@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ciq="light" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2532,7 +2532,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header id="appbar"><button id="navBtn" aria-controls="appnav" aria-expanded="true" aria-label="Collapse navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="brand">ART OF THE GAME</span><span class="mono" id="pvTag">Player view</span><label class="vh" for="pvLesson">Lesson</label><select id="pvLesson"></select><div id="lessonBar" hidden><button id="lbBack" class="lbtn" title="Back to Basketball IQ"><span aria-hidden="true">←</span><span class="lbl"> Basketball IQ</span></button><div class="lbmain"><span class="mono" id="lbCrumb"></span><span class="lbtitle" id="lbTitle"></span></div><div class="lbacts"><button id="lbLessons" class="lbtn" aria-expanded="false" aria-controls="rnav" title="Browse lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="lbl">Lessons</span></button><span id="lbMark"></span><button id="lbPresent" class="lbtn" aria-pressed="false" title="Presentation mode (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><span class="lbl">Present</span></button><button id="lbCom" class="lbtn" aria-pressed="true" title="Show or hide commentary"><span class="lbl">Commentary</span></button></div></div><span class="sp"></span><label class="vh" for="themeSel">Color theme</label><select id="themeSel"><option value="dark">Dark</option><option value="light">Light</option><option value="hybrid">Hybrid</option></select><button id="playerBtn" aria-pressed="false">Player view</button></header>
+<header id="appbar"><button id="navBtn" aria-controls="appnav" aria-expanded="true" aria-label="Collapse navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="brand">ART OF THE GAME</span><span class="mono" id="pvTag">Player view</span><label class="vh" for="pvLesson">Lesson</label><select id="pvLesson"></select><div id="lessonBar" hidden><button id="lbBack" class="lbtn" title="Back to Basketball IQ"><span aria-hidden="true">←</span><span class="lbl"> Basketball IQ</span></button><div class="lbmain"><span class="mono" id="lbCrumb"></span><span class="lbtitle" id="lbTitle"></span></div><div class="lbacts"><button id="lbLessons" class="lbtn" aria-expanded="false" aria-controls="rnav" title="Browse lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span class="lbl">Lessons</span></button><span id="lbMark"></span><button id="lbPresent" class="lbtn" aria-pressed="false" title="Presentation mode (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><span class="lbl">Present</span></button><button id="lbCom" class="lbtn" aria-pressed="true" title="Show or hide commentary"><span class="lbl">Commentary</span></button></div></div><span class="sp"></span><button id="playerBtn" aria-pressed="false">Player view</button></header>
 <div id="shell">
 <nav id="appnav" aria-label="Main"><span class="nh mono">Workspace</span>
 <button data-route="philosophy" title="Philosophy"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span><span class="nt">Philosophy</span></button>
@@ -4574,9 +4574,9 @@ const savePrefs=()=>ciqStore.set('ciq-prefs',prefs);
 let toastT=0;function toast(t,scope){const e=$('#ciqToast');e.textContent=t;e.hidden=false;e.dataset.scope=scope||'';clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,3200)}
 
 /* ---- theme ---- */
-function setTheme(t){if(!['dark','light','hybrid'].includes(t))t='dark';prefs.theme=t;savePrefs();
-  document.documentElement.dataset.ciq=t;document.documentElement.dataset.theme=t==='dark'?'dark':'light';$('#themeSel').value=t;dirty=true}
-$('#themeSel').onchange=e=>setTheme(e.target.value);
+/* Light only for now (coach 2026-12-18): the theme menu is removed and the site always uses the light theme. A saved theme preference is left as it is,
+   unused, so dark and hybrid can return by restoring the menu and reading prefs.theme again. */
+function setTheme(){const t='light';document.documentElement.dataset.ciq=t;document.documentElement.dataset.theme=t;dirty=true}
 
 /* ---- catalog: one list built from the canonical records ---- */
 function offeredLooks(p){return p.showLooks?p.decision.options:[p.decision.options[p.defaultLook??0]].filter(Boolean)}
@@ -4836,7 +4836,7 @@ addEventListener('hashchange',()=>{const h=location.hash;if(h===navAddr())return
   if(document.body.classList.contains('playerMode'))playerView(false);
   navOpen(h);if(edit&&CIQ.route==='studio')NAV.replace=false}); /* the coach kept an unsaved play: stay there without losing the entry behind it */
 function ciqBoot(){{const rn=$('#appnav [data-route=resources]');if(rn&&!coachHasResources()){rn.style.display='none';document.querySelectorAll('#appnav .nTeach').forEach(e=>e.style.display='none')}} /* route and renderer kept */
-  setTheme(prefs.theme||ciqStore.get('ciq-theme',null)||'dark');
+  setTheme();
   if(prefs.navCollapsed&&!mqMobile.matches)document.body.classList.add('navCollapsed');syncNavBtn();migrateV2();
   navOpen(location.hash)}
 
