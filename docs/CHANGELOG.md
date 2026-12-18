@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Take it to the court: group name in the introduction; court corners (pending review)
+
+- The standalone "Movement & Execution" heading, its divider and its spacing are removed. The introduction now reads "**Movement and Execution** — Reinforce these concepts through purposeful practice." on one line, with the group name in semibold and the rest regular.
+- The Take it to the court court panels keep their top corner radius; their bottom corners are square, flush with the playback row beneath. Scoped to Take it to the court only.
+- Unchanged: the Actions & Live Play heading, all animations, controls, links and other styling.
+
 ## 2026-12-18 — Build identifier in the sidebar (pending review; stamping on hold)
 
 - **What it shows:** a discreet line at the bottom of the expanded sidebar, in small, muted mono text; hidden when the sidebar is collapsed. Clicking it copies the build details and briefly shows "Copied".

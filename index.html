@@ -1775,6 +1775,9 @@ body.v3 .rcom .cmute{margin-top:8px}
    so text length or playback state never moves a court. One column on small screens */
 #labV2 .v2Court2 .oaGrpH{font:400 clamp(24px,2.2cqi,30px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:clamp(22px,2.8cqi,36px) 0 0;padding:10px 0 0;border-top:2px solid var(--ink,#1B1A17);color:var(--ink,#1B1A17)}
 #labV2 .v2Court2 .oaGrp+.oaGrp .oaGrpH{margin-top:clamp(36px,4.4cqi,60px)}
+#labV2 .v2Court2 .oaLead b{font-weight:600}
+#labV2 .v2Court2 .oaGrp:first-of-type>.oaGrid:not(.solo){margin-top:clamp(18px,2.4cqi,32px)}
+#labV2 .v2Court2 .oaC>canvas.oaCourt{border-bottom-left-radius:0;border-bottom-right-radius:0} /* coach 2026-12-18: flush with the playback row beneath; top corners kept */
 #labV2 .v2Court2 .oaGrp>.oaGrid:not(.solo){border-top:0;margin-top:clamp(12px,1.4cqi,18px);padding-top:0}
 #labV2 .v2Court2 .oaGrid:not(.solo){grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto);max-width:none;row-gap:0}
 #labV2 .v2Court2 .oaGrid:not(.solo)>.oaC{display:grid;grid-row:span 8;grid-template-rows:subgrid;align-items:start}
@@ -5818,8 +5821,8 @@ function v2Build(V){const R=RL.rules.find(r=>r.id==='OA-R003'),T=R3_TEACH,A=RL.a
     if(solo){const [,h,pp,cv,bar,note,rows,act]=[...c.children],L=cel('div','oaL'),R=cel('div','oaR'),blk=(hd,v)=>{if(!v||!v.length)return;R.append(cel('b','oaH',hd));if(Array.isArray(v)){const o=cel('ol');v.forEach(x=>o.append(cel('li',null,x)));R.append(o)}else R.append(cel('p',null,v))};
       L.append(cv,bar,note,rows);R.append(h,pp);blk('Setup',d.setup);blk('Coaching emphasis',d.objective);blk('Progressions',d.progressions);if(act)R.append(act);c.textContent='';c.classList.add('oaSolo');c.append(L,R)}
     cg.append(c)});
-   if(cg.children.length){const gp=cel('div','oaGrp');if(!solo)gp.append(cel('h3','oaGrpH',g));gp.append(cg);grids.push(gp)}});
-  if(grids.length){const cs=sec('v2Court2',cel('h2',null,'Take it to the court'),cel('p',null,'Reinforce these concepts through purposeful practice.'),...grids);V.insertBefore(cs,opts); /* above the responses (coach brief 2026-12-17) */
+   if(cg.children.length){const gp=cel('div','oaGrp');if(!solo&&g!=='Movement & Execution')gp.append(cel('h3','oaGrpH',g));gp.append(cg);grids.push(gp)}}); /* the first group is named in the introduction instead (coach 2026-12-18) */
+  if(grids.length){const lead=cel('p','oaLead');lead.append(cel('b',null,'Movement and Execution'),' — Reinforce these concepts through purposeful practice.');const cs=sec('v2Court2',cel('h2',null,'Take it to the court'),lead,...grids);V.insertBefore(cs,opts); /* above the responses (coach brief 2026-12-17) */
     const paint=()=>drills.forEach(d=>{const s=OAC[plays[d.id].id];if(s&&!s.playing){oaDraw(s);oaUi(s)}});new ResizeObserver(paint).observe(cs)}
   /* coach the concept: two teaching statements, then mistakes, personnel and questions */
   V.append(sec('v2Keep',art(),cel('h2',null,T.A.cue),two((()=>{const d=cel('div');d.append(cel('p',null,looks[3]),cel('p',null,A.maintainSpacing.consider[1]));return d})(),
