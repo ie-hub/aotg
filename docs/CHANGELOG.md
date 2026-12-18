@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Help & Recovery: Full Commitment uses the Help Defender Reads frame (pending review)
+
+- The Full Commitment diagram now uses the exact court state at the instructional pause of Help Defender Reads: Middle & Perimeter → Middle Penetration → X1 is beaten → X4 commits to help. All ten positions and the ball were read from the lesson.
+- Added only: a dashed potential pass from 1 to 4, a dashed potential rotation from X3 toward 4 (X3 itself stays between 3 and 4), and the callout "Who covers 4?". The old faded markers, defender arrows and labels are gone from this diagram.
+- Caption: explains that X3 waits for the pass, and that if X3 rotates to 4, X4 may need to recover to 3 (the scramble). The X5 rationale is kept.
+- New `dpot` option in the Foundations scene renderer draws a defender's potential movement as a dashed arrow. The Help Defender Reads animation is unchanged.
+
 ## 2026-12-18 — Foundations: Purposeful Movement temporarily out of the active curriculum (pending review)
 
 - Removed from the Foundations home page and sidebar (`FDN_PARTS`) and from Noblesville 7th West's Understand the Game list.
