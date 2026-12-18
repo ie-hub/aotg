@@ -4,6 +4,22 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Zoom: new starting alignment
+
+- **New start (the shared Zoom, so the three-player version and the 7th West 4-on-4 both change):**
+  - 1 starts high, just right of the middle (3.4, 31.6).
+  - 5 starts halfway up the lane (4.4, 11.6).
+  - 2 starts outside the arc, just below the right wing (20.8, 15.2), not near the corner.
+- **Opening, rebuilt for the new spots:**
+  - 1 brings the ball toward the right side as 5 lifts up the lane to the top of the key, and 1 passes to 5. This adds one phase.
+  - 1 then sets the pin-down at (16.4, 15.6), higher than before to match 2's start, with the same screen angle.
+  - 2 V-cuts down and in to plant at (18.6, 11.6) as the screen is set. 2 then comes straight off the screen's outside shoulder (19.4, 14.4; 2.6 ft from 1) in one line into the handoff (16.9, 24.2). The path is drawn with straight segments, no smoothing, and the export matches.
+  - 5 dribbles toward 2 and they arrive together.
+  - After the handoff: 2 turns the corner over 5 and attacks the middle as before. 5's roll runs a little further inside, keeping at least 6.3 ft from 1. 1 lifts behind the drive to the right wing.
+- **Unchanged:** the sequence and phase lengths after the pass, and 3's weak-side lift in the 4-on-4, which is moved to the new phase number.
+- The Zoom drill record's setup and execution and the Basketball IQ lesson's first step mention the new alignment.
+- **High Entry:** checked against a report of 1 screening down. 1 clears to the right corner with a plain cut: there is no screen move, bar or wording for 1, and 3 is the only screener. The live site matches, so a view showing 1 screening is a cached copy of the page. No change made.
+
 ## 2026-12-18 — High Entry: the initiating dribble and entry pass
 
 - High Entry (the 4-on-4 Actions & Live Play card) now starts with 1 holding the ball at the top and 5 at the high post. 3 is on the left wing and 2 in the left corner.
