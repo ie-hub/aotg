@@ -5975,8 +5975,8 @@ function v2Look(a,h){const d=mk('div','lPts'),u=mk('ul');a.forEach(t=>u.append(m
 /* the read's own coaching points and limits stay beside the court; the point about a player's shot is taught under Personnel, and how to run the 45 cut is taught in its own row */
 function v2Points(t){const o=[],pts=(t.points||[]).filter(x=>x!==R3_TEACH.B.points[2]&&x!==R3_TEACH.C.points[2]);if(pts.length)o.push(v2Look(pts,'Coaching points'));if(t.reconsider&&t.reconsider.length)o.push(v2Look(t.reconsider,'When to reconsider'));return o}
 /* Help Defender Reads' Take it to the court: the one list of drills, also shown on Noblesville 7th West (coach 2026-12-18). Each drill comes from its drill record */
-function hdrCourt(){const plays={[MPS_ID]:MPS_PLAY,[MPC_ID]:MPC_PLAY,[MPF_ID]:MPF_PLAY,[MPW_ID]:MPW_PLAY,[ZM_ID]:ZOOM,[PS_ID]:PISTOL,[SN_ID]:SNAP},rec=id=>pdDrills().find(d=>d.id===id);
-  return {plays,groups:[['Movement & Execution',[MPS_ID,MPC_ID,MPF_ID,MPW_ID]],['Actions & Live Play',[ZM_ID,PS_ID,SN_ID]]].map(([g,ids])=>[g,ids.map(rec).filter(Boolean)]).filter(([,ds])=>ds.length)}}
+function hdrCourt(){const plays={[MPS_ID]:MPS_PLAY,[MPC_ID]:MPC_PLAY,[MPF_ID]:MPF_PLAY,[MPW_ID]:MPW_PLAY,[ZM_ID]:ZOOM,[PS_ID]:PISTOL,[TE_ID]:topEntryPlay()},rec=id=>pdDrills().find(d=>d.id===id);
+  return {plays,groups:[['Movement & Execution',[MPS_ID,MPC_ID,MPF_ID,MPW_ID]],['Actions & Live Play',[ZM_ID,PS_ID,TE_ID]] /* Top Entry replaced Snap here 2026-12-18; Snap stays in Offensive Activation */].map(([g,ids])=>[g,ids.map(rec).filter(Boolean)]).filter(([,ds])=>ds.length)}}
 function v2Build(V){const R=RL.rules.find(r=>r.id==='OA-R003'),T=R3_TEACH,A=RL.actions,sec=(c,...k)=>{const s=cel('section',c);s.append(...k);return s},art=()=>ovCourt(),
     link=(t,f)=>btn(t+' →',f,'v2Link',t),list=(a,c)=>{const u=cel('ul','v2List'+(c?' '+c:''));a.forEach(t=>u.append(cel('li',null,t)));return u},
     part=(h,...k)=>{const d=cel('div');d.append(cel('h3',null,h),...k);return d},two=(a,b)=>{const g=cel('div','v2Two');g.append(a,b);return g},
@@ -6479,25 +6479,25 @@ XA[15]={key:'xa15',copy:['DHO — Penetration & Continuity',A5_DHO],purpose:'One
 xdDef('xa15',{build:()=>({c:compile(A5_DHO)}),focus:()=>3,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_DHO.marks})});
 /* the Pistol drill demonstrates with the lesson's own PISTOL play, like Zoom */
 /* Snap (coach brief 2026-12-18): a high-post activation from the High 5 Entry alignment (pg-03, converted to the high school court), which is unchanged.
-   1 dribbles to the right slot and enters to 5 at the high post; 5 turns away from the entry, 3 down screens for 4, and 4 reads the screen and the
+   1 dribbles to the right slot and enters to 5 at the top of the arc (coach 2026-12-18: was the high post); 5 turns away from the entry and dribbles a step toward the action as 3 down screens for 4, and 4 reads the screen and the
    defense: straight cut, handoff or backdoor. If the backdoor is not open, 4 clears and 3 turns back toward 5 as the next option, spacing for a pass
    or coming to 5 for a handoff. Offense only; the reads are possibilities, not a sequence. One record: snapPlay() derives the five-player
    demonstration (Offensive Activation), the 3-on-0 action (5, 3 and 4, as in Actions & Live Play) and 4-on-4 Live (adds 1, the entry passer).
    Phase notes: n1 / n2 are added only when 1 / 2 are on the floor. */
 const SN_ID='aotg_snap';
 const SNAP_SRC={start:{1:[0,26.5],2:[20.7,7.7],3:[-16.8,19.8],4:[-20.8,4.1],5:[-4,8]},
- phases:[{dur:1.7,note:'5 lifts up the lane to the high post.',n1:'1 dribbles to the right slot, opening the top.',moves:[{p:1,t:'dribble',path:[[4.5,26.4],[8.6,25.9],[11.9,25.1]]},{p:5,t:'cut',path:[[-3.2,12.6],[-1.4,17],[0,20.6]]}]},
-  {dur:1.1,pass:[1,5],note:'1 enters the ball to 5 at the high post. 5 turns to face the side away from the entry.'},
-  {dur:1.6,note:'3 sets a down screen for 4, angled so 4 can come up toward the ball. 4 steps in to set up the defender and reads the screen.',n2:'2 lifts to the right wing to keep the floor spaced.',
-   moves:[{p:3,t:'screen',path:[[-17.3,15.4],[-17.6,10.4]],back:[.42,.91]},{p:4,t:'cut',delay:.35,path:[[-19.6,4.6],[-18.2,5.4]]},{p:2,t:'cut',delay:.2,path:[[21,10.4],[21,13.4]]}]}],
+ phases:[{dur:1.7,note:'5 lifts up the lane to the top of the arc.',n1:'1 dribbles to the right slot, opening the top.',moves:[{p:1,t:'dribble',path:[[4.5,26.4],[8.6,25.9],[11.9,25.1]]},{p:5,t:'cut',delay:.1,path:[[-3.2,12.6],[-1.6,18.4],[-.4,22.8],[0,25.4]]}]},
+  {dur:1.1,pass:[1,5],note:'1 enters the ball to 5 at the top. 5 turns to face the side away from the entry.'},
+  {dur:1.6,note:'3 sets a down screen for 4, angled so 4 can come up toward the ball. 4 steps in to set up the defender and reads the screen. As the screen develops, 5 dribbles a step or two toward the action.',n2:'2 lifts to the right wing to keep the floor spaced.',
+   moves:[{p:3,t:'screen',path:[[-17.3,15.4],[-17.6,10.4]],back:[.42,.91]},{p:5,t:'dribble',delay:.3,path:[[-2.4,25.2],[-4.6,24.8]]},{p:4,t:'cut',delay:.35,path:[[-19.6,4.6],[-18.2,5.4]]},{p:2,t:'cut',delay:.2,path:[[21,10.4],[21,13.4]]}]}],
  decision:{who:4,prompt:'Player 4 — How do you use the screen?',note:'Read the screen and your defender.',options:[
   {label:'Straight cut',desc:'Come straight off the screen to the wing for the pass from 5.',phases:[
    {dur:1.6,note:'4 comes straight up off the screen, tight to 3, into the open window on the wing. 3 steps down to the corner 4 left.',moves:[{p:4,t:'cut',path:[[-19.4,7.6],[-20.4,10.4],[-20.2,13.2],[-19.2,16],[-18,18.6]]},{p:3,t:'cut',delay:.55,path:[[-19.4,7.4],[-20.8,4.4]]}]},
    {dur:1.1,pass:[5,4],note:'5 passes to 4 on the catch. 4 is ready to shoot, attack or move the ball.'}]},
   {label:'Handoff',desc:'Use the screen and keep going into a handoff with 5, then attack.',phases:[
-   {dur:1.8,note:'4 uses the screen and keeps going toward the slot as 5 dribbles to meet 4: they arrive together.',moves:[{p:4,t:'cut',path:[[-19.4,7.6],[-20.4,10.4],[-20.2,13.4],[-18.6,17.2],[-15.6,20.6],[-12,22.8],[-9.4,23.6]]},{p:5,t:'dribble',delay:.3,path:[[-2.6,21.4],[-5.2,22.2],[-7,22.6]]}]},
+   {dur:1.8,note:'4 uses the screen and keeps going toward the slot as 5 dribbles to meet 4: they arrive together.',moves:[{p:4,t:'cut',path:[[-19.4,7.6],[-20.4,10.4],[-20.2,13.4],[-19,17.4],[-16.6,21.4],[-13.4,24],[-10.8,25.4]]},{p:5,t:'dribble',delay:.3,path:[[-6.2,24.6],[-8.2,24.2]]}]},
    {dur:2,handoff:[5,4],note:'5 hands the ball to 4, who turns the corner tight and penetrates toward the middle. 5 rolls to the basket, and 3 lifts to the wing behind the drive.',n1:'1 stays spaced at the slot for the kick-out.',n2:'2 holds the right wing.',
-    moves:[{p:4,t:'dribble',path:[[-7.6,24.6],[-5,23.6],[-3,21.2],[-1.4,18.2],[0,15.4]]},{p:5,t:'cut',delay:.4,path:[[-7.8,18.6],[-6,13.4],[-3.6,9.2]]},{p:3,t:'cut',delay:.45,path:[[-18.8,13.6],[-18.4,17.8]]}]}]},
+    moves:[{p:4,t:'dribble',path:[[-9,26.6],[-6.4,25.4],[-4,22.6],[-1.8,19.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-8.8,19.8],[-6.8,14.2],[-3.8,9.4]]},{p:3,t:'cut',delay:.45,path:[[-18.8,13.6],[-18.4,17.8]]}]}]},
   {label:'Backdoor',desc:'X4 overplays the screen or jumps the catch: plant and cut backdoor to the basket.',phases:[
    {dur:1,note:'4 starts up toward the screen. The defender overplays it, beating 4 to the spot.',moves:[{p:4,t:'cut',path:[[-19.4,7.4],[-20.2,9.4]]}]},
    {dur:1.4,note:'4 plants and cuts backdoor, under the screen toward the basket. 5 looks for the window.',moves:[{p:4,t:'cut',path:[[-19.2,7.8],[-16.2,5.6],[-12,4.8],[-7.4,5.2],[-3.6,6.4]]}]}],
@@ -6511,9 +6511,9 @@ const SNAP_SRC={start:{1:[0,26.5],2:[20.7,7.7],3:[-16.8,19.8],4:[-20.8,4.1],5:[-
        {dur:1.4,note:'3 pops out to the wing, outside the arc, opening a window from 5.',moves:[{p:3,t:'cut',path:[[-18.6,13.6],[-18.8,16.4],[-18.2,18.8]]}]},
        {dur:1.1,pass:[5,3],note:'5 passes to 3, who catches ready to play.'}]},
       {label:'Come to 5',desc:'Move toward 5 for the handoff.',phases:[
-       {dur:1.8,note:'3 comes up toward 5 as 5 dribbles to meet 3.',moves:[{p:3,t:'cut',path:[[-16.2,13.8],[-13.6,18.2],[-11,21.6],[-9.4,23.4]]},{p:5,t:'dribble',delay:.3,path:[[-2.6,21.4],[-5.2,22.2],[-7,22.6]]}]},
+       {dur:1.8,note:'3 comes up toward 5 as 5 dribbles to meet 3.',moves:[{p:3,t:'cut',path:[[-16.4,13.8],[-14.6,18.4],[-12.8,22.4],[-10.8,25.4]]},{p:5,t:'dribble',delay:.3,path:[[-6.2,24.6],[-8.2,24.2]]}]},
        {dur:2,handoff:[5,3],note:'5 hands the ball to 3, who turns the corner and penetrates toward the middle. 5 rolls to the basket.',
-        moves:[{p:3,t:'dribble',path:[[-7.6,24.6],[-5,23.6],[-3,21.2],[-1.4,18.2],[0,15.4]]},{p:5,t:'cut',delay:.4,path:[[-7.8,18.6],[-6,13.4],[-3.6,9.2]]}]}]}]}}]}}]}};
+        moves:[{p:3,t:'dribble',path:[[-9,26.6],[-6.4,25.4],[-4,22.6],[-1.8,19.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-8.8,19.8],[-6.8,14.2],[-3.8,9.4]]}]}]}]}}]}}]}};
 /* keep: the players on the floor; from: the first phase; live: add the live 4-on-4 note at the end of every read */
 function snapPlay(keep,from,o={}){const off=[-30,40],ph=f=>{const g={...f,moves:(f.moves||[]).filter(m=>keep.includes(m.p))};g.note=[f.note,keep.includes(1)&&f.n1,keep.includes(2)&&f.n2].filter(Boolean).join(' ');delete g.n1;delete g.n2;if(!g.moves.length)delete g.moves;return g},
     LIVE={dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'},
@@ -6522,7 +6522,17 @@ function snapPlay(keep,from,o={}){const off=[-30,40],ph=f=>{const g={...f,moves:
   return {id:o.id,name:'Snap',court:'hs',showDefense:false,bar:true,ball:o.ball||1,start,marks,phases:SNAP_SRC.phases.slice(from).map(ph),decision:dec(SNAP_SRC.decision),...(o.live4?{live4:o.live4}:{})}}
 const SNAP_FULL=snapPlay([1,2,3,4,5],0,{id:'lab-snap-5'}); /* Offensive Activation: the initial demonstration with all five */
 const SNAP_4=snapPlay([1,3,4,5],0,{id:'lab-snap-4on4',live:true}); /* 4-on-4 Live: the entry passer joins */
-const SNAP=snapPlay([3,4,5],2,{id:'lab-snap',ball:5,start:{5:[0,20.6]},live4:()=>SNAP_4}); /* 3-on-0: 5 holds the ball at the high post */
+const SNAP=snapPlay([3,4,5],2,{id:'lab-snap',ball:5,start:{5:[0,25.4]},live4:()=>SNAP_4}); /* 3-on-0: 5 holds the ball at the top (kept for the Snap drill record; 7th West now shows Top Entry) */
+/* Top Entry (coach brief 2026-12-18): the High 5 Entry (pg-03, unchanged) as a practice demonstration for Actions & Live Play, read from that record at run
+   time (converted to the high school court), not copied. 1, 2 and 5: 1 dribbles to the slot, 5 lifts to the top and receives the entry, 1 sets a down screen
+   for 2, and 2 comes off it toward the wing as 1 fills the corner. Then live play: no decisions and no prescribed finish. 4-on-4 Live adds 3 on the weak side. */
+const TE_ID='aotg_top-entry';let TOP_ENTRY=null;
+function topEntryPlay(){if(TOP_ENTRY)return TOP_ENTRY;const P=toHSPlay(BUILTIN.find(p=>p.id==='pg-03')),A=P.decision.options[0],keep=[1,2,5],off=[-30,40],
+    only=ph=>({...ph,moves:(ph.moves||[]).filter(m=>keep.includes(m.p))}),m2=A.phases[1].moves.find(m=>m.p===2),m1=A.phases[1].moves.find(m=>m.p===1),
+    act=[only(P.phases[0]),P.phases[1],A.phases[0],{dur:1.6,note:'2 comes off 1\'s down screen toward the wing, and 1 fills the corner. The screen has done its job: from here, 5 and 2 read the defense.',moves:[{...m2,path:m2.path.slice(0,3)},m1]}],
+    base={id:'lab-top-entry',name:'Top Entry',court:'hs',showDefense:false,bar:true,ball:1,start:{...P.start,3:off,4:off},marks:{3:{kind:'none'},4:{kind:'none'}}};
+  return TOP_ENTRY={...base,phases:[...act,{dur:1.6,note:'Live from here: read the defense and respond. Nothing after this is scripted.'}],
+    live4:()=>({...base,id:'lab-top-entry-4on4',start:{...base.start,3:[-16.8,19.8]},marks:{4:{kind:'none'}},phases:[...act,{dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'}]})}}
 const PS_ID='aotg_pistol';
 xdDef('ps',{build:()=>({c:compile(PISTOL)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:PISTOL.marks})});
 function xaPaint(){const A=XA[LAB_X];if(!A||$('#labView').hidden)return;xdEnsure(A.key);xdDraw(A.key)}
@@ -7456,6 +7466,17 @@ const AOTG_DRILLS=[{id:'aotg_denial-backdoor-reads',name:'Denial & Backdoor Read
   execution:'5 faces the side away from the entry. 3 sets a down screen for 4, angled so 4 can come up toward the ball, and 4 reads the screen and the defender: come straight off it to the wing for the pass, keep going into a handoff with 5 and attack, or, if the defender overplays, cut backdoor to the basket. If the backdoor is not open, 4 clears through and 3 turns back toward 5: space for a pass or come to 5 for a handoff. 5 keeps the ball until a window opens. Rotate responsibilities after each repetition.',
   cues:['Screener: angle the screen so the cutter comes up toward the ball, and be set and still.','Cutter: step in to set up the defender, then read the screen.','Straight cut: tight off the screen, into the window on the wing.','Handoff: arrive together, take it on the move and turn the corner tight.','Backdoor: when the defender overplays, plant and go to the basket.','5: keep the ball until a window opens; no forced passes.','Screener: after the cut, turn back toward the ball. You are the next option.','The action starts the possession: read what the defense gives you after it.'],
   progressions:['3-on-0: start with 5 holding the ball and two perimeter players executing the screen and reads.','Live 3-on-3: initiate with the screening action and play live.','Live 4-on-4: include the original entry passer as the fourth offensive player.','Live 5-on-5: extend the action into collective team spacing and offensive continuity.'],
+  refs:['demo:help-defender-reads','foundation:passing-windows']},
+ /* coach brief 2026-12-18: the High 5 Entry into practice as Top Entry; the demonstration is the entry and down screen, then live play */
+ {id:'aotg_top-entry',name:'Top Entry',primary:{id:'offense',name:'Offense'},group:'Actions & Live Play',players:'3 (up to 10 for live 5-on-5)',equipment:'1 basketball',environment:'Half court',
+  sub:'An entry to 5 at the top and a down screen that start the possession, from 3-on-0 execution to live play.',
+  tags:[{id:'screening',name:'Screening'},{id:'timing',name:'Timing'},{id:'decision-making',name:'Decision-making'}],
+  objective:'Enter the ball to 5 at the top and use the down screen to start the possession, then play live: players choose the continuation by reading the defense. The action initiates the possession; it does not dictate the outcome.',
+  setup:'1 at the top with the ball, 2 low on the right wing, 5 on the left block. For 4-on-4, 3 starts on the left wing.',
+  constraints:'Start 3-on-0. Defenders are added through the progressions; guided defense uses controlled responses before play goes live.',
+  execution:'1 dribbles to the right slot as 5 lifts up the lane to the top, and 1 enters the ball to 5. 1 then sets a down screen for 2, and 2 comes off it toward the wing as 1 fills the corner. From there the possession is live: 5 and 2 read the defense. Rotate responsibilities after each repetition.',
+  cues:['1: dribble high to the slot to open the top.','5: lift straight up the lane and present a target at the top.','1: enter, then go and screen; set it wide and still.','2: set up the defender, then come off the screen toward the wing.','After the screen, nothing is scripted: read what the defense gives you.'],
+  progressions:['3-on-0: develop the entry, the down screen and the timing of the cut.','Guided defense: introduce defenders and controlled defensive responses to develop recognition and decision-making.','Live 3-on-3: initiate the possession with the entry and screen and allow players to respond naturally to the defense.','Live 4-on-4: add a fourth offensive player on the weak side.','Live 5-on-5: extend the action into team spacing, help defender reads and offensive continuity.'],
   refs:['demo:help-defender-reads','foundation:passing-windows']}];
 const pdId=p=>p+'_'+Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pdKeepId=(v,p)=>typeof v==='string'&&/^[\w-]{3,80}$/.test(v)?v:pdId(p);

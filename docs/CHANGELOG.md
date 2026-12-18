@@ -4,6 +4,19 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Snap: 5 at the top of the arc; Top Entry replaces Snap in Actions & Live Play (pending review)
+
+- **Snap:** 5 now lifts to the top of the arc for the entry instead of the high post. As the down screen develops, 5 dribbles a step or two toward the action (to about -4.6, 24.8), timed with the screen and 4's setup.
+  - Handoff reads (4, and 3 when the screener receives) now meet 5 at the left slot, outside the arc. 5 then rolls from there.
+  - The straight cut, backdoor and pop-out paths are unchanged; the passes now come from 5's new spot (about 15 ft to the wing, and a bounce pass down the lane on the backdoor).
+  - Every read was checked in all three versions. The screening relationship and the continuations are unchanged.
+- **Top Entry** (the High 5 Entry for practice) replaces Snap in Actions & Live Play, on Noblesville 7th West and in Help Defender Reads' Take it to the court.
+  - It is read from the High 5 Entry record at run time, not copied, and the record is unchanged.
+  - 1 dribbles to the slot and 5 lifts to the top for the entry. 1 down screens for 2, and 2 comes off toward the wing as 1 fills the corner. Then live play, with no decisions and no prescribed finish.
+  - 4-on-4 Live adds 3 on the left wing.
+  - New drill record `aotg_top-entry`.
+- Snap's detailed lesson with its reads stays on the Offensive Activation page in Basketball IQ. Its `aotg_snap` drill record is kept.
+
 ## 2026-12-18 — Offensive Activation: balanced rows (pending review)
 
 - The four Offensive Activation cards now sit 2 + 2.
