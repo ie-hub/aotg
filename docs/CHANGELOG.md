@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Offensive Activation laid out like 7th West
+
+- The Offensive Activation page now uses the 7th West Movement & Execution & Shooting layout: the full content width, with courts at least 240 px wide.
+  - All four cards sit in one row when they fit (about 1,100 px of content width; courts about 263 px at a 1440 window), then 2 × 2, then one column on phones.
+  - `oaBalance` picks the column count from the width and never leaves a card alone in a row. The old 2 + 2-only rule (`oaCols`) is removed.
+  - Cards share row tracks, so titles, courts and playback controls line up across each row.
+- Checked at 1440, 1100, 900 and 390 px, with every card played to its choices: the choice rows fit without overflow. Titles, descriptions, animations and branching are unchanged.
+- Scoped to Offensive Activation: 7th West and Help Defender Reads are unchanged.
+
 ## 2026-12-18 — High Entry: 1 to the wing; Pistol: handoff higher toward the wing
 
 - **High Entry (7th West card):** after the pass to 5, 1 clears to the right wing (20.8, 20.4), not the corner. 1 is still the weak-side spacer: about 21 ft from 2 at the end, outside the arc, with no screen. Commentary and drill record say "wing". Nothing else changed.
