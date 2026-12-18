@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Pressure: both support diagrams refined (pending review)
+
+- Both diagrams share a wider offensive alignment (`PR_POS`): 2 and 3 are about 2.5 ft wider and 2 ft higher. All other players are unchanged.
+- **Pressure With Support:** X4 and X5 moved about 3.5 ft out toward their corners and slightly higher, ready to collapse rather than already collapsed. X2 and X3 stay in the gaps, and the caption is unchanged. Ball at the Top already had X4 and X5 farther out, so it is not changed.
+- **Pressure Without Support:** X2 and X3 move with 2 and 3. The central oval is replaced by two subtle shaded driving gaps, one on each side of X1, carried down into the paint. A dashed drive by 1 runs through each. X4, X5 and the caption are unchanged.
+- New `gaps` option in the Foundations scene drawer: blurred polygons with a soft gradient. Checked on screen.
+
 ## 2026-12-18 — Defensive Foundations: content and diagram refinements (pending review)
 
 - **Containment → Influence the Direction:** one paragraph now covers lock-left and forcing baseline. The separate note below the figures is removed.
