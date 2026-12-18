@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Swinging the Floor & Ball Reversal: C and D pictures hidden for refinement
+
+- Foundations, Swinging the Floor & Ball Reversal, Maintain or Recreate an Advantage: "C · The drive is cut off" and "D · Recreate" are no longer shown. The section's text is unchanged.
+- Both pictures and their captions are kept in the file (`figsHold`, with a comment) for later refinement. Renaming it back to `figs` shows them again.
+
 ## 2026-12-18 — Passing Angles & Windows: C and D pictures removed
 
 - Foundations, Passing Angles & Windows, Creating Better Passing Opportunities: removed "C · Lift into the window" and "D · Cut into the window" with their captions. The list and note are unchanged.

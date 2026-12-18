@@ -344,3 +344,5 @@ Principles: `PRODUCT-DESIGN-STANDARD.md` §14. No implementation or architecture
 - **Zoom: opposite side and choice (future extension).** 3 and 4 run the same pin-down on the other side, and 5 chooses either side for the handoff (from the coach's Zoom recording). Not built yet.
 
 - **Screen Away and Screen Away & Slip as one interactive lesson** (coach, 2026-12-18): eventually, the defensive response decides whether the screener holds the screen or slips. For now the two are built and refined separately.
+
+- **Refine the Recreate pictures (Swinging the Floor & Ball Reversal)** — "C · The drive is cut off" and "D · Recreate" were hidden on 2026-12-18 for refinement. They are kept as `figsHold` in the Maintain or Recreate an Advantage section; rename to `figs` to restore them once refined.
