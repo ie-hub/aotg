@@ -4,6 +4,26 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Snap: high-post activation with branching reads; Noblesville 7th West header (pending review)
+
+- **Snap** comes from the High 5 Entry alignment, converted to the high school court. The High 5 Entry itself is unchanged.
+  - 1 dribbles to the right slot and enters to 5 at the high post. 5 turns away from the entry, 3 down screens for 4, and 2 lifts to keep the floor spaced.
+  - 4 reads the screen and the defender:
+    - **Straight cut** to the wing for the pass. 3 refills the corner.
+    - **Handoff** with 5, then penetration. 5 rolls and 3 lifts.
+    - **Backdoor** under the screen. Then 5 reads the window:
+      - **Pass to 4**, who finishes.
+      - **Not open:** 4 clears to the far corner and 3 turns back toward 5. 3 then either **spaces for the pass** or **comes to 5 for the handoff**. 5 keeps the ball through these continuations.
+  - Offense only, with concise phase commentary. The reads are choices in the same card controls as the other activations, not a sequence.
+- One record (`SNAP_SRC`, `snapPlay`) produces three versions:
+  - the five-player demonstration (Offensive Activation, card 04);
+  - the 3-on-0 action (5 with the ball, 3 and 4) in Actions & Live Play;
+  - 4-on-4 Live, which adds 1, the entry passer.
+  `oaCard` now lets a play name its own 4-on-4 version; Zoom and Pistol are unchanged.
+- Actions & Live Play now lists Zoom, Pistol and Snap, on Noblesville 7th West and in Help Defender Reads' Take it to the court. There is a new drill record `aotg_snap` with the coach's description and the four-step progression (3-on-0, live 3-on-3, live 4-on-4, live 5-on-5).
+- Checked every read in all three versions frame by frame. The closest spacing is the cutter brushing past the screen (about 2.7 ft) and the handoff arrivals. Every perimeter catch is outside the arc.
+- Noblesville 7th West: the first section's header is now "Concepts behind spacing, awareness and movement", replacing "Understand the Game" and its subtitle.
+
 ## 2026-12-18 — Positioning Lab moved out of AOTG into a standalone development file
 
 - New standalone **Positioning Lab.html** on the desktop, outside the repository and not published. It works offline from a local file with no AOTG and no network. Headings use fallback fonts offline.
