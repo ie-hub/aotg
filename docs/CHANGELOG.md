@@ -4,6 +4,17 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — High Entry: a single 4-on-4 initiating action (pending review)
+
+- The High Entry card in Actions & Live Play (Noblesville 7th West and Help Defender Reads' Take it to the court) is now one 4-on-4 action with 2, 3, 4 and 5. 1 is not on the floor.
+  - Start: 5 with the ball at the top, 3 on the left wing, 4 in the left corner, 2 in the right corner.
+  - 3 down screens for 4. 4 V-cuts down and in toward the basket, plants, and comes up tight off the screen's outside shoulder (about 2.5 ft) as 5 dribbles toward the action, so they arrive together.
+  - 4 takes the handoff at the left slot and attacks the middle. 5 rolls down the left of the lane, clear of the drive. 3 lifts behind the penetration to the left wing, about 19 ft from 4, for a passing window. 2 holds the weak-side corner.
+  - Then live 4-on-4. No decisions, passes or shots.
+- The 3-on-0 version and the 4-on-4 Live toggle are removed from this card. It is authored directly now rather than read from the High Entry (`pg-03`) record, which is unchanged.
+- The drill record `aotg_top-entry` is updated to match: 4 players, new description, setup, execution, cues and progressions. Ids are unchanged.
+- Snap is unchanged.
+
 ## 2026-12-18 — Zoom: 2's V-cut; Play aligned with the court; High 5 Entry renamed High Entry (pending review)
 
 - **Zoom, 2's movement only:**

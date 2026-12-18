@@ -6524,16 +6524,19 @@ function snapPlay(keep,from,o={}){const off=[-30,40],ph=f=>{const g={...f,moves:
 const SNAP_FULL=snapPlay([1,2,3,4,5],0,{id:'lab-snap-5'}); /* Offensive Activation: the initial demonstration with all five */
 const SNAP_4=snapPlay([1,3,4,5],0,{id:'lab-snap-4on4',live:true}); /* 4-on-4 Live: the entry passer joins */
 const SNAP=snapPlay([3,4,5],2,{id:'lab-snap',ball:5,start:{5:[0,25.4]},live4:()=>SNAP_4}); /* 3-on-0: 5 holds the ball at the top (kept for the Snap drill record; 7th West now shows High Entry) */
-/* High Entry practice card (coach brief 2026-12-18; named Top Entry until the rename, ids kept): the High Entry (pg-03, unchanged) as a practice demonstration for Actions & Live Play, read from that record at run
-   time (converted to the high school court), not copied. 1, 2 and 5: 1 dribbles to the slot, 5 lifts to the top and receives the entry, 1 sets a down screen
-   for 2, and 2 comes off it toward the wing as 1 fills the corner. Then live play: no decisions and no prescribed finish. 4-on-4 Live adds 3 on the weak side. */
-const TE_ID='aotg_top-entry';let TOP_ENTRY=null;
-function topEntryPlay(){if(TOP_ENTRY)return TOP_ENTRY;const P=toHSPlay(BUILTIN.find(p=>p.id==='pg-03')),A=P.decision.options[0],keep=[1,2,5],off=[-30,40],
-    only=ph=>({...ph,moves:(ph.moves||[]).filter(m=>keep.includes(m.p))}),m2=A.phases[1].moves.find(m=>m.p===2),m1=A.phases[1].moves.find(m=>m.p===1),
-    act=[only(P.phases[0]),P.phases[1],A.phases[0],{dur:1.6,note:'2 comes off 1\'s down screen toward the wing, and 1 fills the corner. The screen has done its job: from here, 5 and 2 read the defense.',moves:[{...m2,path:m2.path.slice(0,3)},m1]}],
-    base={id:'lab-top-entry',name:'High Entry',court:'hs',showDefense:false,bar:true,ball:1,start:{...P.start,3:off,4:off},marks:{3:{kind:'none'},4:{kind:'none'}}};
-  return TOP_ENTRY={...base,phases:[...act,{dur:1.6,note:'Live from here: read the defense and respond. Nothing after this is scripted.'}],
-    live4:()=>({...base,id:'lab-top-entry-4on4',start:{...base.start,3:[-16.8,19.8]},marks:{4:{kind:'none'}},phases:[...act,{dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'}]})}}
+/* High Entry practice card (coach brief 2026-12-18; ids kept from its first name, Top Entry). A single 4-on-4 initiating action with 2, 3, 4 and 5 (1 is not on
+   the floor): 5 has the ball at the top, 3 on the left wing, 4 in the left corner, 2 in the right corner. 3 down screens for 4; 4 V-cuts down and in toward the
+   basket, plants and comes up tight off the screen's outside shoulder as 5 dribbles toward the action; handoff; 4 attacks the middle, 5 rolls clear of the drive
+   down the left of the lane, and 3 lifts behind the penetration to the left wing for a passing window. 2 holds the weak-side corner. Then live 4-on-4. No
+   decisions, passes or shots. Snap is separate and unchanged. */
+const TE_ID='aotg_top-entry';
+const TOP_ENTRY={id:'lab-top-entry',name:'High Entry',court:'hs',showDefense:false,bar:true,ball:5,start:{1:[-30,40],2:[21,4.2],3:[-17.2,19.6],4:[-21,4.2],5:[0,25.4]},marks:{1:{kind:'none'}},
+ phases:[{dur:1.4,note:'3 sets a down screen for 4, angled so 4 comes up toward the ball. 4 V-cuts down and in toward the basket to set up the defender.',moves:[{p:3,t:'screen',path:[[-17.9,15.2],[-18.4,9.6]],back:[.42,.91]},{p:4,t:'cut',sharp:true,delay:.35,path:[[-17.6,4.4]]}]},
+  {dur:1.8,note:'4 plants and comes up tight off the screen, accelerating toward 5 as 5 dribbles toward the action: they arrive together.',moves:[{p:4,t:'cut',sharp:true,delay:.1,path:[[-21.4,9.4],[-20.2,14.4],[-11.6,24.4]]},{p:5,t:'dribble',delay:.35,path:[[-4.4,25.1],[-8.8,24.3]]}]},
+  {dur:2.1,handoff:[5,4],note:'5 hands the ball to 4, who turns the corner and attacks the middle. 5 rolls to the basket, clear of 4\'s path, and 3 lifts behind the drive to the wing, opening a passing window. 2 holds the weak-side corner.',
+   moves:[{p:4,t:'dribble',path:[[-9.8,26.2],[-7,25.4],[-4.2,22.8],[-1.8,19.6],[.2,16.8]]},{p:5,t:'cut',delay:.4,path:[[-9.4,19.8],[-7.4,14.2],[-4.4,9.6]]},{p:3,t:'cut',delay:.45,path:[[-19.8,12.6],[-19.6,16.4],[-18.4,19.4]]}]},
+  {dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'}]};
+const topEntryPlay=()=>TOP_ENTRY;
 const PS_ID='aotg_pistol';
 xdDef('ps',{build:()=>({c:compile(PISTOL)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:PISTOL.marks})});
 function xaPaint(){const A=XA[LAB_X];if(!A||$('#labView').hidden)return;xdEnsure(A.key);xdDraw(A.key)}
@@ -7469,15 +7472,15 @@ const AOTG_DRILLS=[{id:'aotg_denial-backdoor-reads',name:'Denial & Backdoor Read
   progressions:['3-on-0: start with 5 holding the ball and two perimeter players executing the screen and reads.','Live 3-on-3: initiate with the screening action and play live.','Live 4-on-4: include the original entry passer as the fourth offensive player.','Live 5-on-5: extend the action into collective team spacing and offensive continuity.'],
   refs:['demo:help-defender-reads','foundation:passing-windows']},
  /* coach brief 2026-12-18: the High Entry into practice (named Top Entry at first; id kept); the demonstration is the entry and down screen, then live play */
- {id:'aotg_top-entry',name:'High Entry',primary:{id:'offense',name:'Offense'},group:'Actions & Live Play',players:'3 (up to 10 for live 5-on-5)',equipment:'1 basketball',environment:'Half court',
-  sub:'An entry to 5 at the top and a down screen that start the possession, from 3-on-0 execution to live play.',
+ {id:'aotg_top-entry',name:'High Entry',primary:{id:'offense',name:'Offense'},group:'Actions & Live Play',players:'4 (up to 10 for live 5-on-5)',equipment:'1 basketball',environment:'Half court',
+  sub:'A down screen into a handoff from the top that starts the possession, then live 4-on-4 play.',
   tags:[{id:'screening',name:'Screening'},{id:'timing',name:'Timing'},{id:'decision-making',name:'Decision-making'}],
-  objective:'Enter the ball to 5 at the top and use the down screen to start the possession, then play live: players choose the continuation by reading the defense. The action initiates the possession; it does not dictate the outcome.',
-  setup:'1 at the top with the ball, 2 low on the right wing, 5 on the left block. For 4-on-4, 3 starts on the left wing.',
-  constraints:'Start 3-on-0. Defenders are added through the progressions; guided defense uses controlled responses before play goes live.',
-  execution:'1 dribbles to the right slot as 5 lifts up the lane to the top, and 1 enters the ball to 5. 1 then sets a down screen for 2, and 2 comes off it toward the wing as 1 fills the corner. From there the possession is live: 5 and 2 read the defense. Rotate responsibilities after each repetition.',
-  cues:['1: dribble high to the slot to open the top.','5: lift straight up the lane and present a target at the top.','1: enter, then go and screen; set it wide and still.','2: set up the defender, then come off the screen toward the wing.','After the screen, nothing is scripted: read what the defense gives you.'],
-  progressions:['3-on-0: develop the entry, the down screen and the timing of the cut.','Guided defense: introduce defenders and controlled defensive responses to develop recognition and decision-making.','Live 3-on-3: initiate the possession with the entry and screen and allow players to respond naturally to the defense.','Live 4-on-4: add a fourth offensive player on the weak side.','Live 5-on-5: extend the action into team spacing, help defender reads and offensive continuity.'],
+  objective:'Start the possession with the down screen and handoff from the top, played 4-on-4, then play live: players choose the continuation by reading the defense. The action initiates the possession; it does not dictate the outcome.',
+  setup:'5 at the top with the ball, 3 on the left wing, 4 in the left corner, 2 in the right corner.',
+  constraints:'Play 4-on-4. Defense can be guided at first, then live.',
+  execution:'3 sets a down screen for 4. 4 V-cuts down and in toward the basket, plants and comes up tight off the screen as 5 dribbles toward the action, so they meet at the handoff. 4 takes the handoff and attacks the middle; 5 rolls to the basket, clear of the drive; 3 lifts behind the penetration to the wing; 2 holds the weak-side corner. From there the possession is live. Rotate responsibilities after each repetition.',
+  cues:['3: set the screen wide and still, angled so 4 comes up toward the ball.','4: V-cut down and in, plant, then come off the screen tight.','5: dribble toward the action and arrive with 4; hand off at the hip.','4: turn the corner and attack the middle.','5: roll clear of the drive.','3: lift behind the penetration to open a passing window.','2: hold the weak-side corner.','After the handoff, nothing is scripted: read what the defense gives you.'],
+  progressions:['4-on-4 guided: introduce controlled defensive responses to develop recognition and timing.','Live 4-on-4: initiate with the action and play live.','Live 5-on-5: extend the action into team spacing, help defender reads and offensive continuity.'],
   refs:['demo:help-defender-reads','foundation:passing-windows']}];
 const pdId=p=>p+'_'+Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(6))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const pdKeepId=(v,p)=>typeof v==='string'&&/^[\w-]{3,80}$/.test(v)?v:pdId(p);
