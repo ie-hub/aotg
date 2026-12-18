@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Five standalone offensive actions (pending review)
+
+- **New Offensive Actions, beside Zoom and Pistol** (Basketball IQ → Actions, and the lesson selector): Baseline Drive — Pitch Back; Baseline Drift — Extra Pass; Pass — Screen Away; Pass — Screen Away & Slip; DHO — Penetration & Continuity. Each uses the existing lesson page, court, players, pathways and Play/Restart controls, and adds Copy animation beside Restart.
+- **From the coach's recordings:** starting spots, paths and the order of actions are read frame by frame on a feet grid. The recordings use a larger court (about a 22 ft arc and a 47 ft half court), so every spot is scaled by 0.9 about the basket to keep it in the same place relative to the arc, lane and corners. Perimeter spots sit just behind the arc.
+- **Timing:** movements the recordings draw one after another overlap where the action calls for it: 2 fills during 1's drive; 2 drifts and 1 relocates during 3's drive; 2 sets up as the screener arrives; the slip and 3's short dribble run with 2's cut; 1 spaces, 3 attacks and 2 lifts together in the DHO. Peak speeds are 16–24.5 ft/s, in line with Pistol.
+- **Screen Away:** a direct screening path; the screener is set and stationary before 2 cuts, with the back to the middle; 2 comes off within about 2.2 ft. **Slip:** 1 never sets the screen and keeps at least 5.4 ft from 2.
+- **DHO:** ends with 1's backdoor cut; no pass or finish is added.
+- Offense only; not in Take it to the court; no drills. Lesson copy (purpose, how it works, coaching points) is new and needs coach review.
+
 ## 2026-12-18 — Take it to the court: group name in the introduction; court corners (pending review)
 
 - The standalone "Movement & Execution" heading, its divider and its spacing are removed. The introduction now reads "**Movement and Execution** — Reinforce these concepts through purposeful practice." on one line, with the group name in semibold and the rest regular.

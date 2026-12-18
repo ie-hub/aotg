@@ -299,3 +299,5 @@ Principles: `PRODUCT-DESIGN-STANDARD.md` §14. No implementation or architecture
 - **Player simulator** (Phase 6): a separate, longer-term direction for player-facing recognition and decision training. Not required for the coach-focused launch.
 
 - **Zoom: opposite side and choice (future extension).** 3 and 4 run the same pin-down on the other side, and 5 chooses either side for the handoff (from the coach's Zoom recording). Not built yet.
+
+- **Screen Away and Screen Away & Slip as one interactive lesson** (coach, 2026-12-18): eventually, the defensive response decides whether the screener holds the screen or slips. For now the two are built and refined separately.

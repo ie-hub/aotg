@@ -2641,6 +2641,11 @@ body.v3 .rcom .cmute{margin-top:8px}
   <article class="x3Doc" id="labMain7" aria-label="Away" hidden></article>
   <article class="x3Doc" id="labMain9" aria-label="Zoom" hidden></article>
   <article class="x3Doc" id="labMain10" aria-label="Pistol" hidden></article>
+  <article class="x3Doc" id="labMain11" aria-label="Baseline Drive — Pitch Back" hidden></article>
+  <article class="x3Doc" id="labMain12" aria-label="Baseline Drift — Extra Pass" hidden></article>
+  <article class="x3Doc" id="labMain13" aria-label="Pass — Screen Away" hidden></article>
+  <article class="x3Doc" id="labMain14" aria-label="Pass — Screen Away &amp; Slip" hidden></article>
+  <article class="x3Doc" id="labMain15" aria-label="DHO — Penetration &amp; Continuity" hidden></article>
  </div>
 </section>
 <!-- ===================== /INSTRUCTIONAL LAB — MARKUP ===================== -->
@@ -4457,7 +4462,7 @@ function iqOpenLab(n){ciqGo('lab');if(CIQ.route==='lab'&&n!==LAB_X)labPickX(n)} 
 const IQ_RULE_LAB={'OA-R001':2,'OA-R002':8,'OA-R003':8};
 const IQ_LABS=()=>[{key:'lab:help-defender-reads',cats:['Reads'],title:'Help Defender Reads',st:'Interactive',rule:'OA-R003',lessons:[[8,'Middle & Perimeter'],[2,'Baseline']],ref:'Middle Perimeter Baseline Penetration'},
   {key:'lab:defensive-denial',n:3,cats:['Reads'],title:'Defensive Denial',xd:'x3',sum:'When the defense takes something away, recognize what it makes available.'},
-  ...[[4,'backdoor-cut','Backdoor Cut'],[5,'screen-down','Screen Down'],[6,'thru','Thru'],[7,'away','Away'],[9,'zoom','Zoom'],[10,'pistol','Pistol']].map(([n,k,ti])=>({key:'lab:'+k,n,cats:['Actions'],title:ti,xd:'xa'+n,sum:(()=>{try{return XA[n].purpose}catch(e){return ''}})()}))];
+  ...[[4,'backdoor-cut','Backdoor Cut'],[5,'screen-down','Screen Down'],[6,'thru','Thru'],[7,'away','Away'],[9,'zoom','Zoom'],[10,'pistol','Pistol'],[11,'baseline-drive-pitch-back','Baseline Drive — Pitch Back'],[12,'baseline-drift-extra-pass','Baseline Drift — Extra Pass'],[13,'pass-screen-away','Pass — Screen Away'],[14,'pass-screen-away-slip','Pass — Screen Away & Slip'],[15,'dho-penetration-continuity','DHO — Penetration & Continuity']].map(([n,k,ti])=>({key:'lab:'+k,n,cats:['Actions'],title:ti,xd:'xa'+n,sum:(()=>{try{return XA[n].purpose}catch(e){return ''}})()}))];
 function findItem(key){return catalog().find(i=>i.key===key)||null}
 function openItem(it,n){if(!it)return;
   if(it.kind==='lab'){iqOpenLab(n||it.n||it.lessons[0][0]);prefs.last=it.key;savePrefs();return}
@@ -5720,7 +5725,7 @@ function lbxSize(){if(LAB_X===2&&$('#labBP')&&!$('#labBP').hidden)return bpSize(
     maxW=one?m.width:m.width-340-22,availH=Math.max(260,innerHeight-r.top-18),w=Math.min(maxW,availH*VW/VH),h=w*VH/VW,d=devicePixelRatio||1;
   cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);lbxPaint()}
 /* Permanent names: drills and plans refer to a demonstration by key (demo:thru), so its number and location can change. Never rename a key */
-const LAB_LESSONS=[null,['help-defender-reads','Help Defender Reads'],['baseline-penetration','Help Defender Reads: Baseline'],['defensive-denial','Defensive Denial'],['backdoor-cut','Backdoor Cut'],['screen-down','Screen Down'],['thru','Thru'],['away','Away'],['help-defender-reads-v2','Help Defender Reads: Middle & Perimeter'],['zoom','Zoom'],['pistol','Pistol']].map(l=>l&&{key:l[0],title:l[1]});
+const LAB_LESSONS=[null,['help-defender-reads','Help Defender Reads'],['baseline-penetration','Help Defender Reads: Baseline'],['defensive-denial','Defensive Denial'],['backdoor-cut','Backdoor Cut'],['screen-down','Screen Down'],['thru','Thru'],['away','Away'],['help-defender-reads-v2','Help Defender Reads: Middle & Perimeter'],['zoom','Zoom'],['pistol','Pistol'],['baseline-drive-pitch-back','Baseline Drive — Pitch Back'],['baseline-drift-extra-pass','Baseline Drift — Extra Pass'],['pass-screen-away','Pass — Screen Away'],['pass-screen-away-slip','Pass — Screen Away & Slip'],['dho-penetration-continuity','DHO — Penetration & Continuity']].map(l=>l&&{key:l[0],title:l[1]});
 /* ===================== HELP DEFENDER READS V2 — LOGIC (coach review) =====================
    A second presentation of Lab lesson 1, not a second lesson. While V2 is open, V1's own court, playback bar, controls and commentary are moved
    into this page (labMount) and moved back when it closes, so both versions run the same data, animation and decisions. Coaching text is
@@ -5733,7 +5738,7 @@ function labMount(){const on=LAB_X===LAB_V2,V=$('#labV2'),lab=$('#labView .lab')
   v2Bar(on);
   const opening=on===V.hidden;if(opening){Object.assign(LAB,{look:0,act:null,react:null,reveal:false,start:true,sel:false});V2SEL=null;V2X1=null} /* each version opens on the initial alignment; V2's reads are not in V1's list */
   if(on&&opening){v2Restoring=true;setTimeout(()=>{v2Restore();labSit();labPaint();labSide()},0)} /* V2: the coach's saved selections, restored without playing; nothing is saved until then */
-  const lx=(LAB_X>=3&&LAB_X<=7)||LAB_X===9||LAB_X===10;$('#labLX').hidden=!lx;if(on)LAB.seen=LAB.look;V.hidden=!on;B.hidden=!bp;lab.hidden=on||bp||lx}
+  const lx=(LAB_X>=3&&LAB_X<=7)||(LAB_X>=9&&LAB_X<=15);$('#labLX').hidden=!lx;if(on)LAB.seen=LAB.look;V.hidden=!on;B.hidden=!bp;lab.hidden=on||bp||lx}
 /* V2's own arrangement of the same three playback buttons: icons with names and tooltips, and a progress line between them. V1's order, text and
    tooltips are put back on closing */
 const V2_BAR=[['labBarReplay','<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2.2 13.2 8 4 13.8z"/></svg>','Replay','Replay this demonstration'],
@@ -5994,7 +5999,7 @@ function v2Pick(j){if(v2KeepHide&&V2SEL!==j){LAB.hide=j;v2KeepHide=false}if(V2SE
    commentary the workspace, its remaining sections editorial bands. Nothing is rewritten; elements and ids are moved, so playback is unchanged */
 /* the lesson breadcrumb: Basketball IQ (back to the library, where it was) / the curriculum area */
 function iqCrumb(area){const s=cel('span','iqCrumb');s.append(btn('Basketball IQ',()=>ciqGo('library'),'iqBack'),' / '+area);return s}
-const LX_CRUMB={3:'Offensive Reads',4:'Offensive Actions',5:'Offensive Actions',6:'Offensive Actions',7:'Offensive Actions',9:'Offensive Actions',10:'Offensive Actions'};
+const LX_CRUMB={3:'Offensive Reads',4:'Offensive Actions',5:'Offensive Actions',6:'Offensive Actions',7:'Offensive Actions',9:'Offensive Actions',10:'Offensive Actions',11:'Offensive Actions',12:'Offensive Actions',13:'Offensive Actions',14:'Offensive Actions',15:'Offensive Actions'};
 function lxBuild(n){const A=$('#labMain'+n);if(!A||A.dataset.lx||!A.querySelector('.x3Demo'))return;A.dataset.lx='1';A.classList.add('lxPage');
   const sec=(c,...k)=>{const s=cel('section',c);s.append(...k);return s},kids=[...A.children],demo=A.querySelector('.x3Demo'),intro=[],bands=[];let demoSec=null;
   kids.forEach(k=>{if(k===demo)return;if(k.contains(demo)){demoSec=k;return}if(!demoSec&&!bands.length&&(k.matches('.fState,.fLede')||(k.matches('section')&&!k.querySelector('h2'))))intro.push(k);else bands.push(k)});
@@ -6007,13 +6012,13 @@ function lxBuild(n){const A=$('#labMain'+n);if(!A||A.dataset.lx||!A.querySelecto
   A.append(hero,sec('v2Play',court,side));bands.forEach((k,i)=>{const s=sec('lxSec'+(i%2?'':' alt'));s.append(...(k.matches('section')?[...k.children]:[k]));A.append(s)})}
 function lxMount(n){lxBuild(n);const X=$('#labLX'),A=$('#labMain'+n);if(!A||!A.dataset.lx)return;if(A.parentElement!==X)X.append(A);const t=A.querySelector('.v2Top');if(t)t.append($('#labExp'));
   X.hidden=false;$('#labView .lab').hidden=true}
-function labPickX(n){if(n===1)n=LAB_V2; /* the original Help Defender Reads now opens the current lesson */LAB_X=n;navMark();labMount();labStopDemo();lbxStop();x3Stop();[3,4,5,6,7,9,10].forEach(k=>$('#labMain'+k).hidden=n!==k);$('#labView .lab').classList.toggle('x3',n>=3);$('#labView .lab').classList.toggle('hdr',n===1);lselMark(n);
+function labPickX(n){if(n===1)n=LAB_V2; /* the original Help Defender Reads now opens the current lesson */LAB_X=n;navMark();labMount();labStopDemo();lbxStop();x3Stop();[3,4,5,6,7,9,10,11,12,13,14,15].forEach(k=>$('#labMain'+k).hidden=n!==k);$('#labView .lab').classList.toggle('x3',n>=3);$('#labView .lab').classList.toggle('hdr',n===1);lselMark(n);
   $('#labMain1').hidden=n!==1;$('#labMain2').hidden=n!==2;$('#labSit').hidden=n!==1&&n!==LAB_V2;$('#lab2Sit').hidden=n!==2;$('#labTitle').textContent=LAB_LESSONS[n].title;
   if(n===1||n===LAB_V2){labSit();labSide();requestAnimationFrame(labSize)}else if(n===2){lbxSit();lbxSide();requestAnimationFrame(lbxSize)}else if(n===3){x3Render();lxMount(3);requestAnimationFrame(x3Paint)}else{xaRender(n);lxMount(n);requestAnimationFrame(xaPaint)}}
 /* Lesson navigation: one selector that always reads "All Lessons" (the title names the open lesson, so it is disabled in the list).
    When the Lab joins Basketball IQ, this becomes the "← All Lessons" link back to the Library. */
 /* the lesson selector: a button and a listbox. Arrow keys, Home and End move; Enter or Space opens a lesson; Escape, Tab or a click outside closes */
-const LSEL=[LAB_V2,2,3,4,5,6,7,9,10],lselB=()=>$('#labExp .lselBtn'),lselL=()=>$('#lselList');
+const LSEL=[LAB_V2,2,3,4,5,6,7,9,10,11,12,13,14,15],lselB=()=>$('#labExp .lselBtn'),lselL=()=>$('#lselList');
 function lselMark(n){lselL().querySelectorAll('li').forEach(li=>li.setAttribute('aria-selected',String(+li.dataset.n===n)))}
 function lselPlace(){const r=lselB().getBoundingClientRect(),L=lselL(),w=Math.max(250,L.offsetWidth);L.style.top=Math.round(r.bottom+6)+'px';L.style.left=Math.round(Math.max(8,Math.min(r.right-w,innerWidth-w-8)))+'px'}
 function lselOpen(){const L=lselL();L.hidden=false;lselB().setAttribute('aria-expanded','true');lselPlace();(L.querySelector('[aria-selected=true]')||L.firstElementChild).focus()}
@@ -6058,7 +6063,7 @@ const XD={};
 function xdDef(k,o){XD[k]={T:0,T0:0,c:null,end:0,playing:false,raf:0,ldp:false,...o}}
 function xdStop(k){const d=XD[k];if(!d)return;cancelAnimationFrame(d.raf);d.playing=false}
 function x3Stop(){for(const k in XD)xdStop(k)}
-const LAB_BRAND=['x3','xa4','xa5','xa6','xa7','xa9','zm','xa10','ps','dbr','mps','mpc','mpf']; /* the Lab lesson courts and the drill demonstrations, drawn in the current HDR branding (2026-12-17) */
+const LAB_BRAND=['x3','xa4','xa5','xa6','xa7','xa9','zm','xa10','ps','xa11','xa12','xa13','xa14','xa15','dbr','mps','mpc','mpf']; /* the Lab lesson courts and the drill demonstrations, drawn in the current HDR branding (2026-12-17) */
 function x3Fit(cv){const r=cv.getBoundingClientRect();if(!r.width)return false;const d=devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.width*45.4/52*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}return true}
 function xdEnsure(k){const d=XD[k];if(!d.c){const b=d.build();if(!b)return null;d.c=b.c;d.T0=b.T0||0;d.T=d.T0;d.end=d.c.phases.length}return d}
 function xdDraw(k){const d=XD[k],cv=$('#'+k+'Court');if(!d||!cv||!x3Fit(cv)||!d.c)return;if(d.ldp)labLdpApply(d.c,d.T);const pt=()=>draw(cv,d.c,d.T,{def:true,focus:d.focus(d),...(d.opt?d.opt(d):{})});
@@ -6222,6 +6227,56 @@ XA[10]={key:'xa10',purpose:'A dribble handoff into a ball screen, timed as one c
   whenH:'How it works',when:['1 dribbles from the slot toward the wing.','2 lifts from low on the wing, timed to meet 1, and takes the handoff on the move.','1 spaces to the corner as 5 comes up and sets a legal, stationary ball screen for 2.','2 uses the screen and penetrates toward the middle. 5 rolls to the basket, and 1 lifts from the corner along the perimeter as an outlet.'],
   points:['Time the lift: 2 leaves as 1 arrives, so neither one waits.','1 hands off from a solid, balanced base; 2 takes the ball with momentum.','5 is set and still before 2 comes off the screen.','One rhythm: the ball screen arrives while 2’s defender is still recovering from the handoff.','Come off the screen tight and get downhill toward the middle.','5 rolls once 2 has used the screen; 1 lifts to keep the floor spaced and give 2 an outlet.'],refs:[]};
 xdDef('xa10',{build:()=>({c:compile(PISTOL)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:PISTOL.marks})});
+/* Five standalone offensive actions (coach brief 2026-12-18), from the coach's recordings: starting spots, paths and the order of actions are read from them on a feet
+   grid. The recordings use a larger court (about a 22 ft arc, 47 ft half court), so every spot is scaled by 0.9 about the basket to keep it in the same place relative
+   to the arc, lane and corners, and perimeter spots sit just behind the arc. Movements overlap where the recordings draw them one after another. Offense only. */
+const A5_BDP={id:'lab-baseline-drive-pitch-back',name:'Baseline Drive — Pitch Back',showDefense:false,bar:true,ball:1,start:{1:[16.8,17.5],2:[4.1,27.3],3:[-30,40],4:[-30,40],5:[-30,40]},marks:{3:{kind:'none'},4:{kind:'none'},5:{kind:'none'}},
+ phases:[{dur:2.4,note:'1 attacks the baseline from the right wing. As 1 gets past the defense, 2 fills from the slot into the space 1 left.',moves:[{p:1,t:'dribble',path:[[16.9,15.3],[16.5,12.0],[14.9,8.8],[12.1,6.0],[8.8,4.6],[5.9,4.2]]},{p:2,t:'cut',delay:0.2,path:[[7.7,26.9],[11.5,25.4],[14.7,22.8],[16.8,19.5],[17.7,16.4],[18.7,14.4]]}]},
+  {dur:1.0,pass:[1,2],note:'1 stops on two feet and pitches the ball back to 2 on the wing.',moves:[]}]};
+const A5_BDX={id:'lab-baseline-drift-extra-pass',name:'Baseline Drift — Extra Pass',showDefense:false,bar:true,ball:1,start:{1:[-6.5,39.9],2:[-16.0,21.9],3:[16.7,21.0],4:[-30,40],5:[-30,40]},marks:{4:{kind:'none'},5:{kind:'none'}},
+ phases:[{dur:1.4,note:'1 dribbles toward the right slot.',moves:[{p:1,t:'dribble',path:[[-3.2,37.1],[0.9,35.3],[4.1,34.2],[5.9,33.7]]}]},
+  {dur:1.0,pass:[1,3],note:'1 passes to 3 on the right wing.',moves:[]},
+  {dur:2.7,note:'3 attacks the baseline. As the drive develops, 2 drifts to the opposite corner and 1 relocates to the opposite wing, spaced away from 2.',moves:[{p:3,t:'dribble',path:[[17.3,18.7],[17.0,14.9],[15.1,10.4],[11.7,6.7],[8.1,5.0],[4.9,4.9]]},{p:2,t:'cut',delay:0.22,path:[[-17.4,18.8],[-18.8,14.6],[-19.9,9.5],[-20.3,4.5]]},{p:1,t:'cut',delay:0.2,path:[[2.3,31.3],[-2.3,28.5],[-7.6,25.4],[-13.7,21.8]]}]},
+  {dur:1.1,pass:[3,2],note:'3 passes to 2 in the corner.',moves:[]},
+  {dur:1.1,pass:[2,1],note:'2 makes the extra pass to 1 on the wing.',moves:[]}]};
+const A5_PSA={id:'lab-pass-screen-away',name:'Pass — Screen Away',showDefense:false,bar:true,ball:1,start:{1:[-6.5,39.9],2:[-19.4,14.8],3:[16.7,21.0],4:[-30,40],5:[-30,40]},marks:{4:{kind:'none'},5:{kind:'none'}},
+ phases:[{dur:1.4,note:'1 dribbles toward the right slot.',moves:[{p:1,t:'dribble',path:[[-3.2,37.1],[0.9,35.3],[4.1,34.2],[5.9,33.7]]}]},
+  {dur:1.0,pass:[1,3],note:'1 passes to 3.',moves:[]},
+  {dur:2.2,note:'1 screens away for 2: a direct path to the screen, set and stationary, back to the middle. 2 sets up the cut by stepping toward the baseline.',moves:[{p:1,t:'screen',path:[[2.3,31.1],[-2.9,27.3],[-7.7,23.4],[-11.3,19.8],[-13.1,17.5]],back:[0.5,0.87]},{p:2,t:'cut',delay:0.55,path:[[-19.4,13.3],[-19.0,12.5]]}]},
+  {dur:1.9,pass:[3,2],note:'2 comes tightly off the screen toward the middle of the floor, and 3 passes to 2.',moves:[{p:2,t:'cut',path:[[-18.4,14.4],[-16.9,17.1],[-14.9,19.1],[-13.0,19.8],[-10.1,20.9],[-6.1,21.6],[-1.6,21.7]]}]}]};
+const A5_PSS={id:'lab-pass-screen-away-slip',name:'Pass — Screen Away & Slip',showDefense:false,bar:true,ball:1,start:{1:[-6.5,39.9],2:[-19.4,14.8],3:[16.7,21.0],4:[-30,40],5:[-30,40]},marks:{4:{kind:'none'},5:{kind:'none'}},
+ phases:[{dur:1.4,note:'1 dribbles toward the right slot.',moves:[{p:1,t:'dribble',path:[[-3.2,37.1],[0.9,35.3],[4.1,34.2],[5.9,33.7]]}]},
+  {dur:1.0,pass:[1,3],note:'1 passes to 3.',moves:[]},
+  {dur:2.2,note:'1 approaches the screening spot for 2. 2 sets up the cut by stepping toward the baseline.',moves:[{p:1,t:'cut',path:[[2.3,31.1],[-2.9,27.3],[-7.7,23.4],[-11.2,20.0],[-12.2,18.7]]},{p:2,t:'cut',delay:0.55,path:[[-19.4,13.3],[-19.0,12.5]]}]},
+  {dur:1.9,note:'2 moves toward the middle. Instead of holding the screen, 1 slips toward the basket, staying clear of 2. 3 takes a short dribble toward the middle to improve the passing angle.',moves:[{p:2,t:'cut',path:[[-18.4,14.4],[-17.1,17.3],[-15.1,19.8],[-12.6,21.0],[-9.5,21.8],[-5.8,21.9],[-1.6,21.7]]},{p:1,t:'cut',delay:0.12,path:[[-11.3,17.4],[-9.2,15.3],[-6.7,13.1],[-4.3,11.5]]},{p:3,t:'dribble',delay:0.45,path:[[15.7,22.1],[14.0,23.4],[12.7,24.2]]}]},
+  {dur:1.0,pass:[3,1],note:'3 passes to 1 on the slip.',moves:[{p:1,t:'cut',path:[[-3.2,10.2]]}]}]};
+const A5_DHO={id:'lab-dho-penetration-continuity',name:'DHO — Penetration & Continuity',showDefense:false,bar:true,ball:1,start:{1:[-6.5,39.9],2:[-20.9,8.1],3:[16.7,21.0],4:[-30,40],5:[-30,40]},marks:{4:{kind:'none'},5:{kind:'none'}},
+ phases:[{dur:2.3,note:'1 dribbles toward 3 on the right wing. 3 steps toward 1 to receive the handoff.',moves:[{p:1,t:'dribble',path:[[-3.2,37.1],[1.4,33.5],[6.3,29.7],[10.4,26.3],[13.7,23.8]]},{p:3,t:'cut',delay:0.6,path:[[16.4,21.6],[15.8,22.1]]}]},
+  {dur:0.9,handoff:[1,3],note:'1 hands the ball off to 3.',moves:[]},
+  {dur:2.6,note:'1 spaces toward the right wing as 3 attacks the middle of the floor. 2 spaces up from the opposite side to create a passing window.',moves:[{p:1,t:'cut',path:[[13.5,21.4],[14.3,18.9],[15.7,15.8],[16.7,13.3]]},{p:3,t:'dribble',delay:0.35,path:[[13.9,22.7],[10.3,22.5],[6.8,21.5],[4.0,19.8],[1.6,17.6],[0.0,15.5]]},{p:2,t:'cut',delay:0.55,path:[[-20.7,10.6],[-19.8,13.5],[-17.6,16.0],[-14.6,17.1]]}]},
+  {dur:1.1,pass:[3,2],note:'3 passes to 2.',moves:[]},
+  {dur:2.9,note:'3 clears toward the opposite baseline as 2 attacks toward the middle. 1 sets up the defender with a short step away from the basket.',moves:[{p:3,t:'cut',path:[[-3.6,15.1],[-7.6,14.0],[-10.8,11.9],[-13.1,9.3],[-14.8,7.6]]},{p:2,t:'dribble',delay:0.15,path:[[-13.7,19.2],[-10.8,21.8],[-6.7,23.6],[-1.8,24.3],[3.2,23.6],[8.2,21.5]]},{p:1,t:'cut',delay:0.55,path:[[17.9,14.9],[18.8,16.1]]}]},
+  {dur:1.3,note:'1 cuts backdoor: the backdoor opportunity.',moves:[{p:1,t:'cut',path:[[15.7,13.4],[11.9,10.1],[8.6,7.4],[6.6,5.7]]}]}]};
+XA[11]={key:'xa11',copy:['Baseline Drive — Pitch Back',A5_BDP],purpose:'A baseline drive that pulls the defense down, with 2 filling the space behind it for the pitch back.',src:'Coach-supplied movement. Offense only: defensive reactions and further reads come later.',
+  whenH:'How it works',when:['1 attacks the baseline from the right wing.','As 1 drives, 2 fills from the slot into the space 1 left on the wing.','1 stops on two feet and pitches the ball back to 2.'],
+  points:['Drive with purpose: get past the defender and draw help before pitching back.','2 leaves as 1 gets past the defense: fill behind the drive, not beside it.','2 arrives on the wing with hands and feet ready to catch and shoot.','1 jump stops under control on the baseline and delivers a firm pass back out.'],refs:[]};
+xdDef('xa11',{build:()=>({c:compile(A5_BDP)}),focus:()=>1,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_BDP.marks})});
+XA[12]={key:'xa12',copy:['Baseline Drift — Extra Pass',A5_BDX],purpose:'A baseline drive answered by a drift to the corner and an extra pass, moving the ball faster than the defense can recover.',src:'Coach-supplied movement. Offense only: defensive reactions and further reads come later.',
+  whenH:'How it works',when:['1 dribbles toward the right slot and passes to 3 on the right wing.','3 attacks the baseline. As the drive develops, 2 drifts from the wing to the opposite corner.','1 relocates to the opposite wing, spaced away from 2.','3 passes to 2 in the corner, and 2 makes the extra pass to 1 on the wing.'],
+  points:['3 drives to draw the help defender away from 2.','2 drifts with the drive and arrives in the corner ready to catch.','1 relocates to the wing, not toward 2: keep the two shooters spaced apart.','The extra pass beats the closeout: catch, and move the ball on when the defender comes hard.'],refs:[]};
+xdDef('xa12',{build:()=>({c:compile(A5_BDX)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_BDX.marks})});
+XA[13]={key:'xa13',copy:['Pass — Screen Away',A5_PSA],purpose:'Pass and screen away: the passer screens for a teammate on the opposite side, who comes off it toward the middle for the catch.',src:'Coach-supplied movement. Offense only: defensive reactions and further reads come later.',
+  whenH:'How it works',when:['1 dribbles toward the right slot and passes to 3.','1 screens away for 2 on the opposite side: set, stationary, back to the middle of the floor.','2 sets up the cut by stepping toward the baseline, then comes tightly off the screen toward the middle.','3 passes to 2 coming off the screen.'],
+  points:['Screen with purpose: go directly to the screening spot, not wide.','Screener: angle the screen so your back faces where the cutter is going.','2: set up the cut, wait for the screen, and come off shoulder to shoulder.','3: pass as 2 comes off the screen, leading 2 toward the middle.'],refs:[]};
+xdDef('xa13',{build:()=>({c:compile(A5_PSA)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_PSA.marks})});
+XA[14]={key:'xa14',copy:['Pass — Screen Away & Slip',A5_PSS],purpose:'Pass and screen away, with the screener slipping to the basket instead of holding the screen.',src:'Coach-supplied movement. Offense only: defensive reactions and further reads come later.',
+  whenH:'How it works',when:['The same alignment and start as Pass — Screen Away: 1 dribbles toward the right slot and passes to 3.','1 approaches the screening spot for 2, and 2 moves toward the middle.','Instead of holding the screen, 1 slips toward the basket.','3 takes a short dribble toward the middle to improve the passing angle and passes to 1.'],
+  points:['Sell the screen: 1 arrives as if to screen, then slips before contact.','Keep separation: 2 goes high toward the middle; 1 slips low toward the basket.','3’s short dribble opens the passing window to the slipping screener.','Lead the slip: pass ahead of 1, toward the basket.'],refs:[]};
+xdDef('xa14',{build:()=>({c:compile(A5_PSS)}),focus:()=>1,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_PSS.marks})});
+XA[15]={key:'xa15',copy:['DHO — Penetration & Continuity',A5_DHO],purpose:'One action flowing into the next: a dribble handoff, penetration, a pass back out, a second attack and a backdoor cut.',src:'Coach-supplied movement. Offense only: defensive reactions and further reads come later.',
+  whenH:'How it works',when:['1 dribbles toward 3 on the right wing and hands the ball off.','1 spaces toward the right wing as 3 attacks the middle of the floor.','2 spaces up from the opposite side to create a passing window, and 3 passes to 2.','3 clears toward the opposite baseline as 2 attacks toward the middle.','1 sets up the defender with a short step away from the basket, then cuts backdoor.'],
+  points:['Hand off and get out of the way: 1 spaces so 3 has room to attack.','2 moves up to give 3 a clear passing window.','Pass and clear: 3 empties the lane for the next attack.','2 attacks again: the second attack builds on the first.','1 reads the defender: a short step away sets up the backdoor cut.','No set ending: the action creates the opportunity, and the players read it.'],refs:[]};
+xdDef('xa15',{build:()=>({c:compile(A5_DHO)}),focus:()=>3,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_DHO.marks})});
 /* the Pistol drill demonstrates with the lesson's own PISTOL play, like Zoom */
 const PS_ID='aotg_pistol';
 xdDef('ps',{build:()=>({c:compile(PISTOL)}),focus:()=>2,opt:d=>({def:false,extra:labSetBar(d.c),marks:PISTOL.marks})});
@@ -6234,6 +6289,7 @@ function xaRender(n){const A=XA[n],el=$('#labMain'+n);if(!A||el.dataset.built)re
     <div><span class="xaH">${A.whenH||'When it is effective'}</span><ul class="fList">${A.when.map(t=>`<li>${t}</li>`).join('')}</ul>
      <span class="xaH">Coaching points</span><ol class="fQs">${A.points.map(t=>`<li>${t}</li>`).join('')}</ol>
      ${A.read?`<span class="xaH">${A.read[0]}</span>${A.read.slice(1).map(t=>`<p style="font-size:15px;margin:0 0 8px">${t}</p>`).join('')}`:''}${A.refs.length?`<span class="xaH">Related instruction</span><div class="f2See">${A.refs.map(([g,h,d])=>`<div><h3>${h}</h3><p style="font-size:15px">${d}</p><button class="gold fWatch" type="button" data-xa="${g}">Open ${h} ▶</button></div>`).join('')}</div>`:''}</div></div>`;
+  if(A.copy){const ctl=el.querySelector('.x3Ctl');ctl.insertBefore(animCopyBtn(()=>{const x=xdEnsure(k);return {name:A.copy[0],play:A.copy[1],c:x.c,opt:T=>XD[k].opt({...x,T})}}),ctl.querySelector('.x3T'))} /* the five standalone actions (2026-12-18) carry Copy animation */
   xdWire(k);el.querySelectorAll('[data-xa]').forEach(b=>b.onclick=()=>{x3Stop();if(b.dataset.xa==='x3')labPickX(3);else xaHdr(n===5?'screenDown':'backdoor')})}
 new ResizeObserver(()=>xaPaint()).observe($('#labView'));
 /* ===================== /LAB 04 / 05 — LOGIC ===================== */
