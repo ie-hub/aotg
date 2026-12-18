@@ -1,0 +1,9 @@
+# Recovery checkpoints and historical material stay on disk, not in version control
+backups/
+archive/
+# System and tool clutter
+.DS_Store
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env

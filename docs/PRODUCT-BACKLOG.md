@@ -1,0 +1,301 @@
+# Art of the Game | Product roadmap and backlog
+
+The first section governs product direction, and is the only place the roadmap is kept. Everything after it is backlog: items, not instructions. Each item and each roadmap phase needs its own brief before work starts. Basketball content follows `BASKETBALL-CURRICULUM-STANDARD.md`; the concept inventory, coverage and gaps are in `BASKETBALL-CURRICULUM-MAP.md`. Initial commercial development is coach-first.
+
+## Strategic direction and roadmap (approved 2026-12-16)
+
+### Positioning
+Art of the Game is a basketball education, teaching and development platform supported by coaching software.
+- **Primary value:** helping coaches understand basketball, become better teachers, and develop players who recognize situations and make independent decisions.
+- **How we compete:** on basketball understanding and connected developmental value, not feature count.
+- **Feature overlap** with basketball.dev, Hoops Geek, Elite Hoops, CoachCanvas, FastDraw and other coaching products is expected. Interactive branching, animation and practice planning are enabling capabilities, not differentiators on their own.
+
+### Product pillars
+| Pillar | Role |
+|---|---|
+| Foundations | Understand |
+| Basketball IQ | Explore |
+| Drill Library | Reinforce |
+| Practice Planner | Apply and Reflect |
+| Play Studio | Create (temporarily out of the active product, 2026-12-17) |
+
+Foundations and Basketball IQ are the primary differentiation. The active product focuses on Foundations, Basketball IQ, Drill Library and Practice Planner. Play Studio is temporarily removed from the active experience (navigation and Overview); its code, route and saved plays are kept for future development.
+
+### Governing product principles
+- Basketball understanding comes first.
+- Compete on value, not feature count.
+- Teach transferable concepts.
+- Connect the instructional experience.
+- Recognize before prescribing.
+- Earn the interactivity.
+- Protect previously approved basketball mechanics and instructional behavior.
+- Grow basketball content faster than software.
+- Standardize the experience, not the basketball.
+- Easy to adopt, easy to use and easy to leave. Users own their original content and can take it with them (Design Standard §14).
+
+**Evaluating a proposed feature.** Judge it by its contribution to basketball understanding, teaching effectiveness, connected curriculum, recurring coaching value and commercial competitiveness.
+
+### Roadmap
+**Phase 1 — Complete the Coaching Foundation** (current)
+- Complete initial Practice Analytics. (Built and approved 2026-12-16.)
+- Maintain and refine the Drill Library, Practice Planner and printing, based on actual use.
+- Avoid unnecessary feature expansion.
+
+**Phase 2 — Flagship Basketball Curriculum**
+- Expand offensive foundations, activation, reads and individual actions.
+- Prioritize offensive continuity and transferable decision-making.
+- Develop a complementary defensive understanding curriculum, beginning with the approved Defensive Foundations concepts, one at a time.
+- Restructure Foundations around a ground-up teaching progression, preserving approved content.
+- Teach the relationships between space, defense, personnel, timing and advantages.
+- *Backlog:* Curriculum priorities; Next; For basketball review.
+
+**Phase 3 — Connected Player Development**
+- Develop curated drills alongside their instructional lessons.
+- Establish developmental progressions, from recognition through live application.
+- Connect foundations, lessons, demonstrations, drills and sample practice plans.
+- Develop a Player Development & Fundamentals curriculum that connects individual technique to understanding, decisions and drills.
+- Eventually support discovering curriculum through basketball concepts and common coaching problems.
+- *Backlog:* Player Development & Fundamentals; Connected Drill Library; connected practice drills; connected concept navigation; coach learning pathway.
+
+**Phase 4 — Team Basketball**
+- Expand man-to-man offense and defense, zone offense and defense, press, press break, transition and special situations.
+- Develop a curated Play Library that illustrates basketball principles within structured plays.
+- Prioritize understanding systems over memorizing predetermined movements.
+
+**Phase 5 — Commercial Readiness** (may progress alongside curriculum development)
+- Hosted product, accounts, cloud persistence, reliability, responsive usability, sharing, onboarding and subscriptions.
+- User ownership and portability: exports, straightforward cancellation, and content retrieval before account deletion.
+- Begin coach beta testing once a meaningful connected curriculum is available.
+- *Backlog:* User ownership and portability; Pre-launch instructional experience, including the items marked "before coach beta".
+
+**Phase 6 — Product Extensions**
+- Play Studio with coach-created plays, actions, animations and decisions, exportable by the coach who made them.
+- Player-facing basketball learning and decision-making.
+- Additional collaboration capabilities, based on demonstrated demand.
+- *Backlog:* Play Studio; player simulator.
+
+**Not prioritized:** statistics, rotations, roster management and generic team administration, unless future evidence establishes meaningful product value.
+
+**Deferred is not deleted.** Every earlier backlog item stays below. Items without a phase (Court Explorer, Film Study & Scouting, telestration, orientation indicators) stay under Future until they are evaluated.
+
+### Development priorities
+- After initial Practice Analytics, aim for about 70% of development effort on basketball curriculum, curated drills and connected teaching resources.
+- Make content authoring more efficient without sacrificing basketball accuracy.
+- Keep the three instructional formats (below). Use interactivity only where it meaningfully improves instruction.
+- Develop content and its instructional experience together. Visual and UX refinement is continuous (`PRODUCT-DESIGN-STANDARD.md` §12), not a separate phase or a platform-wide redesign.
+
+## Current
+- **Basketball review of Baseline Penetration** (six situations, nine continuations) and of the Help Defender Reads refinement (five situations and Corner help), against curriculum standard §2, §7 and §8.
+
+## Committed product direction: Connected Drill Library & Practice Planner (approved 2026-12-14)
+**Status:** committed core component of Art of the Game, not an optional idea. Built 2026-12-15: Drill Library (pending review), Practice Planner with history (approved) and three print formats (approved). Maintain and refine from actual use (Phase 1); curated drills and lesson connections grow in Phase 3. Architecture notes: `PRODUCT-ARCHITECTURE.md` §8.
+
+**Roadmap placement:** see the roadmap above. It replaces the six-step order recorded here on 2026-12-14.
+
+**Instructional purpose.** Extend the coaching philosophy into a complete development cycle: See It → Understand It → Teach It → Reinforce It → Apply It → Reflect. It connects Foundations, Basketball IQ, instructional demonstrations, drills and practice planning. The aim is to help coaches turn basketball understanding into purposeful player and team development, not to provide scheduling software.
+
+**Connected Drill Library**
+- Drills and basketball concepts are linked many-to-many. One drill may reinforce several foundational principles, offensive reads, defensive reads and instructional actions.
+- A developed drill supports:
+  - instructional objectives;
+  - setup and organization;
+  - execution;
+  - defensive constraints, where they apply;
+  - coaching cues;
+  - common mistakes;
+  - progressions and regressions;
+  - related basketball concepts;
+  - visual or animated demonstrations, where appropriate.
+- Coaches can find relevant drills from inside instructional lessons and add them to a practice plan.
+- Proposed drill concepts are recorded under Future. They are not finalized drills.
+
+**Practice Planner**
+- Plans:
+  - create, edit, save and duplicate them;
+  - set a practice-level instructional emphasis;
+  - print them in a print-friendly layout.
+- Activities:
+  - add drills straight from the Drill Library;
+  - create and save custom drills;
+  - add unrestricted custom activities;
+  - reorder, modify and remove activities easily;
+  - add coaching notes to each activity.
+- Times and durations are calculated automatically.
+- History:
+  - historical practice records;
+  - search and filtering of previous practices;
+  - optional post-practice reflections.
+- Data persists reliably.
+- **Copy on use:** a coach can modify a drill inside their own plan without changing the library drill.
+- **History is preserved:** a saved plan keeps its own drill content, durations, coaching notes and instructional emphasis. Later Drill Library changes must not silently rewrite historical records.
+
+**Coaching philosophy**
+- Coaches don't have to adopt our curriculum, drills, offensive philosophy or instructional sequence to use the Planner.
+- Entirely custom practices are fully supported. Our instructional resources are offered where they help.
+- The Planner supports coaching creativity rather than restricting it.
+
+**Rosterly**
+- Rosterly, our separate team-management product, is on hold.
+- Its existing Practice Plans and Drill Library (in the original Rosterly `comms.html`) should be evaluated for reuse and adaptation rather than recreated unnecessarily.
+- Before implementation, review its code, dependencies, data structures and reusable interface components. Adapt what's reused to the Art of the Game design language and the connected curriculum.
+- Do not import unrelated Rosterly team-management functionality.
+- The Planner must work independently of Rosterly.
+- The location of `comms.html` is to be confirmed: it is not in this project folder.
+
+## Committed product direction: three instructional formats (approved 2026-12-14)
+Guiding principle: **Teach once. Reinforce in context. Use everywhere.**
+
+- **Explain & Compare:** editorial instruction with comparative court illustrations (the Foundations).
+- **Explain & Demonstrate:** editorial instruction with a focused, playable demonstration. First reference: Defensive Denial (OA-R004), Lab Experiment 03.
+- **Explore & Decide:** interactive experiences with multiple decisions, defensive reactions and continuations (Help Defender Reads, Baseline Penetration).
+
+These are instructional formats, not separate software systems.
+
+**Future coaching connections (not built):**
+- The Explain & Demonstrate format will support the Drill Library and Practice Planner.
+- While preparing practice, coaches will review the relevant concept, its visual demonstrations and its talking points.
+- One authoritative demonstration serves every context: lesson, drill, practice plan. It is referenced, never copied, so animation data is not duplicated.
+
+## For basketball review (recorded, not scheduled)
+- **Deferred: remaining Instructional Lab defensive starting positions** (recorded 2026-12-13). Perimeter dribble, Overplay / denial, Lost visual awareness and Balanced position are paused. Sinking into Help: Middle Drive is the coach-approved reference (tag `lab-approved-middle-drive`) for future Lab development.
+- **X3 movement in Help Defender Reads:** coach concern recorded on 2026-12-13. Not changed during the restoration.
+- **Switching vs. recovery across the other X3 starting positions** (outstanding basketball review, recorded 2026-12-13). Switching means the defenders exchange offensive assignments. Recovery means each defender returns to their original assignment after temporary help or disruption. The animation must show the reaction that is selected. Only the middle-drive Screen Down was corrected in the Lab. The other positions still pair "Defense recovers" with the authored switch animation and need review. Do not expand a correction to them without a brief.
+- **Player body-orientation indicators** (possible future enhancement, not to be implemented yet): subtle indicators of screening angle, defensive positioning and footwork. Screen orientation is already authored as data (`back`) in the middle-drive Lab demos; it is not drawn yet.
+
+### Help defense concepts (approved 2026-12-16, not scheduled)
+
+- **X4 commits to deeper penetration:** X3 prepares to rotate to 4, and X4 recovers to 3 when appropriate.
+- **Contextual X-out rotations** and collective defensive recovery.
+- **Hybrid defensive engine:** automatic routine positioning adjustments combined with authored defensive decisions and instructional control.
+
+- **HDR V2 screen down, future defensive response: X4 Goes Under** (coach brief 2026-12-17, not built). X4 goes under 3's screen instead of trailing, which opens a potential flare for 4. Retained for a later brief, with the curl and flare branches.
+
+## Next
+- **Initial Practice Analytics** (Phase 1): built and approved 2026-12-16. Time follows each activity's one primary category; secondary tags never add minutes.
+- **Curriculum (Phase 2; the main effort after analytics, and after coach approval of the baseline):**
+  1. Offensive Advantage Framework.
+  2. Floor Spacing.
+  3. Gap Creation & Recognition.
+  4. The remaining approved foundational concepts.
+- **Instructional Scenario Navigation & Discoverability** (High, before coach beta). See Pre-launch. Any new interaction is built as a Category C experiment on a branch.
+- The next lesson is chosen after review: for example Penetration Containment, the dedicated Screen Down lesson, or a foundational lesson.
+
+## Curriculum priorities
+Domains, classification and approved concepts: curriculum standard §13. Coverage, gaps and overlaps: `BASKETBALL-CURRICULUM-MAP.md`.
+- **Foundational instructional lessons (before launch):** turn the approved principles (curriculum standard §1–2) into lessons, including single, double and triple gaps.
+  - Formats: visual explanations, comparative demonstrations, animated examples, interactive defensive reactions, meaningful offensive decisions, connected representative possessions.
+  - Not every principle needs to be a branching lesson.
+- **Connected curriculum:** link principles to the reads, actions and possessions they govern. Reuse existing assets where basketball accuracy allows.
+- **Reads beyond penetration:** the same reads arising from perimeter dribbling, ball reversal and other movement.
+- **Dedicated Screen Down lesson** with coverage comparisons, reusing existing possessions:
+  - X4 is caught on the screen and 4 gains separation.
+  - Both defenders commit to 4, so the screener (3) becomes the threat: opening to the corner or cutting to the basket.
+  - The defense switches, and both players reassess.
+- **Swinging the Floor / Ball Reversal demonstrations.**
+- **Future curriculum: offensive actions and communication** (approved for exploration 2026-12-13; no animations, placeholder lessons, navigation or interfaces until a brief).
+  - **Principle:** the call initiates the action; the read determines the response. These are connected offensive concepts, not isolated predetermined plays. For example: Away → ball screen → read the defense → pick-and-roll, slip, reject, re-screen or twist → reassess.
+  - **Initiating coordinated offense:**
+    - **Away:** start a coordinated action after a pass away from the original ball handler. Approved representative possession:
+      - 1, in the slot with the ball, passes to 2 in the opposite slot and calls "Away".
+      - 5 moves over to set a ball screen for 2.
+      - 2 and 5 run a pick-and-roll.
+      - All five offensive players read the defense and respond.
+    - **Through:** how cutting through the interior changes spacing, occupies defensive attention and starts the next action.
+    - **Follow:** following a pass into another coordinated action.
+    - **Chase:** following a pass into a possible handoff.
+    - **Get:** starting a pass-and-handoff sequence.
+  - **Creating advantages:**
+    - **Flare:** create perimeter separation with an off-ball screen.
+    - **Slip:** recognize defensive anticipation or commitment and cut before completing the screen.
+  - **Reading and adapting:**
+    - **Re-screen:** recognize when changing the screening angle or setting another screen may create or recreate an advantage.
+    - **Reject:** recognize a chance to attack away from the intended ball screen.
+    - **Twist:** change the direction of a ball screen as the defense develops.
+  - **Status:** the Away possession is established. The other descriptions are preliminary directions, not final basketball definitions. Terminology, mechanics, representative possessions and continuations need coach review before implementation.
+  - **Each concept should address:**
+    - Purpose and favorable conditions.
+    - Player positioning and purposeful pathways.
+    - Screening location, angle and body orientation.
+    - Communication and timing.
+    - Defensive recognition and reactions.
+    - Primary and secondary advantages.
+    - All five players' responsibilities.
+    - What comes next and offensive continuity.
+    - When to reconsider or abandon the action.
+- **Remaining** Offensive Reads, Actions, Principles and Continuity. Continuity is a priority within Phase 2.
+- **Defensive understanding curriculum** (Phase 2, added 2026-12-16): complements the offensive curriculum. Domain scope and seven Defensive Foundations concepts approved 2026-12-16 (curriculum standard §13.5). Each concept needs its own brief for basketball content.
+- **Foundations restructuring** (Phase 2, added 2026-12-16): a ground-up progression including defense. The homepage and the lesson sidebar were restructured and approved 2026-12-16. Understanding Defense now shows its first lesson, Defensive Objective (approved 2026-12-16).
+- **Refinements retained** (added 2026-12-16): offensive threat, purposeful dribbling, pressure management, offensive readiness and rebounding; Perception & Awareness from both perspectives; personnel recognition on defense.
+- **Player Development & Fundamentals** (Phase 3, added 2026-12-16): a future curriculum initiative. No content, navigation or functionality until a brief.
+  - **Purpose:** connect individual technique to basketball understanding, decision-making, teaching points and practical drill application. Technique is taught with when and why it is used, not as isolated skill work.
+  - **Potential teaching concepts** (not a fixed or complete list):
+    - triple threat and offensive readiness;
+    - footwork, balance, pivoting and playing off two feet;
+    - ball protection;
+    - finishing techniques;
+    - passing fundamentals;
+    - defensive fundamentals;
+    - rebounding technique.
+  - Terminology, technique and teaching points need coach review before implementation.
+- **Team basketball and curated Play Library** (Phase 4, added 2026-12-16): man-to-man, zone, press, press break, transition and special situations, taught as systems to understand. Transition and Situational Basketball are separate curriculum domains (curriculum standard §13.4); their place in Phase 4 is unchanged.
+
+## Pre-launch instructional experience
+- **Instructional Scenario Navigation & Discoverability.** Priority: High, before coach beta.
+  - **Problem:** sequential controls (Try another option, Different Defensive Reaction, Different Defensive Look, Replay) hide how much content a lesson holds.
+  - **Coaches should see:**
+    - how many defensive situations exist, and which one is active;
+    - which offensive options have playable demonstrations;
+    - how many reactions an action has;
+    - what is still unexplored in this session;
+    - how to revisit a specific scenario directly.
+  - **Evaluate:**
+    - one hierarchy: Defensive Situation / Look → Offensive Option → Defensive Reaction, kept separate from playback controls;
+    - position and total indicators, and descriptive names;
+    - direct and collapsible scenario selection, with a compact presentation-mode treatment;
+    - optional session-only explored markers;
+    - clear marking of explained versus playable options.
+  - **Principles:**
+    - Discoverability without spoilers: keep instructional pauses and never reveal outcomes early.
+    - No permanent progress tracking.
+    - A coach should never have to discover content by repeatedly clicking Next.
+  - **Scope:** design it across several developed lessons (Help Defender Reads, Middle Penetration, Baseline Penetration), not around one. Not implemented yet.
+- **Recommended coach learning pathway** (curriculum standard §6), alongside direct concept access.
+- **Connected concept navigation**, and related demonstrations that keep the original lesson context.
+- **Locker-room interactive film:**
+  - Meaningful pauses.
+  - Coach-led discussion before alternative responses are revealed.
+  - Clear decision visibility.
+- **Release-preparation regression pass:** comprehensive, at that milestone only.
+
+## User ownership and portability (product-wide, added 2026-12-16)
+Principles: `PRODUCT-DESIGN-STANDARD.md` §14. No implementation or architecture changes until a brief. Every future feature brief that stores user content should say how that content is exported.
+- **Commercial infrastructure** (Phase 5):
+  - Individual and bulk export of user content in practical, widely supported formats.
+  - Straightforward subscription cancellation.
+  - A clear opportunity to retrieve content before account deletion.
+  - Clear retention, storage and deletion policies.
+  - A clear distinction between user-owned content and licensed Art of the Game materials, including a decision on content that mixes the two.
+- **Film Study & Scouting** (future, no phase):
+  - Original uploaded footage stays accessible and downloadable, not just processed versions.
+  - Export of the coach's own clips, notes and scouting work.
+- **Play Studio** (Phase 6):
+  - Export of coach-created plays, individually and in bulk, in formats usable outside Art of the Game.
+
+## Future
+- **Film Study & Scouting:** scope and phase need a brief. Ownership and portability requirements are recorded above.
+- **Court Explorer:** a coach-controlled teaching tool, not an automated simulator.
+  - Pause an authored possession.
+  - Reposition players and defenders, and change the ball location.
+  - Draw temporary movement paths.
+  - Discuss spacing, gaps, defensive positioning and passing windows.
+  - Reset to the original possession.
+- **Connected practice drills:** now a committed direction (see "Committed product direction" above). The ideas below are kept as starting material.
+  - Proposed concepts (not finalized drills): ball reversal recognition, closeout reads, gap creation and preservation, penetrate-pitch-reverse, advantage-based continuity, live defensive recognition.
+  - Possible progressions: controlled spacing exercises, guided defensive reads, live advantage-based situations.
+  - Practice reinforces recognition and application, not set movement or mandatory pass counts.
+- **Defender orientation indicators:** evaluate restrained facing treatments where clarity needs them (curriculum standard §8).
+- **Play Studio** (Phase 6; temporarily out of the active product since 2026-12-17): a coach-controlled workspace to create, animate, customize, save and organize personal plays, actions and sets, eventually including custom interactive teaching possessions. The existing editor is kept unchanged and is not shown in navigation or on the Overview until it returns. Instructional actions such as the Dribble Handoff stay in Basketball IQ.
+- **Telestration.**
+- **Player simulator** (Phase 6): a separate, longer-term direction for player-facing recognition and decision training. Not required for the coach-focused launch.
+
+- **Zoom: opposite side and choice (future extension).** 3 and 4 run the same pin-down on the other side, and 5 chooses either side for the handoff (from the coach's Zoom recording). Not built yet.
