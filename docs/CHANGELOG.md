@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Pressure: X4 and X5 wider in Pressure With Support (pending review)
+
+- X4 and X5 moved 2.6 ft outward toward their corners, at the same depth (±8.8 → ±11.4 ft from the middle). Everything else is unchanged; Pressure Without Support is untouched. Checked on screen.
+
 ## 2026-12-18 — Foundations: See It in Action removed from four lessons (pending review)
 
 - Removed from Timing, Passing Angles & Windows, Help & Recovery, and Defensive Rotations & Collective Responsibility (their `FDN_WATCH` entries are deleted). Timing's own section call is removed, and its Coaching Discussion moves up from section F to E. No empty sections remain.
