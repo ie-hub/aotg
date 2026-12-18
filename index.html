@@ -2481,7 +2481,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbHead h2{font:clamp(30px,3cqi,42px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0;letter-spacing:0}
 #noblesvilleView .nbHead p{margin:0;font-size:14.5px;color:var(--mute)}
 #noblesvilleView .nbU{border-top:2px solid var(--ink);padding-left:0;padding-right:0}
-#noblesvilleView .nbUGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 22px}
+#noblesvilleView .nbUGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 22px} /* equal flexible columns: as many as there are cards, narrowing as cards are added, wrapping below ~220px; no reserved empty columns */
 #noblesvilleView .nbUItem{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--accent);padding:2px 0 2px 16px;min-width:0}
 #noblesvilleView .nbUItem .mono,#noblesvilleView .nbRItem .mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 #noblesvilleView .nbUItem h3{font:28px/.95 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
@@ -2490,7 +2490,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbLink:hover{color:var(--accent)}
 #noblesvilleView .nbR{background:#252525;color:#F5F3EE}
 #noblesvilleView .nbR .nbHead p{color:#AAA79F}
-#noblesvilleView .nbRGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6cqi,22px)}
+#noblesvilleView .nbRGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(14px,1.6cqi,22px)}
 #noblesvilleView .nbRItem{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2cqi,28px);background:#111111;min-height:200px}
 #noblesvilleView .nbRItem>svg{position:absolute;right:-8%;top:-30%;width:62%;height:auto;opacity:.22;pointer-events:none}
 #noblesvilleView .nbRItem>:not(svg){position:relative;z-index:1}
@@ -2510,10 +2510,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbC .oaC .oaP{font-size:14px;margin-bottom:10px}
 #noblesvilleView .nbC .oaCourt{background:#EAE5DA}
 #noblesvilleView .nbC .oaAct .v2Link{min-height:30px;padding:0;border:0;background:none;color:#111111;font:600 14px/1.3 Manrope,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
-@container (max-width:1100px){#noblesvilleView .nbUGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:980px){#noblesvilleView .nbC .oaC{display:flex;grid-row:auto}#noblesvilleView .nbC .oaC:nth-child(n+2)>h2{margin-top:clamp(22px,5cqi,34px)}}
-@container (max-width:760px){#noblesvilleView .nbUGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#noblesvilleView .nbRGrid{grid-template-columns:minmax(0,1fr)}}
-@container (max-width:460px){#noblesvilleView .nbUGrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

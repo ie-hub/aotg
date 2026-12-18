@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Noblesville 7th West: responsive card rows (pending review)
+
+- Understand the Game: equal flexible columns (`repeat(auto-fit, minmax(min(100%,220px),1fr))`) replace the fixed five-column grid. The three Foundation cards now span the full width, narrow as cards are added, and wrap below about 220 px each. No empty columns are reserved.
+- Read the Game uses the same principle (minimum about 320 px), and the old breakpoint overrides for both grids are removed. Take It to the Court already used three equal columns that wrap, so it is unchanged.
+- No content or styling changes. Checked at 1440, 900 and 390 px wide.
+
 ## 2026-12-18 — Defensive Pressure: X4 and X5 wider in Pressure With Support (pending review)
 
 - X4 and X5 moved 2.6 ft outward toward their corners, at the same depth (±8.8 → ±11.4 ft from the middle). Everything else is unchanged; Pressure Without Support is untouched. Checked on screen.
