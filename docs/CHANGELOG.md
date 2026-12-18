@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Foundations: See It in Action removed from four lessons (pending review)
+
+- Removed from Timing, Passing Angles & Windows, Help & Recovery, and Defensive Rotations & Collective Responsibility (their `FDN_WATCH` entries are deleted). Timing's own section call is removed, and its Coaching Discussion moves up from section F to E. No empty sections remain.
+- Basketball IQ lessons are unchanged. See It in Action stays in every other Foundation. Checked the four pages on screen.
+
 ## 2026-12-18 — Defensive Pressure: both support diagrams refined (pending review)
 
 - Both diagrams share a wider offensive alignment (`PR_POS`): 2 and 3 are about 2.5 ft wider and 2 ft higher. All other players are unchanged.

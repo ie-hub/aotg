@@ -6957,13 +6957,9 @@ const FDN_WATCH={
  3:['Explore how a drive attacks a gap and how the help defender’s decision changes where the next opportunity appears.','Watch in Basketball IQ',8],
  4:['Watch 2 fill the space behind a baseline drive to stay available for the pitch back.','Watch the Action',11],
  5:['Watch how a backdoor cut uses the space behind a denying defender and forces the defense to decide.','Watch the Action',4],
- 6:['Watch how the screen and the cut are timed together to create separation as the passer is ready to deliver.','Watch the Action',5],
  7:['Explore how the help defender’s position, eyes and commitment tell you what the defense is giving you.','Watch in Basketball IQ',8],
- 8:['Explore how dump-offs, drift passes and pitch-backs open new passing windows as the defense responds to a baseline drive.','Watch in Basketball IQ',2],
  9:['Watch how a drift and an extra pass move the ball faster than the defense can recover.','Watch the Action',12],
- 10:['Explore how recognizing a defender’s denial reveals the space it leaves behind.','Watch in Basketball IQ',3],
- 14:['Explore how a help defender’s choice to stay, stunt and recover, or commit changes what the offense can do.','Watch in Basketball IQ',8],
- 15:['Explore how the defense rotates behind a baseline drive and what each rotation leaves open.','Watch in Basketball IQ',2]};
+ 10:['Explore how recognizing a defender’s denial reveals the space it leaves behind.','Watch in Basketball IQ',3]};
 function fdnSee(n){const w=FDN_WATCH[n];return w?`<div class="fSee1"><p>${w[0]}</p><button type="button" class="gold fWatch" data-fsee="${w[2]}">${w[1]} ▶</button></div>`:''}
 function fdnSeeGo(g){if(g==='adv')return fdnWatch();iqOpenLab(+g)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#foundationsView [data-fsee]');if(b)fdnSeeGo(b.dataset.fsee)});
@@ -7201,8 +7197,7 @@ function fdn6Render(){const L=FDN_06,el=$('#fdnDoc6');if(!el||el.dataset.built)r
   sec('B','Too Early, Too Late, Well-Timed',`<div class="f2Pair">${fig('t6early',V.a.h,`<p>${V.a.p}</p>`,FDN4_SCENES.t6early.label)}${fig('t6late',V.b.h,`<p>${V.b.p}</p>`,FDN4_SCENES.t6late.label)}</div><div class="f2Pair">${fig('mpTimed',V.c.h,`<p>${V.c.p}</p><p class="f2Key" style="margin-top:6px">${V.c.src}</p>`,V.c.p)}<div></div></div><p class="f2Key">${V.key}</p>`)+
   sec('C','Anticipate Without Predetermining',`<p class="fState">${L.anticipate.state}</p>${L.anticipate.p.map(t=>`<p>${t}</p>`).join('')}<p class="fNote">${L.anticipate.note}</p>`)+
   sec('D','Shared Timing',`<p>${L.shared.intro}</p><div class="f4Three">${L.shared.items.map(c=>`<div><h3>${c.k}</h3><p>${c.p}</p></div>`).join('')}</div><p class="fState" style="margin-top:30px">${L.shared.state}</p>`)+
-  sec('E','See It in Action',fdnSee(6))+
-  sec('F','Coaching Discussion',`<div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
+  sec('E','Coaching Discussion',`<div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f6go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f6go;if(g[0]==='f')return fdnPick(+g[1],true);if(g==='mp'||g==='bl'){ciqGo('lesson');selectRule(g==='mp'?'OA-R002':'OA-R001');return}if(g==='sd')fdn2Go('screenDown')});
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 new ResizeObserver(()=>fdn6Paint()).observe($('#foundationsView'));
