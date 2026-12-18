@@ -4,6 +4,20 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive positioning model, phase 1 (internal; pending review)
+
+- New helpers next to `defense()`, which is unchanged:
+  - `defPlace` places an off-ball defender by help distance along the assignment-to-ball line plus help depth on the basket side.
+  - `defPos` returns the coordinates only; `defTeam` places all five.
+  - Defaults: `DEF_HELP` (connected 15%, shallow 30%, standard 35%, extended 45%, weak 50%) and `DEF_DEPTH` (3.1 ft, 1.25 steps).
+  - `auto` help counts passes from geometry: two when the assignment is across the midline from the ball, or the pass is longer than 26 ft.
+- Basketball constraints run after the geometry:
+  - weak side: midline hold and a low man who stays low;
+  - no paint before penetration (ball more than 3 ft inside the arc);
+  - at least 3.2 ft from the rim, 3 ft from the assignment and 3.2 ft from the ball; in bounds.
+  - Scenario overrides are `{at}`, `{dx,dy}`, `{help,depth}` or a function.
+- Internal harness: `__dposHarness()` in the browser console only. It shows seven ball locations on the graphite court, with sliders for help and depth, current `defense()` ghosts and reference lines. Nothing in the product calls the helpers, and no page or navigation changed.
+
 ## 2026-12-18 — Standards: Dynamic Defensive Positioning Standard (documentation only)
 
 - `BASKETBALL-CURRICULUM-STANDARD.md` §14: the ball-to-assignment reference line, help distance and help depth, starting parameters with the supporting coaching references, and the dynamic positioning requirements. Cross-referenced from §8 (animation standards) and §11 (off-ball defenders).

@@ -3668,6 +3668,54 @@ function defense(pos,ball,mode){
   return d;
 }
 
+/* ---------- Defensive positioning model, phase 1 (coach brief 2026-12-18; curriculum standard §14) ----------
+   Static, reusable placement of one off-ball defender from the ball, the assignment and the basket. Nothing calls it yet: existing diagrams and
+   animations keep their authored positions (and defense() above is unchanged). No autonomous reactions.
+   Reference line: from the assignment M to the ball B. Help distance h = share of |MB| from M toward B. Help depth d = perpendicular offset in feet
+   from that line, on the basket's side. The percentages are calibration defaults, not rules. Basketball constraints run after the geometry, so the
+   maths never puts a defender under the rim, out of bounds, on top of a player or (before penetration) in the paint. */
+const DEF_HELP={connected:.15,shallow:.30,standard:.35,extended:.45,weak:.50}; /* configurable: edit here or pass a number */
+const DEF_STEP=2.5,DEF_DEPTH=DEF_STEP*1.25; /* one defensive step about 2.5 ft; default gap depth 1–1.5 steps */
+const DEF_PAINT={x:LANE,y:19}; /* 12 ft lane, free-throw line 19 ft from the baseline */
+/* Passes away, estimated from geometry alone (phase 1): two when the assignment is on the other side of the midline from a ball that is off the middle,
+   or when the pass would be longer than a realistic short pass (about 26 ft, e.g. top to corner). */
+const DEF_SHORT_PASS=26;
+const defSide=v=>Math.abs(v)<4?0:Math.sign(v);
+function defPasses(ball,man){const bs=defSide(ball[0]),ms=defSide(man[0]);return (bs&&ms&&bs!==ms&&Math.abs(man[0])>8)||dist(ball,man)>DEF_SHORT_PASS?2:1}
+/* Ball inside the arc by more than 3 ft counts as penetration: the paint opens to help. */
+const defPenetrating=ball=>!outsideArc(ball,-3);
+/* defPlace({ball,man,basket?,help?,depth?,penetration?,override?}) -> {p,kind,help,depth,passes,notes}
+   help: a DEF_HELP key, a number 0..1, or 'auto' (default: 'standard' one pass away, 'weak' two passes away).
+   depth: feet (default DEF_DEPTH). override: {at:[x,y]} | {dx,dy} | {help,depth} | fn(p,ctx)->p, applied last before the safety constraints
+   unless override.raw. All coordinates are play feet: x -25..25, y 0..42 from the baseline, basket [0,5.25]. */
+function defPlace(o){const B=o.ball,M=o.man,K=o.basket||BASKET,notes=[],ov=o.override||{};
+  if(dist(B,M)<2.6){const u=dist(K,M)||1;return {p:[M[0]+(K[0]-M[0])/u*3.1,M[1]+(K[1]-M[1])/u*3.1],kind:'ball',help:0,depth:0,passes:0,notes:['on the ball: between the ball and the basket']}}
+  const passes=defPasses(B,M),pen=o.penetration!=null?o.penetration:defPenetrating(B);
+  let hk=ov.help??o.help??'auto';if(hk==='auto')hk=passes>1?'weak':'standard';
+  const h=typeof hk==='number'?hk:DEF_HELP[hk]??DEF_HELP.standard,dep=ov.depth??o.depth??DEF_DEPTH,kind=typeof hk==='string'?hk:'custom';
+  const L=dist(M,B),ux=(B[0]-M[0])/L,uy=(B[1]-M[1])/L,P0=[M[0]+ux*L*h,M[1]+uy*L*h];
+  let nx=-uy,ny=ux;const toK=[K[0]-P0[0],K[1]-P0[1]],dot=nx*toK[0]+ny*toK[1];
+  if(Math.abs(dot)<.5){const k=Math.hypot(...toK)||1;nx=toK[0]/k;ny=toK[1]/k;notes.push('basket on the reference line: depth taken toward the basket')}else if(dot<0){nx=-nx;ny=-ny}
+  let p=[P0[0]+nx*dep,P0[1]+ny*dep];
+  if(kind==='weak'||passes>1){ /* weak side: an assignment across the midline holds the midline (no more than 1 ft past it toward the ball); a low assignment keeps its defender low to protect the rim */
+    const bs=defSide(B[0]),ms=defSide(M[0]);if(bs&&ms&&ms!==bs&&p[0]*bs>1){p[0]=bs;notes.push('midline')}
+    if(M[1]<10&&p[1]>11){p[1]=11;notes.push('rim protection: stays low')}}
+  if(typeof ov==='function')p=ov(p,{ball:B,man:M,basket:K,passes,penetration:pen});else if(ov.at)p=ov.at.slice();else if(ov.dx||ov.dy)p=[p[0]+(ov.dx||0),p[1]+(ov.dy||0)];
+  if(!ov.raw){
+    if(!pen&&kind!=='weak'&&passes<2&&!o.allowPaint&&Math.abs(p[0])<DEF_PAINT.x&&p[1]<DEF_PAINT.y){p[0]=Math.sign(p[0]||M[0]||1)*(DEF_PAINT.x+.4);notes.push('no paint before penetration')}
+    const rk=dist(p,K);if(rk<3.2){const k=rk||1;p=[K[0]+(p[0]-K[0])/k*3.2,K[1]+(p[1]-K[1])/k*3.2];notes.push('clear of the rim')}
+    const sep=(q,m,why)=>{const r=dist(p,q);if(r<m){const t=dist(K,p)>.1?[K[0]-q[0],K[1]-q[1]]:[p[0]-q[0],p[1]-q[1]],k=Math.hypot(...t)||1;p=[q[0]+t[0]/k*m,q[1]+t[1]/k*m];notes.push(why)}};
+    sep(M,3,'spaced from the assignment');sep(B,3.2,'spaced from the ball');
+    const c=[clamp(p[0],-24,24),clamp(p[1],1,41)];if(c[0]!==p[0]||c[1]!==p[1])notes.push('in bounds');p=c}
+  return {p:[+p[0].toFixed(2),+p[1].toFixed(2)],kind,help:h,depth:dep,passes,notes}}
+const defPos=o=>defPlace(o).p; /* coordinates only */
+/* Five defenders for an offense {1..5:[x,y]} with the ball held by `holder`; per-player options in opts[n]. A convenience for diagrams and the harness. */
+function defTeam(off,holder,opts){const b=off[holder],out={},info={};for(const n in off){const r=defPlace({ball:b,man:off[n],...(opts&&opts.all),...(opts&&opts[n])});out[n]=r.p;info[n]=r}
+  /* two defenders never share a spot: the one guarding the higher assignment steps up (weak-side wing above the low man) */
+  const ns=Object.keys(out);for(let pass=0;pass<3;pass++)for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],c=ns[j],r=dist(out[a],out[c]);if(r>=3.4)continue;
+    const up=off[a][1]>=off[c][1]?a:c,lo=up===a?c:a;out[up]=[out[up][0],+(out[lo][1]+Math.sqrt(Math.max(0,3.4**2-(out[up][0]-out[lo][0])**2))).toFixed(2)];info[up].notes.push('spaced from X'+lo);info[up].p=out[up]}
+  return {def:out,info}}
+
 /* ---------- drawing ---------- */
 /* Shared visual system: every court (playbook, Offensive Reads, play creator, fullscreen, exports) draws with these. */
 const COL={wood:'#e3c9a0',plank:'rgba(172,144,107,.15)',line:'#ffffff',ink:'#333333',off:'#333333',def:'#93432f',ball:'#d97828'};
@@ -7574,6 +7622,30 @@ const MPW_PLAY={...MPS_PLAY,id:'drill-mpw',name:'Corner-to-Wing Flare',
   {dur:1.2,shoot:4,note:'The screener shoots. Rotate and go again.'}],
  fix:c=>MPW_PLAY.phases.forEach((ph,i)=>{const o=c.phases[i];if(!o)return;if(ph.ball){o.holder=ph.ball[0];o.pass=ph.ball}if(ph.shoot){o.holder=ph.shoot;o.shot=true}})};
 xdDef('mpw',{build:()=>{const c=compile(MPW_PLAY);MPW_PLAY.fix(c);return {c}},focus:()=>3,opt:d=>({def:false,extra:labSetBar(d.c),marks:MPW_PLAY.marks})});
+/* Internal calibration harness for defPlace (console only, not linked from any page): window.__dposHarness() opens an overlay with six ball locations on the
+   graphite Foundations court. Sliders change the help percentages and depth live; faded X marks show the current defense() for comparison. Close with Esc. */
+window.__dposHarness=function(){document.getElementById('dpH')?.remove();
+  const O={1:TOP,2:RW,3:LW,4:LC,5:RC},C=[['Ball at the top',O,1],['Ball on the right wing',O,2],['Ball on the left wing',O,3],['Ball in the right corner',O,5],['Ball in the left corner',O,4],
+    ['Ball at the nail (penetration)',{...O,1:[0,19.4]},1],['Ball near the baseline (penetration)',{...O,1:[11.4,3.6]},1]];
+  const el=document.createElement('div');el.id='dpH';el.style.cssText='position:fixed;inset:0;z-index:100000;overflow:auto;background:#f5f3ee;color:#111;font:13px Manrope,system-ui,sans-serif;padding:14px';
+  const ctl=document.createElement('div');ctl.style.cssText='display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px';
+  const val={...DEF_HELP,depth:DEF_DEPTH,ghost:true,lines:true};
+  const rng=(k,min,max,st,lab)=>{const w=document.createElement('label'),i=document.createElement('input'),o=document.createElement('b');i.type='range';i.min=min;i.max=max;i.step=st;i.value=val[k];o.textContent=k==='depth'?(+val[k]).toFixed(2)+' ft':Math.round(val[k]*100)+'%';i.oninput=()=>{val[k]=+i.value;o.textContent=k==='depth'?(+i.value).toFixed(2)+' ft':Math.round(i.value*100)+'%';paint()};w.append(lab+' ',i,' ',o);ctl.append(w)};
+  const chk=(k,lab)=>{const w=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=val[k];i.onchange=()=>{val[k]=i.checked;paint()};w.append(i,' '+lab);ctl.append(w)};
+  const h=document.createElement('b');h.textContent='Defensive positioning model · internal calibration';h.style.fontSize='15px';ctl.append(h);
+  rng('standard',0,.7,.01,'Standard gap (one pass)');rng('weak',0,.8,.01,'Weak side (two passes)');rng('depth',0,6,.05,'Depth');chk('ghost','Show current defense()');chk('lines','Reference lines');
+  const x=document.createElement('button');x.textContent='Close';x.onclick=()=>el.remove();ctl.append(x);
+  const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px';el.append(ctl,grid);document.body.append(el);
+  addEventListener('keydown',function k(e){if(e.key==='Escape'){el.remove();removeEventListener('keydown',k)}});
+  const cards=C.map(([t])=>{const f=document.createElement('figure');f.style.margin='0';const cv=document.createElement('canvas');cv.style.cssText='width:100%;display:block';const cap=document.createElement('figcaption');cap.style.cssText='font-size:12px;line-height:1.35;margin-top:4px';f.append(cv,cap);grid.append(f);return {cv,cap,t}});
+  function paint(){C.forEach(([t,off,hold],i)=>{const {cv,cap}=cards[i],b=off[hold],keyH={standard:val.standard,weak:val.weak};
+      const r=defTeam(off,hold,{all:{depth:val.depth,help:'auto'},...Object.fromEntries(Object.keys(off).map(n=>{const pa=defPasses(b,off[n]);return [n,{help:pa>1?keyH.weak:keyH.standard}]}))});
+      const old=defense(off,{x:b[0],y:b[1]},'man'),k='__dp'+i;
+      FDN4_SCENES[k]={off,def:r.def,ball:[b[0]+1.1,b[1]+.9],alt:val.ghost?Object.keys(old).filter(n=>+n!==hold).map(n=>[n,old[n]]):[],label:t};
+      fdnCourt(cv,()=>{fdn4Draw(cv,k);if(!val.lines)return;const g=cv.getContext('2d'),v=view(cv.width,cv.height);g.save();g.setTransform(v.s,0,0,v.s,v.ox,v.oy);g.strokeStyle='rgba(116,154,190,.7)';g.lineWidth=.12;g.setLineDash([.5,.5]);
+        for(const n in off){if(+n===hold)continue;g.beginPath();g.moveTo(...off[n]);g.lineTo(...b);g.stroke()}g.restore()});
+      cap.innerHTML='<b>'+t+'</b><br>'+Object.keys(off).filter(n=>+n!==hold).map(n=>{const q=r.info[n];return 'X'+n+': '+q.passes+(q.passes>1?' passes':' pass')+', '+Math.round(q.help*100)+'%'+(q.notes.length?' · '+q.notes.join(', '):'')}).join('<br>')})}
+  paint();return 'open'};
 /* ===================== /DRILL DEMONSTRATION — LOGIC ===================== */
 /* ===================== DRILL LIBRARY — LOGIC =====================
    Adapted from Rosterly's drill library: category > group > drill, compact rows, edit in place, pick several. Reads and writes only through PRACTICE DATA. */
