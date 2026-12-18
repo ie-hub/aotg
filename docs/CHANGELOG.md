@@ -4,6 +4,16 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Offensive Activation: balanced rows (pending review)
+
+- The four Offensive Activation cards now sit 2 + 2.
+- `oaCols`/`oaBalance` choose the column count from the number of cards and the page width: up to 3, or 4 at 1240 px and wider. A single card left alone on the last row is avoided where possible:
+  - 4 cards → 2 + 2; 5 → 3 + 2; 6 → 3 + 3; 7 → 4 + 3 on wide screens.
+  - With 7 cards on a narrower screen (3 + 3 + 1) or 13, a lone card can't be avoided.
+- Below 981 px the page stays a single column, as before.
+- Cards in a row share row tracks (subgrid), so titles, descriptions, courts and playback controls line up even when descriptions differ in length. Court proportions are unchanged.
+- Only the Offensive Activation page changed. 7th West's Actions & Live Play keeps its three columns. Checked at 1024, 1440 and 1920 px, plus simulated 5, 6 and 7 cards.
+
 ## 2026-12-18 — Snap: high-post activation with branching reads; Noblesville 7th West header (pending review)
 
 - **Snap** comes from the High 5 Entry alignment, converted to the high school court. The High 5 Entry itself is unchanged.
