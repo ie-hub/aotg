@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — AOTG logo in the header
+
+- The "ART OF THE GAME" wordmark in the top bar is replaced by the AOTG logo: 44 px, or 38 px under 860 px.
+- The logo is cropped from the supplied image with its background made transparent, so it sits on the page colour. It is embedded in index.html as a 192 px PNG (about 25 KB), so the app stays one file and works offline.
+- Its alt text is "Art of the Game". It stays visible with the nav collapsed. Nothing else in the bar changed.
+
 ## 2026-12-18 — Basketball IQ catalog refined; nav: Approach, no Workspace label
 
 - **Basketball IQ now shows 11 topics:**
