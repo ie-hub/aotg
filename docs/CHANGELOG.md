@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Roadmap: Open Motion and collective offensive decision-making recorded (approved, deferred)
+
+- `PRODUCT-BACKLOG.md` (roadmap, Phase 2): the Open Motion Principles Foundation, a Motion category in Basketball IQ with its lesson opportunities, and the curriculum relationships.
+- `BASKETBALL-CURRICULUM-STANDARD.md` §13.7: the governing philosophy (play within an offense, not run one; movements are potential responses, not assignments), the core concepts, the Motion lesson scope and the relationships.
+- Documentation only. Nothing was built, and current priorities are unchanged.
+
 ## 2026-12-18 — Navigation: DEV tag removed from Foundations (pending review)
 
 - The Foundations nav item no longer shows the "Dev" tag, and its tooltip now reads just "Foundations".

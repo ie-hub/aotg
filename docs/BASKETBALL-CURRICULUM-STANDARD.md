@@ -518,3 +518,34 @@ The domains organize our planning. They are not application sections or customer
 - Avoid redundant lessons and unnecessary customer-facing categories.
 - Retain all deferred curriculum areas and existing roadmap commitments.
 - Defensive content meets the same standards as offensive content: recognition before prescription (§1) and the Basketball Acceptance Standard (§9). Where teams legitimately defend differently, say so (§12).
+
+### 13.7 Open Motion and collective offensive decision-making (approved 2026-12-18, deferred)
+**Status:** approved for future development and deferred. No pages, navigation categories, Foundations, lessons or animations are created until it is briefed. The roadmap entry is in `PRODUCT-BACKLOG.md`.
+
+**Governing philosophy**
+- Teach players how to play within an offense, not simply how to run one.
+- Off-ball movement is purposeful, connected and responsive to the developing possession.
+- Cuts, screens, lifts, drifts, flares, seals and maintaining spacing are potential responses, not predetermined assignments.
+- Do not prescribe movement for its own sake or create rigid continuity rules. This applies §1 (recognition before prescription) to team offense.
+
+**Open Motion Principles (future Foundation)**
+- A culminating offensive Foundation that connects Floor Spacing, Perception & Awareness, Gap Creation & Recognition, Timing, Defensive Recognition and off-ball movement.
+- Core concepts:
+  - Recognize the initiating action.
+  - Anticipate the defensive response.
+  - Complement teammate movement.
+  - Stay connected as the possession develops.
+- It connects existing concepts and does not duplicate their instructional content.
+
+**Motion (future Basketball IQ category)**
+- Playing off penetration, ball screens, perimeter dribble movement, ball reversal, and cuts and away screens.
+- Maintaining and recreating advantages.
+- Show that the same off-ball action can emerge from different initiating actions, depending on spacing, defensive positioning, teammate movement and available opportunities.
+- Reuse and connect existing lessons and animations wherever appropriate.
+
+**Curriculum relationships**
+- Foundations: understand the governing principles.
+- Motion: recognize and respond to developing offensive actions.
+- Offensive Activation: initiate actions that create advantages.
+- Movement & Execution: develop mechanics, coordination and timing.
+- Take It to the Court: reinforce understanding through purposeful practice and live decision-making.

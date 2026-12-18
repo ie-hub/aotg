@@ -82,6 +82,23 @@ Foundations and Basketball IQ are the primary differentiation. The active produc
 - Keep the emphasis on intentional movement, on maintaining useful positions, and on creating opportunities for teammates without receiving the basketball.
 - Objective: reduce curriculum redundancy without losing instructional value. Push / Pull is not renamed, expanded or changed until this is briefed.
 
+**Approved for future development, deferred: Open Motion and collective offensive decision-making (coach decision 2026-12-18).** Phase 2. Governing detail is in `BASKETBALL-CURRICULUM-STANDARD.md` §13.7. Nothing is built yet: no new pages, navigation, Foundations, lessons or animations until this is briefed. Current development priorities are unchanged.
+- **New Foundation: Open Motion Principles.** A culminating offensive Foundation that connects spacing, awareness, gap recognition, timing, defensive recognition and off-ball movement. Core concepts: recognize the initiating action, anticipate the defensive response, complement teammate movement, and stay connected as the possession develops. It connects existing Foundations rather than repeating their content.
+- **New Basketball IQ category: Motion.** Lesson opportunities:
+  - playing off penetration;
+  - off ball screens;
+  - off perimeter dribble movement;
+  - off ball reversal;
+  - off cuts and away screens;
+  - maintaining and recreating advantages.
+- These lessons show how the same off-ball action can emerge from different initiating actions, depending on spacing, defensive positioning, teammate movement and available opportunities. Reuse and connect existing lessons and animations wherever appropriate.
+- **Curriculum relationships:**
+  - Foundations: understand the governing principles.
+  - Motion: recognize and respond to developing offensive actions.
+  - Offensive Activation: initiate actions that create advantages.
+  - Movement & Execution: develop mechanics, coordination and timing.
+  - Take It to the Court: reinforce understanding through purposeful practice and live decision-making.
+
 **Temporarily deferred, not abandoned: practice tools (coach decision 2026-12-18).**
 - Drill Library, Practice Planner and Practice Analytics are hidden from the user-facing navigation.
 - The Overview's Develop with Purpose panel is removed: its practice plan preview, analytics graphic, commentary and links.
