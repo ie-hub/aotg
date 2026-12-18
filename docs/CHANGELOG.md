@@ -4,6 +4,21 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — High Entry 4-on-4 with 1, 2, 3 and 5; Zoom 2's path set to the four coach points
+
+- **High Entry (Actions & Live Play card only):**
+  - Now played by 1, 2, 3 and 5, all four shown from the first frame: 5 at the top with the ball, 3 on the left wing, 2 in the left corner (same side as 3), 1 in the right corner.
+  - 3 down screens for 2. 2 V-cuts, plants and comes tight off the screen (about 2.5 ft). 5 dribbles toward the action and hands off to 2. 2 attacks the middle, 5 rolls, 3 lifts behind the penetration for a passing window, and 1 holds the weak side. Then live 4-on-4.
+  - The paths and timing are the previous 4-on-4 version's, with the roles reassigned.
+  - Description: "A down screen into a dribble handoff that initiates live 4-on-4 play."
+  - There is no 3-on-0 version, no 4-on-4 Live toggle and no fourth-player wording. The controls are Play, Restart and Copy animation. The drill record matches. Ids are unchanged.
+- **Zoom, 2's path before the handoff:**
+  - The path is now exactly the four coach points: start (22.8, 11.4), V-cut plant (19.9, 9.4), clear the screen (19.9, 12.1), handoff (16.4, 21.7). The in-between point at (18.1, 17.2) is removed, so the move off the screen is a single straight line.
+  - It is drawn with straight segments, with no smoothing across the plant or the clear point.
+  - Verified from the exported coordinates (`resolved_path`), not just the authored points, for both the three-player Zoom and the 7th West 4-on-4. After the screen the path stays within 0.005 ft of the straight line and never moves back.
+  - Timing is unchanged: 2 plants at 2.0 s, reaches the handoff at 3.0 s, and passes 1's screen at 2.6 ft. The other players are unchanged.
+  - The live site already carried the straight path, so an export that still shows the old curved path comes from a cached copy of the page.
+
 ## 2026-12-18 — Swinging the Floor & Ball Reversal: C and D pictures hidden for refinement
 
 - Foundations, Swinging the Floor & Ball Reversal, Maintain or Recreate an Advantage: "C · The drive is cut off" and "D · Recreate" are no longer shown. The section's text is unchanged.
