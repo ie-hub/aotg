@@ -1985,6 +1985,9 @@ body.v3 .rcom .cmute{margin-top:8px}
 #foundationsView figure.f2Fig{margin:0;min-width:0}
 #foundationsView .f2Fig canvas{display:block;width:100%;aspect-ratio:52/45.4;border-radius:var(--r);outline:1px solid rgba(153,152,148,.24);outline-offset:-1px}
 #foundationsView .f2Fig figcaption{margin-top:12px}
+#foundationsView .f4Read{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 36px;align-items:center;margin:22px 0 34px}
+#foundationsView .f4Read figcaption{margin:0}#foundationsView .f4Read ul{gap:8px;margin-top:12px}#foundationsView .f4Read .fNote{margin-top:14px}
+@media(max-width:820px){#foundationsView .f4Read{grid-template-columns:1fr}}
 #foundationsView .f2Fig h3{font-size:26px}
 #foundationsView .f2Fig ul{margin:6px 0 0;padding-left:18px;font-size:15.5px;display:grid;gap:2px}
 #foundationsView .f2Fig p{font-size:15.5px;margin:4px 0 0}
@@ -2024,6 +2027,9 @@ body.v3 .rcom .cmute{margin-top:8px}
 #foundationsView .f4Three .ex{font-size:15px;color:var(--mute)}
 #foundationsView .f4Time>div{border-top-color:var(--line)}
 #foundationsView .f4Time>div.on{border-top-color:var(--accent)}
+/* "With the action": vermilion panel, warm white text */
+#foundationsView .fR :is(.f4Time,.f4Time.f4Three)>div.on,#foundationsView .fR.fEd .f4Three.f4Time>div.on{background:var(--accent);border-top:0;border-radius:5px;padding:22px 24px}
+#foundationsView .fR .f4Time>div.on :is(h3,p){color:#F5F3EE}
 @media(max-width:1000px){#foundationsView .f4Three{grid-template-columns:1fr}}
 #foundationsView .f5Four{grid-template-columns:repeat(2,minmax(0,1fr))} /* Foundations 05: the four purposes as a 2 × 2 */
 @media(max-width:820px){#foundationsView .f5Four{grid-template-columns:1fr}}
@@ -6540,6 +6546,10 @@ const FDN_03={meta:'Foundations / 04',title:'Gap Creation & Recognition',lede:'C
 /* ---------- Foundations 04: Push/Pull (coach review). New static scenes are provisional; Visual B is a frame of the existing Middle Penetration lesson. ---------- */
 const FDN4_C={1:[3.5,20],2:[18.6,20.6],4:[-20.9,4.4],5:[6.6,4.3]},FDN4_CD={1:[2.4,16.6],2:[15.6,15.6],3:LAB_X3_GAP,4:[-15,6],5:[2.8,6.6]};
 const FDN4_SCENES={
+ ppRead:{label:'Read the defender. 1 starts in the left slot and dribbles diagonally across the middle, finishing just outside the right lane line, a step below the free-throw line. 2 is still on the right wing. Dashed arrows show two options for 2, not completed movement: lift behind the drive toward the slot, or push toward the corner. X2 is outlined: where X2 is decides which option helps. 3 on the left wing, 4 in the left corner and 5 on the left block hold.',
+  off:{1:[7.4,17],2:RW,3:LW,4:LC,5:[-8.5,4]},def:{1:[5.8,14.4],2:[14.2,14.6],3:[-13.4,15.8],4:[-15.5,6],5:[-4.8,6.4]},dotted:{1:[-11.5,25]},
+  paths:[{t:'dribble',pts:[[-11.5,25],[-4.4,22.6],[2.4,19.6],[7.4,17]]}],ring:[2],
+  pot:[{p:2,kind:'cut',path:perim(RW,[12.4,23.8]).slice(1)},{p:2,kind:'cut',path:perim(RW,[21.4,6.4]).slice(1)}],notes:[{t:'Where is X2?',at:[13.6,11.6],tone:'def'}]},
  push:{label:'Push. Top-based spacing. 1 dribbles from the top toward the right wing, where 2 was standing. 2 pushes along the arc into the open right corner, clearing the wing area for 1 and keeping a passing window to the corner. X2 goes with 2; X1 stays in front of 1; 3, 4 and 5 hold on the left side.',
   off:{1:[10.8,23.4],2:RC,3:LW,4:LC,5:[-8.5,4]},def:{1:[8.7,20.3],2:[18.4,5.6],3:[-13.6,15.6],4:[-15.5,6],5:[-5,6]},ghost:{1:[0,28],2:RW},
   paths:[{t:'dribble',pts:[[0,28],[5.5,26.6],[10.8,23.4]]},{t:'cut',pts:[RW,...perim(RW,RC)]}],space:[13.5,13.5,4.6,6.4,.5]},
@@ -6558,7 +6568,8 @@ const FDN_04={meta:'Foundations / 05',title:'Push/Pull',lede:'Adjust to the poss
   b:{h:'B · Pull',p:'From the existing Middle Penetration lesson. As 1 attacks the middle, 2 lifts behind the drive as the outlet: 2 moves with the penetration, not after 1 runs into trouble.'},
   c1:{h:'C · Maintain',p:'3 holds the left wing. X3 sits in the gap and has to choose between helping on the drive and closing out to 3. 3’s position is already doing its job.'},
   c2:{h:'C · Unnecessary movement',p:'3 drifts in toward the ball. X3 can now help and guard 3 at the same time, the space left of the drive shrinks and the kick-out window gets shorter. Same defense, worse spacing.'},
-  key:'Faded circles: where players started. Solid lines: cuts; wavy lines: dribbles. Shaded area in A: the space 2’s push keeps clear. Ringed defender in C: the one to read.<span class="fInt"> A and C are provisional illustrations; B is an unchanged frame of the existing lesson.</span>',
+  read:{h:'Read the Defender',p:'As 1 penetrates, 2 reads X2 and the available passing windows.',list:[['Lift','Move behind the penetration if X2 drops toward the basket and leaves the space above open.'],['Push','Move toward the corner if X2 shifts higher or the corner provides a better passing angle.'],['Maintain','Hold your position if neither movement improves spacing or creates a better passing window.']],
+   note:'These are reads, not rules: the position of the ball, the defender and other teammates all influence the decision.'},
   bsrc:'Frame of the existing Middle Penetration lesson (No help reaction), mid-drive. Not redrawn.'},
  read:{intro:'Push/Pull is a recognition framework, not a predetermined movement system. Before adjusting, players read:',items:[['Ball movement','Where is the ball handler going, and what space might they need?'],['Teammate positioning','Is another teammate already occupying or moving into that space?'],['Defensive positioning','Will my movement improve the possession or bring another defender toward the action?'],['Available space','Am I creating, filling or preserving useful space?'],['Offensive threat','Does my position let me remain a meaningful offensive threat?'],['Timing','When would my adjustment be most useful?']],
   note:'These are connected observations, not a checklist to complete in order.'},
@@ -7100,6 +7111,7 @@ function fdn4Draw(cv,k){const r=cv.getBoundingClientRect();if(!r.width)return;co
   const S=FDN4_SCENES[k];if(!S)return;if(S.even)cv.height=Math.round(r.width*FILM_VH/VW*dpr);filmFrame=!!S.even;const x=cv.getContext('2d'),v=view(cv.width,cv.height),P=VIS.player;filmFrame=false; /* even: the same court with an equal 1 ft margin on all four sides */
   x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=COL.wood;x.fillRect(0,0,cv.width,cv.height);x.setTransform(v.s,0,0,v.s,v.ox,v.oy);drawCourt(x);
   if(S.space){const [cx,cy,rx,ry,rot]=S.space;x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,rot,0,7);x.fillStyle='rgba(218,165,32,.26)';x.fill();x.setLineDash([.7,.5]);x.lineWidth=.18;x.strokeStyle='#a8790f';x.stroke();x.restore()}
+  for(const n in S.dotted||{}){const p=S.dotted[n];x.save();x.strokeStyle=COL.ink;x.globalAlpha=.75;x.lineWidth=.14;x.setLineDash([.5,.4]);x.beginPath();x.arc(p[0],p[1],P.r,0,7);x.stroke();x.restore()} /* a player's starting spot: dotted outline */
   for(const n in S.ghost||{}){const p=S.ghost[n];x.save();x.globalAlpha=.32;x.fillStyle=P.fill;x.strokeStyle=P.stroke;x.lineWidth=P.lw;x.beginPath();x.arc(p[0],p[1],P.r,0,7);x.fill();x.stroke();label(x,n,p[0],p[1]-.02,P.num,COL.off,800);x.restore()}
   (S.gdef||[]).forEach(([n,p])=>{x.save();x.globalAlpha=.4;x.fillStyle=VIS.def.color;x.beginPath();x.arc(p[0],p[1],VIS.def.r,0,7);x.fill();label(x,'X'+n,p[0],p[1]-.02,VIS.def.size,VIS.def.text,700);x.restore()});
   (S.paths||[]).forEach(m=>drawPath(x,m.t,sample(m.pts),1));if(S.attn)fdnAttn(x,S);
@@ -7121,11 +7133,11 @@ function fdn4Render(){const L=FDN_04,el=$('#fdnDoc4');if(!el||el.dataset.built)r
   el.innerHTML=`<header><span class="fDev fInt">In development · coach review</span><h1 tabindex="-1">${E(L.title)}</h1><p class="fLede">${L.lede}</p></header>`+
   `<section class="fS fOpen"><p class="fState">${L.state}</p>${P(L.intro)}<p class="fNote">${L.links.map(([n,t,d])=>`<button type="button" class="f2Back" data-fl="${n}">${fdnRef(n)}: ${E(t)}</button>: ${d}`).join('<br>')}</p></section>`+
   sec('A','Core Responses',`<div class="f4Three">${L.core.map(c=>`<div><span class="sub">${c.sub}</span><h3>${c.k}</h3><p>${c.p}</p><ul>${c.list.map(t=>`<li>${t}</li>`).join('')}</ul><span class="ex">${c.x}</span></div>`).join('')}</div><p class="fState" style="margin-top:34px">${L.coreState}</p>`)+
-  sec('B','Visualizing Push, Pull and Maintain',`<div class="f2Pair">${fig('push',V.a.h,`<p>${V.a.p}</p>`)}${fig('mpPull',V.b.h,`<p>${V.b.p}</p><p class="f2Key fInt">${V.bsrc}</p>`)}</div><div class="f2Pair">${fig('keep',V.c1.h,`<p>${V.c1.p}</p>`)}${fig('drift',V.c2.h,`<p>${V.c2.p}</p>`)}</div><p class="f2Key">${V.key}</p>`)+
+  sec('B','Visualizing Push, Pull and Maintain',`<figure class="f2Fig f4Read"><canvas data-scene="ppRead" role="img" aria-label="${E(lab('ppRead'))}"></canvas><figcaption><h3>${E(V.read.h)}</h3><p>${V.read.p}</p><ul>${V.read.list.map(([k,t])=>`<li><strong>${k}</strong> — ${t}</li>`).join('')}</ul><p class="fNote">${V.read.note}</p></figcaption></figure><div class="f2Pair">${fig('keep',V.c1.h,`<p>${V.c1.p}</p>`)}${fig('drift',V.c2.h,`<p>${V.c2.p}</p>`)}</div>`)+ /* A · Push and B · Pull (V.a, V.b) are combined into Read the Defender; their data is kept */
   sec('C','Read the Floor Before You Move',`<p>${L.read.intro}</p><div class="fAdv fAsk">${L.read.items.map(([k,q],i)=>`<div><h3>${k}</h3><p>${q}</p></div>`).join('')}</div><p class="fNote">${L.read.note}</p>`)+
   sec('D','Move With the Developing Action',`<p>${L.timing.intro}</p><div class="f4Three f4Time">${L.timing.cols.map(c=>`<div class="${c.on?'on':''}"><h3>${c.k}</h3><p>${c.p}</p></div>`).join('')}</div><p class="fState" style="margin-top:28px">${L.timing.state}</p><span class="f2Later fInt">Later: ${L.timing.later}</span>`)+
   sec('E','Push/Pull Beyond the Ball Handler',`<p>${L.beyond.intro}</p>${ul(L.beyond.list)}<p class="fNote">${L.beyond.note}</p>`)+
-  sec('F','Playing Without the Basketball',`<p>${L.off.intro}</p>${ul(L.off.list)}<p class="fState" style="margin-top:22px">${L.off.state}</p><p class="fNote">This is the team responsibility from <button type="button" class="f2Back" data-fl="1">Foundations 01: The Offensive Advantage Framework</button>.</p>`)+
+  sec('F','Playing Without the Basketball',`<p>${L.off.intro}</p>${ul(L.off.list)}<p class="fState" style="margin-top:22px">${L.off.state}</p>`)+
   sec('G','See It in Action',fdnSee(4))+
   sec('H','Coaching Discussion',`<div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f4go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f4go;if(g==='pg-01'){const p=allPlays().find(q=>q.id==='pg-01');if(!p)return;ciqGo('activation');if(CIQ.route==='activation')setPlay(p)}else fdn2Go(g)});

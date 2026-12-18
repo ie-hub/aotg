@@ -4,6 +4,18 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Push/Pull: Read the Defender court, With the Action callout, two removals (pending review)
+
+- Visualizing Push, Pull and Maintain: the A · Push and B · Pull diagrams are combined into one graphite court ("Read the Defender", scene `ppRead`) with compact commentary beside it on desktop and below it on mobile.
+  - 1 starts in the left slot (dotted outline) and dribbles diagonally across the middle, finishing just outside the right lane line, a step below the free-throw line.
+  - 2 stays on the right wing. Dashed potential arrows show the lift behind the drive toward the slot and the push toward the corner.
+  - X2 has a subtle dashed outline and the callout "Where is X2?". No shaded areas.
+  - Commentary is the coach's text: intro plus Lift, Push and Maintain. A short note says these are reads, not rules.
+  - The C · Maintain and C · Unnecessary movement pair is unchanged. A/B data (`vis.a`, `vis.b`) is kept but unused.
+- Removed the diagram legend ("Faded circles: where players started. Solid lines…").
+- Move With the Developing Action: the "With the action" column is now a vermilion (`--accent`) panel with warm white heading and text, no top border, 22×24px padding and a 5px radius. Copy and the other two columns are unchanged.
+- Playing Without the Basketball: removed "This is the team responsibility from Foundations 01: The Offensive Advantage Framework."
+
 ## 2026-12-18 — Foundations: standard See It in Action; Curriculum Connection and Coaching Cues removed everywhere (pending review)
 
 - New reusable pattern: `FDN_WATCH` (one sentence, button label and destination per lesson) + `fdnSee(n)` (the compact `.fSee1` statement-and-button row from the Advantage Framework) + `fdnSeeGo` (one delegated click handler). A future Foundations page needs only a `FDN_WATCH` entry.
