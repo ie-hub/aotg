@@ -4,6 +4,20 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Screen Down when X3 commits to help, X1 recovers branch (pending review)
+
+- **The gap:** the previous update added Screen Down only to X1 is beaten → X3. X1 recovers → Commit to Help is a separate read and still offered only Maintain Spacing.
+- **Fix:** that read now offers Maintain Spacing and Screen Down, using the same working Screen Down:
+  - The dynamic screen location and 4's V-cut.
+  - X3 held on the ball.
+  - The reactions X4 Trails (4 shoots) and X4 Goes Over (3 re-spaces to the corner for the kick-out).
+- **Commentary:** maintaining spacing may present an immediate scoring opportunity; screening down can create an advantage for a teammate; neither is automatically right. The read is still described as unnecessary help.
+- **Verified by clicking:**
+  - Middle Penetration → X1 recovers → Commit to Help → Screen Down → both reactions.
+  - Middle Penetration → X1 is beaten → X3 → Screen Down → both reactions.
+  - Both play to the end; no script errors.
+- Unchanged: all other reads, options and animations, and the recent panel design.
+
 ## 2026-12-18 — Help Defender Reads refinements; Noblesville 7th West page (pending review)
 
 **Decision panel (UI)**

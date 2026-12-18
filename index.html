@@ -5421,7 +5421,7 @@ const v2U=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return [x/l
 function v2DefAt(c,T,n){const st=stateAt(c,T),f=st.ph&&st.ph.defFrom[n],t=st.ph&&st.ph.defTo[n],d=f&&t?null:defense(st.pos,st.ball,c.play.defense);return lerp(f||d[n],t||d[n],st.e)}
 function v2SdGeo(j){if(LAB_X!==LAB_V2||j==null||j<0)return null;const R=labRead(j),T=R.T-1e-6,st=stateAt(R.c,T),x4=v2DefAt(R.c,T,4),p3=st.pos[3],p4=st.pos[4],ball=[st.ball.x,st.ball.y];
   const u=v2U(x4,V2_SD_CATCH),spot=[x4[0]+u[0]*3.05,x4[1]+u[1]*3.05];
-  const commit=labLooks()[j]&&labLooks()[j].label===V2_NAME.commit; /* Commit to Help: X4 has sunk toward the lane, about 12.4 ft from 4 */
+  const commit=!!labLooks()[j]&&[V2_NAME.commit,V2_NAME.extra].includes(labLooks()[j].label); /* X3 commits to help (X1 beaten or recovered): X3 stays on the ball; with X1 beaten X4 has sunk toward the lane, about 12.4 ft from 4 */
   if(v2D(x4,p4)>(commit?13:12)||spot[0]>-8.5||v2D(spot,p4)<5)return null;
   const b=v2U(spot,ball),bk=v2U([0,0],[u[0]+b[0],u[1]+b[1]]),k=Math.min(4,v2D(p3,spot)/2),cp=[spot[0]+bk[0]*k,spot[1]+bk[1]*k],
     bez=s=>[0,1].map(i=>(1-s)*(1-s)*p3[i]+2*(1-s)*s*cp[i]+s*s*spot[i]),path=[.34,.67].map(bez).concat([spot]),
@@ -5905,9 +5905,9 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
      decision:dec(pot,[back,ms({if:'IF X3 keeps denying…',read2:'The pass to 3 is covered and 2 is open.',result:'X3 is in the passing lane, so 1 does not force it. Holding the wing keeps X3 away from the ball, and 1 moves it to 2.',pass:'1 → 2'},[ /* new */
        {dur:1.2,note:'The pass to 3 is denied. 1 moves it to 2 and X2 closes out. 3 keeps the weak side spread.',pass:[1,2],defs:{2:[14.4,21.2],3:[-13.2,19.8]}}])])},
     /* an execution breakdown, not a response to choose: X3 leaves 3 although X1 has the ball. The kick-out is the authored one */
-    {label:N.extra,init:'mid',lab:true,bad:true,desc:'X3 leaves 3 to help on a drive X1 already contains.',opts:['maintainSpacing'],
-     teach:{...T.A,name:'Unnecessary help',observe:'X1 is in front of the ball and contains the drive, but X3 leaves 3 to help anyway. There was no threat that needed a second defender.',understand:'This is unnecessary help. When X1 is beaten, committing to the ball is necessary help; here X1 has the drive contained, so X3 gave up 3 without stopping anything. 3 does not need to move: holding the wing keeps the pass available and the closeout long.'},
-     phases:[{...R3_CUTOFF,note:'1 drives to the nail. 2 lifts behind the drive. X1 contains it, but X3 leaves 3 to help.',defs:{...R3_CUTOFF.defs,3:[-4.8,17.2],4:X4},vis:{help:3,notes:[out('Leaves 3'),outlet]}}],decision:dec([R3_POT.hold],[ms({...COM.oc,if:'IF X3 helps when X1 has the ball…',result:'X3 helped on a drive X1 already had. Because 3 stayed wide, 1 passes to 3 and X3 has a long closeout.'},kick)])},
+    {label:N.extra,init:'mid',lab:true,bad:true,desc:'X3 leaves 3 to help on a drive X1 already contains.',opts:['maintainSpacing','screenDown'], /* Screen Down added (coach 2026-12-18) */
+     teach:{...T.A,name:'Unnecessary help',observe:'X1 is in front of the ball and contains the drive, but X3 leaves 3 to help anyway. There was no threat that needed a second defender.',understand:'This is unnecessary help. When X1 is beaten, committing to the ball is necessary help; here X1 has the drive contained, so X3 gave up 3 without stopping anything. Maintaining spacing may present an immediate scoring opportunity: holding the wing keeps the pass available and the closeout long. Screening down can instead create an advantage for a teammate: with X3 off 3, X4 has to handle the screen alone. Neither is automatically right.'},
+     phases:[{...R3_CUTOFF,note:'1 drives to the nail. 2 lifts behind the drive. X1 contains it, but X3 leaves 3 to help.',defs:{...R3_CUTOFF.defs,3:[-4.8,17.2],4:X4},vis:{help:3,notes:[out('Leaves 3'),outlet]}}],decision:dec([R3_POT.screen,R3_POT.hold],[ms({...COM.oc,if:'IF X3 helps when X1 has the ball…',result:'X3 helped on a drive X1 already had. Because 3 stayed wide, 1 passes to 3 and X3 has a long closeout.'},kick)])},
     /* X1 is beaten and X4 commits (coach brief 2026-12-17, Foundations: Containment, Help & Recovery, Rotations). The drive gets deeper than
        X3's help: X4 steps up from the weak side and stops the ball outside the restricted area, X1 chases to recover, X3 splits 3 and 4 while
        reading the ball (not sent to 4), X2 drops toward the drive and X5 stays home. Offensive continuations are not authored yet. */
@@ -5921,7 +5921,7 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
      decision:dec([],[])}];
   /* which options fit each response, and the reactions shown from it */
   const A=k=>LAB_ACTIONS.find(a=>a.key===k),sd=A('screenDown'),bk=A('backdoor'),x2=ph=>ph.defs&&ph.defs[2]?{...ph,defs:{...ph.defs,2:[14.4,21.2]}}:ph,mdl=sd.sitReactions['Sinking into help: middle drive'];
-  Object.assign(LAB_SITS,{[N.mid]:['screenDown','maintainSpacing'],[N.stunt]:['maintainSpacing','screenDown'],[N.commit]:['maintainSpacing','screenDown'],[N.per]:['dho','maintainSpacing'],[N.deny]:['backdoor','dho'],[N.extra]:['maintainSpacing']});
+  Object.assign(LAB_SITS,{[N.mid]:['screenDown','maintainSpacing'],[N.stunt]:['maintainSpacing','screenDown'],[N.commit]:['maintainSpacing','screenDown'],[N.per]:['dho','maintainSpacing'],[N.deny]:['backdoor','dho'],[N.extra]:['maintainSpacing','screenDown']});
   LAB_DEMOS.v2Trail=LAB_DEMOS.sdTrail.map((ph,i)=>i?ph:{...ph,note:LAB_SD_COMMON[0].note+' X3 sees 3 leave the wing and goes with 3, keeping the ball in view.'});LAB_DEMOS.v2Switch=LAB_DEMOS.sdSwitch.map(x2);LAB_DEMOS.v2Recover=LAB_DEMOS.sdRecover.map(x2);
   const mid=mdl.map((r,i)=>i===1?{...r,adv:'3, the screener, is the open player: space to the corner for a shot.',branches:r.branches.slice(0,1)}:r), /* X1 has contained the ball, so X1 is in the line of a pass to the rim */
     per=mdl.map((r,i)=>i===1?sd.reactions[1]:{...r,demo:{lab:['v2Trail',,'v2Switch','v2Recover'][i]}}); /* from the top X3 is in the line of the skip to the corner: explained, not shown */
@@ -5933,7 +5933,7 @@ function v2Play(){if(v2Rec)return v2Rec;const base=BUILTIN.find(p=>p.id===LAB_LE
   LAB_DEMOS.v2cOver=[...LAB_SD_COMMON,
     {dur:1.5,note:'4 comes off hard. X4 fights over the top and stays attached to 4. X3 is still committed to the ball, so nobody is with 3.',moves:[LAB_SD_CUT],ldp:{4:{path:[...LAB_SD_OVER,[-17.0,16.6]],delay:.1}},defs:{4:[-16.8,16.4]}},
     {dur:1.3,note:'3, the screener, re-spaces to the corner. 1 kicks it out to 3 before X3 can recover.',pass:[1,3],moves:[{p:3,t:'cut',path:[[-20.0,6.4],[-21.4,3.6]]}]}];
-  sd.sitReactions[N.commit]=[{name:'X4 Trails',read:'X4 is late getting around the screen.',adv:'4 has separation and receives the ball for a shot: X4 was held up by the screen, and X3 is still on the ball.',who:4,demo:{lab:'v2cTrail'}},
+  sd.sitReactions[N.commit]=sd.sitReactions[N.extra]=[{name:'X4 Trails',read:'X4 is late getting around the screen.',adv:'4 has separation and receives the ball for a shot: X4 was held up by the screen, and X3 is still on the ball.',who:4,demo:{lab:'v2cTrail'}},
     {name:'X4 Goes Over',read:'X4 fights over the screen and stays with 4.',adv:'X3 is still committed to the ball, so 3, the screener, is open: 3 re-spaces to the corner for the kick-out.',who:3,demo:{lab:'v2cOver'}}];[N.per,N.deny].forEach(n=>sd.sitReactions[n]=per.map(trails));
   bk.sitReactions={[N.deny]:bk.reactions.map(r=>{const o=['Lane open','Corner help','Both denied'].find(l=>r.demo.out===l),{demo,more,...q}=r;return o?{...q,demo:{look:N.deny,opt:'Backdoor',out:o}}:q})};
   /* Shared decision point (coach brief 2026-12-17). Each initiating action plays its opening and pauses before X3 has to act; every response
