@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Foundations: content and diagram refinements (pending review)
+
+- **Containment → Influence the Direction:** one paragraph now covers lock-left and forcing baseline. The separate note below the figures is removed.
+- **Defensive Positioning → Ball at the Top:** X2 and X3 move into the driving gaps beside X1, at the gap depth Help Defender Reads uses. The faded starting markers in Ball on the Wing match.
+- **Defensive Positioning → Connected to Both:** X3 moves up to free-throw-line depth near the far elbow, still seeing both the ball and 3.
+- **Defensive Pressure → Pressure With Support:** X2 and X3 are in the driving gaps, and X4 and X5 are in deeper help beside the lane. New caption.
+- **Defensive Pressure → Pressure Without Support:** the backdoor path and label are removed. The drive and the empty lane are kept. New caption.
+- Accessible labels are updated to match. Each figure was checked on screen. Offensive positions, other foundations and animations are unchanged.
+
 ## 2026-12-18 — Defensive Recognition: The Next Defender and Changing Responsibilities corrected (pending review)
 
 - **The Next Defender:** the old Middle Penetration (Interior help) frame is replaced. It now uses the Help Defender Reads frame for Middle Penetration → X1 Is Beaten → X4 Commits to Help (`drND`, shared with Help & Recovery's Full Commitment). The diagram adds the potential pass 1 → 4, X3's potential rotation toward 4 and the callout "Who covers 4?". New caption: the X3/X4 scramble.
