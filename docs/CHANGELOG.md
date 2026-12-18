@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Recognition: The Next Defender and Changing Responsibilities corrected (pending review)
+
+- **The Next Defender:** the old Middle Penetration (Interior help) frame is replaced. It now uses the Help Defender Reads frame for Middle Penetration → X1 Is Beaten → X4 Commits to Help (`drND`, shared with Help & Recovery's Full Commitment). The diagram adds the potential pass 1 → 4, X3's potential rotation toward 4 and the callout "Who covers 4?". New caption: the X3/X4 scramble.
+- **Changing Responsibilities:** restored the dashed drift pass from 1 (at the authored endpoint `LBX_UNDER_PT`) behind the backboard to 4's deep-corner destination. Kept the pitch-back to 2 and 5's circle to the middle. Moved X4 deeper toward the rim, X3 lower in weak-side help and X2 into the gap between 1 and 2. X1 trails clear of 1. New caption.
+- Removed the "C ·" and "D ·" labels and the source references from both captions.
+- Checked both rendered diagrams and captions in light and dark. Source animations and other Foundations sections are unchanged.
+
 ## 2026-12-18 — Defensive Recognition: baseline penetration diagram refined (pending review)
 
 - Figure D (Changing responsibilities) is now a static Foundations scene (`drBL`) built from Help Defender Reads: Baseline (Weak-side corner help), instead of a frame of the Baseline Penetration lesson.
