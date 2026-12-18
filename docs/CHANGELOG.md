@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Floor Spacing: Improved Spacing diagram refined (pending review)
+
+- The isolated oval is replaced with a soft, tapering driving gap that starts just past X1 and fades toward the paint, so the lane does not read as uncontested.
+- 5 moves from the right block to the weak-side dunker spot; X5 sits between 5 and the rim. X3 and X4 are slightly deeper in help.
+- Graphite court, 1's and X1's positions, 2, 3, 4 and X2 are unchanged. The accessible description is updated to match.
+- Commentary replaced with the coach's text: "With 2 providing width and 5 positioned opposite the drive, 1 has more room to attack. Help defenders must decide whether to commit to the ball or remain in position to guard their assignments. Either decision can create an offensive opportunity."
+- The Congested Spacing diagram, the shared R3 alignment used by Help Defender Reads and the shading key are unchanged.
+
 ## 2026-12-18 — Perception & Awareness: screen coverage example (pending review)
 
 - Defensive Awareness › Defending the Ball › Screens: added "For example, has coach implemented staying with your man, switching, trailing over or under." Nothing else changed.

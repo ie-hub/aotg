@@ -6451,8 +6451,8 @@ const FDN_01={meta:'Foundations / 01',title:'The Offensive Advantage Framework',
 const FDN2_SCENES={
  congested:{label:'Congested spacing. 1 has the ball at the right slot. 2 has drifted up the right wing close to 1, 5 stands at the right elbow and 4 sits in the right short corner, so 5, 4 and their defenders crowd the right-side driving area. 3 is on the left wing with X3 in help.',
   off:{1:[17.4,26.8],2:[19,19],3:[-18.7,21.5],4:[12,5],5:[7,18]},def:{1:[15.2,24.1],2:[16.4,17],3:[-11.5,15.5],4:[10.4,7.8],5:[5.4,15]},space:'crowded'},
- improved:{label:'Improved spacing. 1 has the ball at the right slot. 2 is low on the right wing, 3 on the left wing, 4 in the left corner and 5 on the right block. X5 still protects the rim and X3 and X4 are in help, but the right-side driving area is open.',
-  off:R3,def:{1:[15.2,24.1],2:[17.3,12.2],3:[-11.5,15.5],4:[-14,6.5],5:[3.6,5.6]},space:'open'},
+ improved:{label:'Improved spacing. 1 has the ball at the right slot. 2 is low on the right wing, 3 on the left wing, 4 in the left corner and 5 at the weak-side dunker spot. X5 is between 5 and the rim, and X3 and X4 are in help positions. A driving gap opens past X1 toward the paint, with help still able to arrive.',
+  off:{...R3,5:[-7.6,3.9]},def:{1:[15.2,24.1],2:[17.3,12.2],3:[-10,13.6],4:[-12.8,7],5:[-3.6,6.4]},space:'gap'},
  flat:{label:'Similar depth. 1 at the top, 2 and 3 high on the wings, 4 and 5 at the elbows: everyone between the free-throw line and the top of the key, with nobody below the free-throw line.',
   off:{1:[0,28],2:[15,24.5],3:[-15,24.5],4:[-6.5,19],5:[6.5,19]},def:{1:[0,24.9],2:[11.8,23],3:[-11.8,23],4:[-5,15.7],5:[5,15.7]}},
  varied:{label:'Varied depth. 1 at the top, 3 and 4 on the wings, 2 in the right corner and 5 on the left baseline: players at different depths and widths.',
@@ -6465,7 +6465,7 @@ const FDN_02={meta:'Foundations / 03',title:'Floor Spacing',lede:'Create usable 
  distance:{body:['Players can be separated from one another and still have ineffective spacing. Physical distance is not the same as useful offensive space.'],intro:'Effective spacing considers:',
   list:['Where the ball is.','Where defenders are positioned.','Where teammates are positioned or moving.','Which passing angles are available.','Which areas of the floor can be attacked.','Which players present credible offensive threats.'],
   congested:{h:'Congested spacing',list:['Reduces usable driving space.','Lets defenders help more easily.','Limits passing relationships.','Makes offensive decisions more difficult.']},
-  improved:{h:'Improved spacing',p:'Same ball handler, same spot. Purposeful positions open the right-side driving area. The defenders stay with their assignments: X5 still protects the rim, and X3 and X4 are in help. The help just has farther to travel.'},
+  improved:{h:'Improved spacing',p:'With 2 providing width and 5 positioned opposite the drive, 1 has more room to attack. Help defenders must decide whether to commit to the ball or remain in position to guard their assignments. Either decision can create an offensive opportunity.'},
   key:'Shaded area: the right-side driving area in both pictures.',cue:'Don’t just spread out. Create useful space.'},
  elements:[
   {k:'Distance',body:['Maintain enough separation between offensive players to make defensive help more difficult.','When teammates are too close, one defender may influence multiple offensive players. Greater distance can create room to attack, but excessive distance may also make passes more difficult.'],q:'Can one defender effectively influence both of us?'},
@@ -6996,7 +6996,10 @@ function fdn2Draw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return
   if(kind==='mpStart'||kind==='mpDuring'){const play=BUILTIN.find(p=>p.id==='rule-oa-r002');if(!play)return;const f=flatten(play,[0]);c=compile({...play,phases:f.phases});
     T=kind==='mpStart'?0:f.phases.length;o=kind==='mpStart'?{def:true,paths:false,focus:play.focus}:{def:true,focus:play.focus}}
   else{const S=FDN2_SCENES[kind];c=compile({name:'',start:clone(S.off),ball:1,defense:'man',phases:[{dur:1,defs:S.def}]});T=1;
-    o={def:true,paths:false,under:S.space?(x)=>{x.save();x.beginPath();x.ellipse(8.4,14.6,5.2,6.2,-.35,0,7);
+    o={def:true,paths:false,under:S.space==='gap'?(x)=>{x.save(); /* driving gap: tapers from just past X1 toward the paint and fades out where help can still arrive */
+      const g=x.createLinearGradient(13.2,21.4,3.4,9.6);g.addColorStop(0,'rgba(116,154,190,.34)');g.addColorStop(.55,'rgba(116,154,190,.18)');g.addColorStop(1,'rgba(116,154,190,.07)');x.filter=`blur(${(x.canvas.width/52*.45).toFixed(1)}px)`;
+      x.beginPath();x.moveTo(14.74,20.12);x.quadraticCurveTo(13.71,22.01,11.66,22.68);x.lineTo(.97,13.29);x.quadraticCurveTo(2.92,9.06,7.43,7.91);x.closePath();x.fillStyle=g;x.fill();x.restore()}
+     :S.space?(x)=>{x.save();x.beginPath();x.ellipse(8.4,14.6,5.2,6.2,-.35,0,7);
       if(S.space==='open'){x.fillStyle='rgba(218,165,32,.26)';x.fill()}x.setLineDash([.7,.5]);x.lineWidth=.18;x.strokeStyle=S.space==='open'?'#a8790f':'rgba(51,51,51,.55)';x.stroke();x.restore()}:null}}
   draw(cv,c,T,o)}
 function fdn2Paint(){if(FDN.cur!==2)return;document.querySelectorAll('#fdnDoc2 canvas[data-scene]').forEach(cv=>fdnCourt(cv,()=>fdn2Draw(cv,cv.dataset.scene)))}
