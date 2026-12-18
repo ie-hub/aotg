@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Advantage Framework: one sentence removed (pending review)
+
+- Foundations 01, "Advantages Are a Team Responsibility": removed "Player capabilities, defensive responsibilities, available space and timing all influence the value of an offensive action." Nothing else changed.
+
 ## 2026-12-18 — Zoom 4-on-4 Live: 3 lifts with the penetration; Push / Pull off the Noblesville list (pending review)
 
 **Zoom, 4-on-4 Live only** (coach: "This should only happen when 4v4 is selected")
