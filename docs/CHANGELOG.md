@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Gap Creation & Recognition: Maintaining Position removed (pending review)
+
+- Creating and Changing Gaps: removed the "Maintaining Position" item ("Holding an effective position can preserve a useful attacking area." / "Movement is not automatically beneficial."). The other five items and the closing statement are unchanged.
+
 ## 2026-12-18 — Floor Spacing: Dynamic Spacing diagram, compact See It in Action, Coaching Cues and Curriculum Connection hidden (pending review)
 
 - Dynamic Spacing diagram (new scene `mpDev`; the old `mpDuring` drawing is kept but unused):
