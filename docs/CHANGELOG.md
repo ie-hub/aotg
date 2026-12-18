@@ -4,6 +4,18 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Defensive Denial no longer a standalone lesson
+
+- Basketball IQ no longer lists Defensive Denial, and it is gone from the lesson menu. Backdoor Cut shares its demonstration, and Help Defender Reads covers overplay / denial more fully.
+- Links now point to Help Defender Reads:
+  - Backdoor Cut's Related instruction lists only Help Defender Reads (the Defensive Denial link is removed), and its source line no longer names the lesson.
+  - The Denial & Backdoor Reads drill now references Help Defender Reads.
+  - Any remaining `demo:defensive-denial` reference, the old `#/lab/defensive-denial` route and a remembered last lesson all open Help Defender Reads.
+  - Help Defender Reads no longer links to itself under Demonstrations.
+  - The Drill Library's reference list no longer offers the hidden lesson.
+- Kept internally (`LAB_OFF`, with a comment): the lesson page, its content, the `X3_PLAY` demonstration and the OA-R004 rule. Backdoor Cut still plays its demonstration on its own.
+- No demonstrations or content changed. Checked: the Basketball IQ library, the lesson menu, the old route, Backdoor Cut playback and the Help Defender Reads links, with no errors.
+
 ## 2026-12-18 — Pistol: 5 starts where Zoom's 5 does and moves as 1 drives
 
 - Pistol (both formats): 5 now starts on the left lane line, halfway up (-6, 11.6), the same spot as Zoom's 5, instead of the right mid-post.

@@ -4603,7 +4603,7 @@ function catalogAll(){const out=[],acts=sceneActions();
 function iqOpenLab(n){ciqGo('lab');if(CIQ.route==='lab'&&n!==LAB_X)labPickX(n)} /* the page renders first, then the lesson is chosen */
 const IQ_RULE_LAB={'OA-R001':2,'OA-R002':8,'OA-R003':8};
 const IQ_LABS=()=>[{key:'lab:help-defender-reads',cats:['Reads'],title:'Help Defender Reads',st:'Interactive',rule:'OA-R003',lessons:[[8,'Middle & Perimeter'],[2,'Baseline']],ref:'Middle Perimeter Baseline Penetration'},
-  {key:'lab:defensive-denial',n:3,cats:['Reads'],title:'Defensive Denial',xd:'x3',sum:'When the defense takes something away, recognize what it makes available.'},
+  /* {key:'lab:defensive-denial',n:3,cats:['Reads'],title:'Defensive Denial',xd:'x3',sum:'When the defense takes something away, recognize what it makes available.'}, hidden 2026-12-18 (LAB_OFF) */
   ...[[4,'backdoor-cut','Backdoor Cut'],[5,'screen-down','Screen Down'],[6,'thru','Thru'],[7,'away','Away'],[9,'zoom','Zoom'],[10,'pistol','Pistol'],[11,'baseline-drive-pitch-back','Baseline Drive — Pitch Back'],[12,'baseline-drift-extra-pass','Baseline Drift — Extra Pass'],[13,'pass-screen-away','Pass — Screen Away'],[14,'pass-screen-away-slip','Pass — Screen Away & Slip'],[15,'dho-penetration-continuity','DHO — Penetration & Continuity']].map(([n,k,ti])=>({key:'lab:'+k,n,cats:['Actions'],title:ti,xd:'xa'+n,sum:(()=>{try{return XA[n].purpose}catch(e){return ''}})()}))];
 function findItem(key){return catalog().find(i=>i.key===key)||null}
 function openItem(it,n){if(!it)return;
@@ -4832,7 +4832,7 @@ function navOpen(h){const o={fromNav:false},m=/^#(?:\/(\w+)|rules)(?:\/([^\/]+))
   if(r==='activation'){const p=allPlays().find(x=>x.id===id);if(id&&!(p&&(p.own||coachReady('play',p))))return ciqGo('library',o);ciqGo('activation');if(p&&CIQ.route==='activation')setPlay(p);return}
   ciqGo(r==='studio'||Object.hasOwn(RENDER,r)?r:'overview',o);
   if(r==='foundations'&&Object.hasOwn(FDN_KEYS,id))fdnPick(FDN_KEYS[id],true);
-  if(r==='lab'){const n=LAB_LESSONS.findIndex(l=>l&&l.key===id);if(n>0)labPickX(n)}}
+  if(r==='lab'){const n=LAB_LESSONS.findIndex(l=>l&&l.key===id);if(n>0)labPickX(LAB_OFF.has(n)?LAB_V2:n)}}
 addEventListener('hashchange',()=>{const h=location.hash;if(h===navAddr())return;
   const g=$('#dlDlg');if(g&&g.open&&dlClose()===false)return navMark(); /* unsaved drill typing: the coach chose to stay */
   if(document.body.classList.contains('playerMode'))playerView(false);
@@ -5915,6 +5915,9 @@ function lbxSize(){if(LAB_X===2&&$('#labBP')&&!$('#labBP').hidden)return bpSize(
     maxW=one?m.width:m.width-340-22,availH=Math.max(260,innerHeight-r.top-18),w=Math.min(maxW,availH*VW/VH),h=w*VH/VW,d=devicePixelRatio||1;
   cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);lbxPaint()}
 /* Permanent names: drills and plans refer to a demonstration by key (demo:thru), so its number and location can change. Never rename a key */
+/* Lessons kept internally but not offered (coach 2026-12-18): 3 Defensive Denial. Backdoor Cut shares its demonstration, and Help Defender Reads covers
+   overplay / denial more fully, so links and routes to it go to Help Defender Reads. Its page, content and animation data stay. */
+const LAB_OFF=new Set([3]);
 const LAB_LESSONS=[null,['help-defender-reads','Help Defender Reads'],['baseline-penetration','Help Defender Reads: Baseline'],['defensive-denial','Defensive Denial'],['backdoor-cut','Backdoor Cut'],['screen-down','Screen Down'],['thru','Thru'],['away','Away'],['help-defender-reads-v2','Help Defender Reads: Middle & Perimeter'],['zoom','Zoom'],['pistol','Pistol'],['baseline-drive-pitch-back','Baseline Drive — Pitch Back'],['baseline-drift-extra-pass','Baseline Drift — Extra Pass'],['pass-screen-away','Pass — Screen Away'],['pass-screen-away-slip','Pass — Screen Away & Slip'],['dho-penetration-continuity','DHO — Penetration & Continuity']].map(l=>l&&{key:l[0],title:l[1]});
 /* ===================== HELP DEFENDER READS V2 — LOGIC (coach review) =====================
    A second presentation of Lab lesson 1, not a second lesson. While V2 is open, V1's own court, playback bar, controls and commentary are moved
@@ -6032,7 +6035,7 @@ function v2Build(V){const R=RL.rules.find(r=>r.id==='OA-R003'),T=R3_TEACH,A=RL.a
   V.append(sec('v2Teach',part('Questions to ask your players',cel('p',null,'A cue and three questions for each read. Choose a read to open it on the court.')),reads));
   /* existing resources only; a drill appears when it is in this coach's library */
   const g=cel('div','g'),col=(t,refs)=>{const d=cel('div');d.append(cel('b',null,t));refs.map(pdRef).filter(Boolean).forEach(r=>d.append(link(r.title,r.open)));if(d.children.length>1)g.append(d);return d};
-  col('Foundations',['foundation:defensive-recognition','foundation:purposeful-movement','foundation:passing-windows','foundation:help-recovery']);const ds=col('Demonstrations',['demo:backdoor-cut','demo:screen-down','demo:defensive-denial']);
+  col('Foundations',['foundation:defensive-recognition','foundation:purposeful-movement','foundation:passing-windows','foundation:help-recovery']);const ds=col('Demonstrations',['demo:backdoor-cut','demo:screen-down']);
   R.animations.forEach(a=>ds.append(link(a.label.replace(' — ',', '),()=>openRuleAnim(a))));
   const dr=pdDrills().find(d=>d.id==='aotg_denial-backdoor-reads');if(dr&&PRACTICE_ON){const d=cel('div');d.append(cel('b',null,'Drills'),link(dr.name,()=>{ciqGo('drills');dlShow(dr.id)}));g.append(d)}
   V.append(sec('v2Next',cel('h2',null,'Practice connections'),g))}
@@ -6212,13 +6215,13 @@ function lxBuild(n){const A=$('#labMain'+n);if(!A||A.dataset.lx||!A.querySelecto
   A.append(hero,sec('v2Play',court,side));bands.forEach((k,i)=>{const s=sec('lxSec'+(i%2?'':' alt'));s.append(...(k.matches('section')?[...k.children]:[k]));A.append(s)})}
 function lxMount(n){lxBuild(n);const X=$('#labLX'),A=$('#labMain'+n);if(!A||!A.dataset.lx)return;if(A.parentElement!==X)X.append(A);const t=A.querySelector('.v2Top');if(t)t.append($('#labExp'));
   X.hidden=false;$('#labView .lab').hidden=true}
-function labPickX(n){if(n===1)n=LAB_V2; /* the original Help Defender Reads now opens the current lesson */LAB_X=n;navMark();labMount();labStopDemo();lbxStop();x3Stop();[3,4,5,6,7,9,10,11,12,13,14,15].forEach(k=>$('#labMain'+k).hidden=n!==k);$('#labView .lab').classList.toggle('x3',n>=3);$('#labView .lab').classList.toggle('hdr',n===1);lselMark(n);
+function labPickX(n){if(n===1||LAB_OFF.has(n))n=LAB_V2; /* hidden lessons (LAB_OFF) open Help Defender Reads */ /* the original Help Defender Reads now opens the current lesson */LAB_X=n;navMark();labMount();labStopDemo();lbxStop();x3Stop();[3,4,5,6,7,9,10,11,12,13,14,15].forEach(k=>$('#labMain'+k).hidden=n!==k);$('#labView .lab').classList.toggle('x3',n>=3);$('#labView .lab').classList.toggle('hdr',n===1);lselMark(n);
   $('#labMain1').hidden=n!==1;$('#labMain2').hidden=n!==2;$('#labSit').hidden=n!==1&&n!==LAB_V2;$('#lab2Sit').hidden=n!==2;$('#labTitle').textContent=LAB_LESSONS[n].title;
   if(n===1||n===LAB_V2){labSit();labSide();requestAnimationFrame(labSize)}else if(n===2){lbxSit();lbxSide();requestAnimationFrame(lbxSize)}else if(n===3){x3Render();lxMount(3);requestAnimationFrame(x3Paint)}else{xaRender(n);lxMount(n);requestAnimationFrame(xaPaint)}}
 /* Lesson navigation: one selector that always reads "All Lessons" (the title names the open lesson, so it is disabled in the list).
    When the Lab joins Basketball IQ, this becomes the "← All Lessons" link back to the Library. */
 /* the lesson selector: a button and a listbox. Arrow keys, Home and End move; Enter or Space opens a lesson; Escape, Tab or a click outside closes */
-const LSEL=[LAB_V2,2,3,4,5,6,7,9,10,11,12,13,14,15],lselB=()=>$('#labExp .lselBtn'),lselL=()=>$('#lselList');
+const LSEL=[LAB_V2,2,4,5,6,7,9,10,11,12,13,14,15],lselB=()=>$('#labExp .lselBtn'),lselL=()=>$('#lselList');
 function lselMark(n){lselL().querySelectorAll('li').forEach(li=>li.setAttribute('aria-selected',String(+li.dataset.n===n)))}
 function lselPlace(){const r=lselB().getBoundingClientRect(),L=lselL(),w=Math.max(250,L.offsetWidth);L.style.top=Math.round(r.bottom+6)+'px';L.style.left=Math.round(Math.max(8,Math.min(r.right-w,innerWidth-w-8)))+'px'}
 function lselOpen(){const L=lselL();L.hidden=false;lselB().setAttribute('aria-expanded','true');lselPlace();(L.querySelector('[aria-selected=true]')||L.firstElementChild).focus()}
@@ -6380,10 +6383,10 @@ function actLines(A,c,T){const t=secOf(c,T),bar=labSetBar(c);return (x,st)=>{for
   const a=clamp(1-(t-.85)/.25,0,1);if(a>0)drawPath(x,'pass',[A.start[1],A.start[3]],a);bar(x,st)}}
 const XA={
  4:{key:'xa4',purpose:'Exploit space behind a defender who takes away a receiving opportunity.',
-  src:'The Defensive Denial demonstration: a dribble-at backdoor between 1 and 2.',
+  src:'A dribble-at backdoor between 1 and 2.',
   when:['The defender overplays or denies the receiving position.','The space behind the defender is open to the basket.','The passer sees the cut and can deliver the ball.','No help defender or teammate occupies the cutting lane.'],
   points:['Present a convincing receiving opportunity.','Recognize the defender’s denial.','Plant and change direction sharply.','Accelerate into available space.','Coordinate the timing of the cut and pass.'],
-  refs:[['x3','Defensive Denial','The full lesson: recognizing what the denial makes available.'],['hdr','Help Defender Reads','Overplay / denial with every defensive reaction to the backdoor.']]},
+  refs:[['hdr','Help Defender Reads','Overplay / denial with every defensive reaction to the backdoor.']]},
  5:{key:'xa5',purpose:'Create separation and force defensive decisions through an off-ball screen.',
   src:'From Help Defender Reads (Sinking into help: middle drive), the X4 caught or trails outcome: 3 screens down on X4, 4 V-cuts and comes off the screen, X4 is held up and trails.',
   when:['A teammate’s defender is in help or denying, so a screen can change the matchup.','The screener can reach a legal, stationary position before the cutter arrives.','There is room to cut off the screen without crowding a teammate.','The ball handler can see the cutter and deliver as the cutter comes free.'],
@@ -7398,7 +7401,7 @@ const AOTG_DRILLS=[{id:'aotg_denial-backdoor-reads',name:'Denial & Backdoor Read
   objective:'Develop defensive recognition, purposeful cutting, coordinated passing and finishing.',
   cues:['Sell the perimeter receiving opportunity.','Recognize the defender’s positioning and commitment.','Plant sharply and accelerate into available space.','Coordinate passer and cutter timing.','Lead the cutter with the pass.','Receive in stride and finish.'],
   progressions:['Guided recognition: defender provides clear receiving or denial opportunities.','Variable defense: defender independently adjusts positioning and pressure.','Live 2-on-2: add X1 and allow the offense to capitalize on available advantages.','Team application: introduce help defenders and additional offensive responsibilities.'],
-  refs:['demo:defensive-denial','demo:backdoor-cut','foundation:defensive-recognition','foundation:passing-windows','foundation:purposeful-movement']},
+  refs:['demo:help-defender-reads','demo:backdoor-cut','foundation:defensive-recognition','foundation:passing-windows','foundation:purposeful-movement']},
  /* coach brief 2026-12-17: the first curriculum-connected drill, shown in Help Defender Reads (Take it to the court) and in the Drill Library from this one record */
  {id:'aotg_middle-penetration-screen-down',name:'Screen Down',primary:{id:'offense',name:'Offense'},group:'Reads & Decisions',players:'3, plus two passers',equipment:'3 basketballs',environment:'Half court',
   sub:'The drive, the screen down and the cut, on time, with a staggered shot for each player.',
@@ -7664,7 +7667,7 @@ function pdRestore(text){let f;try{f=JSON.parse(text)}catch(e){return pdNo('file
 const FDN_KEYS={'offensive-advantage':1,'perception-awareness':10,'floor-spacing':2,'gap-creation':3,'push-pull':4,'purposeful-movement':5,'timing':6,'defensive-recognition':7,'passing-windows':8,'ball-reversal':9,'defensive-objective':11,'defensive-positioning':12,'containment':13,'help-recovery':14,'defensive-rotations':15,'defensive-pressure':16,'finishing-possession':17};
 function pdRef(ref){const [,kind,k]=/^(\w+):(.+)$/.exec(ref||'')||[];
   if(kind==='rule'&&IQ_RULE_LAB[k]){const n=IQ_RULE_LAB[k];return {kind,title:LAB_LESSONS[n].title,open:()=>iqOpenLab(n)}} /* the authoritative lesson */
-  if(kind==='demo'){let n=LAB_LESSONS.findIndex(l=>l&&l.key===k);if(n===1)n=LAB_V2;return n<1?null:{kind,title:LAB_LESSONS[n].title,open:()=>iqOpenLab(n)}}
+  if(kind==='demo'){let n=LAB_LESSONS.findIndex(l=>l&&l.key===k);if(n===1||LAB_OFF.has(n))n=LAB_V2;return n<1?null:{kind,title:LAB_LESSONS[n].title,open:()=>iqOpenLab(n)}}
   if(kind==='foundation'){const n=Object.hasOwn(FDN_KEYS,k)&&!FDN_OFF.has(FDN_KEYS[k])?FDN_KEYS[k]:0;return n?{kind,title:[,FDN_01,FDN_02,FDN_03,FDN_04,FDN_05,FDN_06,FDN_07,FDN_08,FDN_09,FDN_10,FDN_11,FDN_12,FDN_13,FDN_14,FDN_15,FDN_16,FDN_17][n].title,open:()=>{ciqGo('foundations');fdnPick(n,true)}}:null}
   const it=findItem(ref);return it?{kind,title:it.title,open:()=>openItem(it)}:null}
 /* ===================== /PRACTICE DATA — LOGIC ===================== */
@@ -7876,7 +7879,7 @@ const DL_DEMOS={[MPW_ID]:{key:'mpw',alt:'Playable demonstration: the ball handle
 function dlDemo({key,alt,note}){const w=cel('div','dlDemo'),c=cel('div','dlCtl');c.append(cel('button','gold','▶ Play',{id:key+'Play',type:'button'}),cel('button',null,'↺ Restart',{id:key+'Restart',type:'button'}),animCopyBtn(()=>{const x=xdEnsure(key),d=pdDrills().find(r=>DL_DEMOS[r.id]&&DL_DEMOS[r.id].key===key),src={mps:MPS_PLAY,mpc:MPC_PLAY,mpf:MPF_PLAY,zm:ZOOM,ps:PISTOL}[key];return {name:d?d.name:key,play:src,c:x.c,opt:T=>XD[key].opt({...x,T})}}),cel('span','t',null,{id:key+'T'}));
   w.append(cel('canvas',null,null,{id:key+'Court',role:'img','aria-label':alt}),c,cel('p','n',null,{id:key+'Now','aria-live':'polite'}),cel('p','w',note));return w}
 const DL_KIND={foundation:'Foundations',rule:'Basketball IQ',play:'Basketball IQ',action:'Basketball IQ',demo:'Basketball IQ'};
-const dlRefs=()=>[['Foundations',Object.keys(FDN_KEYS).map(k=>'foundation:'+k)],['Basketball IQ',catalog().map(i=>i.key)],['Demonstrations',LAB_LESSONS.filter((l,n)=>l&&n!==LAB_V2).map(l=>'demo:'+l.key)]];
+const dlRefs=()=>[['Foundations',Object.keys(FDN_KEYS).map(k=>'foundation:'+k)],['Basketball IQ',catalog().map(i=>i.key)],['Demonstrations',LAB_LESSONS.filter((l,n)=>l&&n!==LAB_V2&&!LAB_OFF.has(n)).map(l=>'demo:'+l.key)]];
 const dlField=(label,hint,el)=>{const l=cel('label','dlF'),s=cel('span',null,label);if(hint)s.append(cel('i',null,' '+hint));l.append(s,el);return l};
 const dlInput=(v,o)=>{const e=cel('input',null,null,{type:'text',autocomplete:'off',...o});e.value=v??'';return e},dlText=(v,rows)=>{const e=cel('textarea',null,null,{rows:rows||2});e.value=v||'';return e};
 /* category select + group suggestions, shared by the drill form and Move */
