@@ -4,6 +4,16 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Positioning Lab moved out of AOTG into a standalone development file
+
+- New standalone **Positioning Lab.html** on the desktop, outside the repository and not published. It works offline from a local file with no AOTG and no network. Headings use fallback fonts offline.
+- It keeps everything the lab had: the graphite court and markers, draggable offense, ball assignment, the engine's defensive positions, per-defender help setting, distance and depth, both alignments, reference lines, Reset and Copy coordinates. The copied JSON now also includes the engine version.
+- The positioning engine is now one versioned module, `AOTGPositioning(court)`, at engine 1.1.0, between BEGIN/END markers.
+  - The block is word for word identical in the lab and in `index.html`, so approved versions are integrated by replacing the block.
+  - AOTG's instance is `AOTG_POS`, and `defPlace`/`defPos`/`defTeam`/`DEF_HELP` are kept as names. Results are unchanged; checked against the lab's earlier numbers.
+- AOTG: the Positioning Lab is removed, along with its nav item, Development label, page, styles and `#/poslab` route (it now opens the Overview), and the internal `__dposHarness` console harness. Nothing in lessons or animations changed.
+- Docs: the engine development workflow is recorded in `DEVELOPMENT-STANDARD.md` §4 and on the roadmap. The engine is developed in the standalone lab, and only validated, approved versions come into AOTG.
+
 ## 2026-12-18 — Noblesville 7th West: team priorities, Timing, grouped court section; Baseline Penetration off the page for now (pending review)
 
 - Three team priorities under the title replace the introductory line: Space the floor, Read the defense, Move with purpose. They sit in equal columns with a vermilion full stop and stack on phones.

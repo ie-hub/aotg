@@ -570,27 +570,6 @@ body.v3 #appnav [data-route=playbook],body.v3 #appnav [data-route=team]{display:
 /* Play Studio is temporarily out of the active product (2026-12-17): hidden from navigation; the route, editor and saved plays are kept */
 #appnav [data-route=studio]{display:none!important}
 .practiceOff #appnav :is([data-route=drills],[data-route=planner]){display:none!important}
-.poslabOff #appnav .posLabNav{display:none!important} /* Positioning Lab: development only, see POSLAB_ON */
-#poslabView{padding:clamp(20px,3vw,40px);container-type:inline-size}
-#poslabView .plHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:16px}
-#poslabView .plHead h1{font:clamp(34px,4cqi,52px)/.9 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
-#poslabView .plHead p{margin:0;color:var(--mute);font-size:14px}
-#poslabView .plGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
-@container (max-width:860px){#poslabView .plGrid{grid-template-columns:minmax(0,1fr)}}
-#poslabView .plCourt canvas{width:100%;display:block;touch-action:none;cursor:default}
-#poslabView .plCourt p{margin:8px 0 0;font-size:12.5px;color:var(--mute)}
-#poslabView .plPanel{display:flex;flex-direction:column;gap:14px;font-size:13.5px}
-#poslabView .plPanel fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#poslabView .plPanel legend{font:11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 0 6px}
-#poslabView .plPanel button,#poslabView .plPanel select{font:600 13px/1 Manrope,system-ui,sans-serif;padding:7px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
-#poslabView .plPanel button[aria-pressed=true]{background:var(--ink);color:var(--bg,#f5f3ee);border-color:var(--ink)}
-#poslabView .plPanel label{display:flex;align-items:center;gap:8px;width:100%}
-#poslabView .plPanel input[type=range]{flex:1}
-#poslabView .plPanel output{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
-#poslabView .plVals{width:100%;margin:0;font:12.5px/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;color:var(--ink)}
-#poslabView .plAll{width:100%;border-collapse:collapse;font:12px/1.4 "JetBrains Mono",ui-monospace,monospace}
-#poslabView .plAll td{border-top:1px solid var(--line);padding:4px 4px 4px 0;vertical-align:top}
-#poslabView .plAll td:nth-child(-n+2){white-space:nowrap} /* deferred practice tools: see PRACTICE_ON */
 body.v3:not(.playerMode) #playerBtn{display:none!important}
 body.v3 #bMark,body.v3 .tile .mark{display:none!important}
 
@@ -2562,7 +2541,7 @@ body.v3 .rcom .cmute{margin-top:8px}
 <span class="ngap nTeach"></span><span class="nh mono nTeach">Teach</span>
 <button data-route="resources" title="Coaching Resources"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><span class="nt">Coaching Resources</span></button>
 <button data-route="team" title="My Team"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.9 3 2.9 3 5.6"/></svg></span><span class="nt">My Team</span><span class="nb">Preview</span></button>
-<button data-route="noblesville" title="Noblesville 7th West"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/></svg></span><span class="nt">Noblesville 7th West</span></button><span class="ngap posLabNav"></span><span class="nh mono posLabNav">Development</span><button data-route="poslab" class="posLabNav" title="Positioning Lab (development only)"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6"/></svg></span><span class="nt">Positioning Lab</span></button><!-- standalone page (coach 2026-12-18): header only; content to be decided -->
+<button data-route="noblesville" title="Noblesville 7th West"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/></svg></span><span class="nt">Noblesville 7th West</span></button><!-- standalone page (coach 2026-12-18): header only; content to be decided -->
 <!-- internal development environment: the Lab lessons are now Basketball IQ lessons (2026-12-17); the route stays --><span class="ngap navRetired"></span><span class="nh mono navRetired">Development</span>
 <button data-route="lab" class="navRetired" title="Instructional Lab (experimental)"><span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2v6a2 2 0 0 0 .2 1l5.6 10a2 2 0 0 1-1.8 3H6a2 2 0 0 1-1.8-3L9.8 9a2 2 0 0 0 .2-1V2M6.5 15h11M8.5 2h7"/></svg></span><span class="nt">Instructional Lab</span></button>
 <p class="nfoot">Saved in this browser only. No accounts or sync.</p><button type="button" class="nbuild" id="navBuild" title="Copy build information"></button></nav>
@@ -2706,7 +2685,6 @@ body.v3 .rcom .cmute{margin-top:8px}
 <section class="page" id="resourcesView" hidden></section>
 <section class="page" id="teamView" hidden></section>
 <section class="page" id="noblesvilleView" hidden></section>
-<section class="page" id="poslabView" hidden></section><!-- development only: Positioning Lab (POSLAB_ON) -->
 <!-- ===================== INSTRUCTIONAL LAB — MARKUP (experimental page) ===================== -->
 <section class="page" id="labView" hidden>
  <div class="hdr" id="labV2" hidden></div><!-- Help Defender Reads V2: built by v2Build -->
@@ -3702,55 +3680,71 @@ function defense(pos,ball,mode){
   return d;
 }
 
-/* ---------- Defensive positioning model, phase 1 (coach brief 2026-12-18; curriculum standard §14) ----------
-   Static, reusable placement of one off-ball defender from the ball, the assignment and the basket. Nothing calls it yet: existing diagrams and
-   animations keep their authored positions (and defense() above is unchanged). No autonomous reactions.
-   Reference line: from the assignment M to the ball B. Help distance h = share of |MB| from M toward B. Help depth d = perpendicular offset in feet
-   from that line, on the basket's side. The percentages are calibration defaults, not rules. Basketball constraints run after the geometry, so the
-   maths never puts a defender under the rim, out of bounds, on top of a player or (before penetration) in the paint. */
-const DEF_HELP={connected:.15,shallow:.30,standard:.35,extended:.45,weak:.50}; /* configurable: edit here or pass a number */
-const DEF_STEP=2.5,DEF_DEPTH=DEF_STEP*1.25; /* one defensive step about 2.5 ft; default gap depth 1–1.5 steps */
-const DEF_PAINT={x:LANE,y:19};
-const DEF_POST={help:.15,depth:1.2}; /* auto help on a post player: tight, a little toward the ball and the basket (scenario overrides handle fronting, 3/4 and behind) */ /* 12 ft lane, free-throw line 19 ft from the baseline */
-/* Passes away, estimated from geometry alone (phase 1): two when the assignment is on the other side of the midline from a ball that is off the middle,
-   or when the pass would be longer than a realistic short pass (about 26 ft, e.g. top to corner). */
-const DEF_SHORT_PASS=26;
-const defSide=v=>Math.abs(v)<4?0:Math.sign(v);
-function defPasses(ball,man){const bs=defSide(ball[0]),ms=defSide(man[0]);const d=dist(ball,man);return (bs&&ms&&bs!==ms&&Math.abs(man[0])>8&&d>22)||d>DEF_SHORT_PASS?2:1} /* slot to slot (about 19 ft) stays one pass */
-/* Ball inside the arc by more than 3 ft counts as penetration: the paint opens to help. */
-const defPenetrating=ball=>!outsideArc(ball,-3);
-/* defPlace({ball,man,basket?,help?,depth?,penetration?,override?}) -> {p,kind,help,depth,passes,notes}
-   help: a DEF_HELP key, a number 0..1, or 'auto' (default: 'standard' one pass away, 'weak' two passes away).
-   depth: feet (default DEF_DEPTH). override: {at:[x,y]} | {dx,dy} | {help,depth} | fn(p,ctx)->p, applied last before the safety constraints
-   unless override.raw. All coordinates are play feet: x -25..25, y 0..42 from the baseline, basket [0,5.25]. */
-function defPlace(o){const B=o.ball,M=o.man,K=o.basket||BASKET,notes=[],ov=o.override||{};
-  if(dist(B,M)<2.6){const u=dist(K,M)||1;return {p:[+(M[0]+(K[0]-M[0])/u*3.1).toFixed(2),+(M[1]+(K[1]-M[1])/u*3.1).toFixed(2)],kind:'ball',help:0,depth:0,passes:0,notes:['on the ball: between the ball and the basket']}}
-  const passes=defPasses(B,M),pen=o.penetration!=null?o.penetration:defPenetrating(B);
-  const postUp=Math.abs(M[0])<DEF_PAINT.x+2&&M[1]<DEF_PAINT.y; /* guarding a player in or at the edge of the paint: the defender may be there too */
-  let hk=ov.help??o.help??'auto',post=false;if(hk==='auto'){if(postUp&&passes<2){hk=DEF_POST.help;post=true}else hk=passes>1?'weak':'standard'}
-  const h=typeof hk==='number'?hk:DEF_HELP[hk]??DEF_HELP.standard,dep=ov.depth??o.depth??(post?DEF_POST.depth:DEF_DEPTH),kind=post?'post':typeof hk==='string'?hk:'custom';
-  const L=dist(M,B),ux=(B[0]-M[0])/L,uy=(B[1]-M[1])/L,P0=[M[0]+ux*L*h,M[1]+uy*L*h];
-  let nx=-uy,ny=ux;const toK=[K[0]-P0[0],K[1]-P0[1]],dot=nx*toK[0]+ny*toK[1];
-  if(Math.abs(dot)<.5){const k=Math.hypot(...toK)||1;nx=toK[0]/k;ny=toK[1]/k;notes.push('basket on the reference line: depth taken toward the basket')}else if(dot<0){nx=-nx;ny=-ny}
-  let p=[P0[0]+nx*dep,P0[1]+ny*dep];
-  if(kind==='weak'||passes>1){ /* weak side: an assignment across the midline holds the midline (no more than 1 ft past it toward the ball); a low assignment keeps its defender low to protect the rim */
-    const bs=defSide(B[0]),ms=defSide(M[0]);if(bs&&ms&&ms!==bs&&p[0]*bs>1){p[0]=bs;notes.push('midline')}
-    if(M[1]<10&&p[1]>11){p[1]=11;notes.push('rim protection: stays low')}}
-  if(typeof ov==='function')p=ov(p,{ball:B,man:M,basket:K,passes,penetration:pen});else if(ov.at)p=ov.at.slice();else if(ov.dx||ov.dy)p=[p[0]+(ov.dx||0),p[1]+(ov.dy||0)];
-  if(!ov.raw){
-    if(!pen&&!postUp&&kind!=='weak'&&passes<2&&!o.allowPaint&&Math.abs(p[0])<DEF_PAINT.x&&p[1]<DEF_PAINT.y){p[0]=Math.sign(p[0]||M[0]||1)*(DEF_PAINT.x+.4);notes.push('no paint before penetration')}
-    const rk=dist(p,K);if(rk<3.2){const k=rk||1;p=[K[0]+(p[0]-K[0])/k*3.2,K[1]+(p[1]-K[1])/k*3.2];notes.push('clear of the rim')}
-    const sep=(q,m,why)=>{const r=dist(p,q);if(r<m){const t=dist(K,p)>.1?[K[0]-q[0],K[1]-q[1]]:[p[0]-q[0],p[1]-q[1]],k=Math.hypot(...t)||1;p=[q[0]+t[0]/k*m,q[1]+t[1]/k*m];notes.push(why)}};
-    sep(M,3,'spaced from the assignment');sep(B,3.2,'spaced from the ball');
-    const c=[clamp(p[0],-24,24),clamp(p[1],1,41)];if(c[0]!==p[0]||c[1]!==p[1])notes.push('in bounds');p=c}
-  return {p:[+p[0].toFixed(2),+p[1].toFixed(2)],kind,help:h,depth:dep,passes,notes}}
-const defPos=o=>defPlace(o).p; /* coordinates only */
-/* Five defenders for an offense {1..5:[x,y]} with the ball held by `holder`; per-player options in opts[n]. A convenience for diagrams and the harness. */
-function defTeam(off,holder,opts){const b=off[holder],out={},info={};for(const n in off){const r=defPlace({ball:b,man:off[n],...(opts&&opts.all),...(opts&&opts[n])});out[n]=r.p;info[n]=r}
-  /* two defenders never share a spot: the one guarding the higher assignment steps up (weak-side wing above the low man) */
-  const ns=Object.keys(out);for(let pass=0;pass<3;pass++)for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],c=ns[j],r=dist(out[a],out[c]);if(r>=3.4)continue;
-    const up=off[a][1]>=off[c][1]?a:c,lo=up===a?c:a;out[up]=[out[up][0],+(out[lo][1]+Math.sqrt(Math.max(0,3.4**2-(out[up][0]-out[lo][0])**2))).toFixed(2)];info[up].notes.push('spaced from X'+lo);info[up].p=out[up]}
-  return {def:out,info}}
+/* ===================== AOTG POSITIONING ENGINE — BEGIN =====================
+   One self-contained module, kept word for word identical in AOTG (index.html) and the standalone development file "Positioning Lab.html".
+   Workflow: engine work happens in the standalone lab. Once a version is validated and approved, replace this whole block (BEGIN to END) in AOTG with the
+   lab's copy, which carries a higher VERSION. Do not edit the engine here first. No DOM, no drawing, no globals: court geometry is passed in.
+   Version history: 1.0.0 phase 1 (2026-12-18). 1.1.0 calibration from the lab (slot to slot is one pass; post defender default; rounded on-ball spot). */
+function AOTGPositioning(court){'use strict';
+  const VERSION='1.1.0';
+  const BASKET=court.basket,ARC=court.arc,LANE=court.lane;
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const outsideArc=(p,m)=>{m=m||0;const dy=p[1]-BASKET[1];return dy<0?Math.abs(p[0])>=ARC+m:Math.hypot(p[0],dy)>=ARC+m};
+  /* ---------- Defensive positioning model, phase 1 (coach brief 2026-12-18; curriculum standard §14) ----------
+     Static, reusable placement of one off-ball defender from the ball, the assignment and the basket. Nothing calls it yet: existing diagrams and
+     animations keep their authored positions (and defense() above is unchanged). No autonomous reactions.
+     Reference line: from the assignment M to the ball B. Help distance h = share of |MB| from M toward B. Help depth d = perpendicular offset in feet
+     from that line, on the basket's side. The percentages are calibration defaults, not rules. Basketball constraints run after the geometry, so the
+     maths never puts a defender under the rim, out of bounds, on top of a player or (before penetration) in the paint. */
+  const DEF_HELP={connected:.15,shallow:.30,standard:.35,extended:.45,weak:.50}; /* configurable: edit here or pass a number */
+  const DEF_STEP=2.5,DEF_DEPTH=DEF_STEP*1.25; /* one defensive step about 2.5 ft; default gap depth 1–1.5 steps */
+  const DEF_PAINT={x:LANE,y:19};
+  const DEF_POST={help:.15,depth:1.2}; /* auto help on a post player: tight, a little toward the ball and the basket (scenario overrides handle fronting, 3/4 and behind) */ /* 12 ft lane, free-throw line 19 ft from the baseline */
+  /* Passes away, estimated from geometry alone (phase 1): two when the assignment is on the other side of the midline from a ball that is off the middle,
+     or when the pass would be longer than a realistic short pass (about 26 ft, e.g. top to corner). */
+  const DEF_SHORT_PASS=26;
+  const defSide=v=>Math.abs(v)<4?0:Math.sign(v);
+  function defPasses(ball,man){const bs=defSide(ball[0]),ms=defSide(man[0]);const d=dist(ball,man);return (bs&&ms&&bs!==ms&&Math.abs(man[0])>8&&d>22)||d>DEF_SHORT_PASS?2:1} /* slot to slot (about 19 ft) stays one pass */
+  /* Ball inside the arc by more than 3 ft counts as penetration: the paint opens to help. */
+  const defPenetrating=ball=>!outsideArc(ball,-3);
+  /* defPlace({ball,man,basket?,help?,depth?,penetration?,override?}) -> {p,kind,help,depth,passes,notes}
+     help: a DEF_HELP key, a number 0..1, or 'auto' (default: 'standard' one pass away, 'weak' two passes away).
+     depth: feet (default DEF_DEPTH). override: {at:[x,y]} | {dx,dy} | {help,depth} | fn(p,ctx)->p, applied last before the safety constraints
+     unless override.raw. All coordinates are play feet: x -25..25, y 0..42 from the baseline, basket [0,5.25]. */
+  function defPlace(o){const B=o.ball,M=o.man,K=o.basket||BASKET,notes=[],ov=o.override||{};
+    if(dist(B,M)<2.6){const u=dist(K,M)||1;return {p:[+(M[0]+(K[0]-M[0])/u*3.1).toFixed(2),+(M[1]+(K[1]-M[1])/u*3.1).toFixed(2)],kind:'ball',help:0,depth:0,passes:0,notes:['on the ball: between the ball and the basket']}}
+    const passes=defPasses(B,M),pen=o.penetration!=null?o.penetration:defPenetrating(B);
+    const postUp=Math.abs(M[0])<DEF_PAINT.x+2&&M[1]<DEF_PAINT.y; /* guarding a player in or at the edge of the paint: the defender may be there too */
+    let hk=ov.help??o.help??'auto',post=false;if(hk==='auto'){if(postUp&&passes<2){hk=DEF_POST.help;post=true}else hk=passes>1?'weak':'standard'}
+    const h=typeof hk==='number'?hk:DEF_HELP[hk]??DEF_HELP.standard,dep=ov.depth??o.depth??(post?DEF_POST.depth:DEF_DEPTH),kind=post?'post':typeof hk==='string'?hk:'custom';
+    const L=dist(M,B),ux=(B[0]-M[0])/L,uy=(B[1]-M[1])/L,P0=[M[0]+ux*L*h,M[1]+uy*L*h];
+    let nx=-uy,ny=ux;const toK=[K[0]-P0[0],K[1]-P0[1]],dot=nx*toK[0]+ny*toK[1];
+    if(Math.abs(dot)<.5){const k=Math.hypot(...toK)||1;nx=toK[0]/k;ny=toK[1]/k;notes.push('basket on the reference line: depth taken toward the basket')}else if(dot<0){nx=-nx;ny=-ny}
+    let p=[P0[0]+nx*dep,P0[1]+ny*dep];
+    if(kind==='weak'||passes>1){ /* weak side: an assignment across the midline holds the midline (no more than 1 ft past it toward the ball); a low assignment keeps its defender low to protect the rim */
+      const bs=defSide(B[0]),ms=defSide(M[0]);if(bs&&ms&&ms!==bs&&p[0]*bs>1){p[0]=bs;notes.push('midline')}
+      if(M[1]<10&&p[1]>11){p[1]=11;notes.push('rim protection: stays low')}}
+    if(typeof ov==='function')p=ov(p,{ball:B,man:M,basket:K,passes,penetration:pen});else if(ov.at)p=ov.at.slice();else if(ov.dx||ov.dy)p=[p[0]+(ov.dx||0),p[1]+(ov.dy||0)];
+    if(!ov.raw){
+      if(!pen&&!postUp&&kind!=='weak'&&passes<2&&!o.allowPaint&&Math.abs(p[0])<DEF_PAINT.x&&p[1]<DEF_PAINT.y){p[0]=Math.sign(p[0]||M[0]||1)*(DEF_PAINT.x+.4);notes.push('no paint before penetration')}
+      const rk=dist(p,K);if(rk<3.2){const k=rk||1;p=[K[0]+(p[0]-K[0])/k*3.2,K[1]+(p[1]-K[1])/k*3.2];notes.push('clear of the rim')}
+      const sep=(q,m,why)=>{const r=dist(p,q);if(r<m){const t=dist(K,p)>.1?[K[0]-q[0],K[1]-q[1]]:[p[0]-q[0],p[1]-q[1]],k=Math.hypot(...t)||1;p=[q[0]+t[0]/k*m,q[1]+t[1]/k*m];notes.push(why)}};
+      sep(M,3,'spaced from the assignment');sep(B,3.2,'spaced from the ball');
+      const c=[clamp(p[0],-24,24),clamp(p[1],1,41)];if(c[0]!==p[0]||c[1]!==p[1])notes.push('in bounds');p=c}
+    return {p:[+p[0].toFixed(2),+p[1].toFixed(2)],kind,help:h,depth:dep,passes,notes}}
+  const defPos=o=>defPlace(o).p; /* coordinates only */
+  /* Five defenders for an offense {1..5:[x,y]} with the ball held by `holder`; per-player options in opts[n]. A convenience for diagrams and the harness. */
+  function defTeam(off,holder,opts){const b=off[holder],out={},info={};for(const n in off){const r=defPlace({ball:b,man:off[n],...(opts&&opts.all),...(opts&&opts[n])});out[n]=r.p;info[n]=r}
+    /* two defenders never share a spot: the one guarding the higher assignment steps up (weak-side wing above the low man) */
+    const ns=Object.keys(out);for(let pass=0;pass<3;pass++)for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){const a=ns[i],c=ns[j],r=dist(out[a],out[c]);if(r>=3.4)continue;
+      const up=off[a][1]>=off[c][1]?a:c,lo=up===a?c:a;out[up]=[out[up][0],+(out[lo][1]+Math.sqrt(Math.max(0,3.4**2-(out[up][0]-out[lo][0])**2))).toFixed(2)];info[up].notes.push('spaced from X'+lo);info[up].p=out[up]}
+    return {def:out,info}}
+  return Object.freeze({VERSION,HELP:DEF_HELP,STEP:DEF_STEP,DEPTH:DEF_DEPTH,PAINT:DEF_PAINT,POST:DEF_POST,SHORT_PASS:DEF_SHORT_PASS,
+    side:defSide,passes:defPasses,penetrating:defPenetrating,place:defPlace,pos:defPos,team:defTeam})}
+/* ===================== AOTG POSITIONING ENGINE — END ===================== */
+/* AOTG's instance of the engine (court geometry from this file). Nothing in lessons or animations calls it yet. */
+const AOTG_POS=AOTGPositioning({basket:BASKET,arc:ARC,lane:LANE});
+const {HELP:DEF_HELP,place:defPlace,pos:defPos,team:defTeam}=AOTG_POS;
 
 /* ---------- drawing ---------- */
 /* Shared visual system: every court (playbook, Offensive Reads, play creator, fullscreen, exports) draws with these. */
@@ -7664,104 +7658,6 @@ const MPW_PLAY={...MPS_PLAY,id:'drill-mpw',name:'Corner-to-Wing Flare',
   {dur:1.2,shoot:4,note:'The screener shoots. Rotate and go again.'}],
  fix:c=>MPW_PLAY.phases.forEach((ph,i)=>{const o=c.phases[i];if(!o)return;if(ph.ball){o.holder=ph.ball[0];o.pass=ph.ball}if(ph.shoot){o.holder=ph.shoot;o.shot=true}})};
 xdDef('mpw',{build:()=>{const c=compile(MPW_PLAY);MPW_PLAY.fix(c);return {c}},focus:()=>3,opt:d=>({def:false,extra:labSetBar(d.c),marks:MPW_PLAY.marks})});
-/* Internal calibration harness for defPlace (console only, not linked from any page): window.__dposHarness() opens an overlay with six ball locations on the
-   graphite Foundations court. Sliders change the help percentages and depth live; faded X marks show the current defense() for comparison. Close with Esc. */
-window.__dposHarness=function(){document.getElementById('dpH')?.remove();
-  const O={1:TOP,2:RW,3:LW,4:LC,5:RC},C=[['Ball at the top',O,1],['Ball on the right wing',O,2],['Ball on the left wing',O,3],['Ball in the right corner',O,5],['Ball in the left corner',O,4],
-    ['Ball at the nail (penetration)',{...O,1:[0,19.4]},1],['Ball near the baseline (penetration)',{...O,1:[11.4,3.6]},1]];
-  const el=document.createElement('div');el.id='dpH';el.style.cssText='position:fixed;inset:0;z-index:100000;overflow:auto;background:#f5f3ee;color:#111;font:13px Manrope,system-ui,sans-serif;padding:14px';
-  const ctl=document.createElement('div');ctl.style.cssText='display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px';
-  const val={...DEF_HELP,depth:DEF_DEPTH,ghost:true,lines:true};
-  const rng=(k,min,max,st,lab)=>{const w=document.createElement('label'),i=document.createElement('input'),o=document.createElement('b');i.type='range';i.min=min;i.max=max;i.step=st;i.value=val[k];o.textContent=k==='depth'?(+val[k]).toFixed(2)+' ft':Math.round(val[k]*100)+'%';i.oninput=()=>{val[k]=+i.value;o.textContent=k==='depth'?(+i.value).toFixed(2)+' ft':Math.round(i.value*100)+'%';paint()};w.append(lab+' ',i,' ',o);ctl.append(w)};
-  const chk=(k,lab)=>{const w=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=val[k];i.onchange=()=>{val[k]=i.checked;paint()};w.append(i,' '+lab);ctl.append(w)};
-  const h=document.createElement('b');h.textContent='Defensive positioning model · internal calibration';h.style.fontSize='15px';ctl.append(h);
-  rng('standard',0,.7,.01,'Standard gap (one pass)');rng('weak',0,.8,.01,'Weak side (two passes)');rng('depth',0,6,.05,'Depth');chk('ghost','Show current defense()');chk('lines','Reference lines');
-  const x=document.createElement('button');x.textContent='Close';x.onclick=()=>el.remove();ctl.append(x);
-  const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px';el.append(ctl,grid);document.body.append(el);
-  addEventListener('keydown',function k(e){if(e.key==='Escape'){el.remove();removeEventListener('keydown',k)}});
-  const cards=C.map(([t])=>{const f=document.createElement('figure');f.style.margin='0';const cv=document.createElement('canvas');cv.style.cssText='width:100%;display:block';const cap=document.createElement('figcaption');cap.style.cssText='font-size:12px;line-height:1.35;margin-top:4px';f.append(cv,cap);grid.append(f);return {cv,cap,t}});
-  function paint(){C.forEach(([t,off,hold],i)=>{const {cv,cap}=cards[i],b=off[hold],keyH={standard:val.standard,weak:val.weak};
-      const r=defTeam(off,hold,{all:{depth:val.depth,help:'auto'},...Object.fromEntries(Object.keys(off).map(n=>{const pa=defPasses(b,off[n]);return [n,{help:pa>1?keyH.weak:keyH.standard}]}))});
-      const old=defense(off,{x:b[0],y:b[1]},'man'),k='__dp'+i;
-      FDN4_SCENES[k]={off,def:r.def,ball:[b[0]+1.1,b[1]+.9],alt:val.ghost?Object.keys(old).filter(n=>+n!==hold).map(n=>[n,old[n]]):[],label:t};
-      fdnCourt(cv,()=>{fdn4Draw(cv,k);if(!val.lines)return;const g=cv.getContext('2d'),v=view(cv.width,cv.height);g.save();g.setTransform(v.s,0,0,v.s,v.ox,v.oy);g.strokeStyle='rgba(116,154,190,.7)';g.lineWidth=.12;g.setLineDash([.5,.5]);
-        for(const n in off){if(+n===hold)continue;g.beginPath();g.moveTo(...off[n]);g.lineTo(...b);g.stroke()}g.restore()});
-      cap.innerHTML='<b>'+t+'</b><br>'+Object.keys(off).filter(n=>+n!==hold).map(n=>{const q=r.info[n];return 'X'+n+': '+q.passes+(q.passes>1?' passes':' pass')+', '+Math.round(q.help*100)+'%'+(q.notes.length?' · '+q.notes.join(', '):'')}).join('<br>')})}
-  paint();return 'open'};
-/* ===================== POSITIONING LAB (development only, coach brief 2026-12-18) =====================
-   An isolated calibration page for the Phase 1 defensive positioning model (defPlace / defTeam). Nothing here is used by lessons or animations, and it changes
-   no production data (state lives in memory only). Hide it with POSLAB_ON=false: the nav item and the route go together.
-   Structure, so later phases can plug in without a rewrite:
-     POSL.state   one snapshot of the floor (alignment, offense, ball holder, per-defender settings). Future: a list of snapshots for ball movement and timing.
-     POSL.solve   state -> {def, info}. Today defTeam(); later the place to add penetration, screens/handoffs, defensive states and rotations,
-                and relational offensive positioning (each as its own step, so they can be compared on and off).
-     POSL.paint   draws one solved snapshot on the shared graphite court (fdnCourt + fdn4Draw), so the lab looks exactly like the Foundations diagrams.
-   Not built: dynamic ball movement, defensive movement and recovery timing, screens and handoffs, defensive states, offensive positioning, simulation. */
-const POSLAB_ON=true;document.documentElement.classList.toggle('poslabOff',!POSLAB_ON);
-const PL_ALIGN={
-  five:{name:'Five-out',off:{1:TOP,2:RW,3:LW,4:LC,5:RC}},
-  four:{name:'Four-out, one-in',off:{1:[9.5,24.8],2:[-9.5,24.8],3:[20.4,12.4],4:[-20.4,12.4],5:[7.2,6.6]}}};
-const PL_MODES=['auto','connected','shallow','standard','extended','weak'];
-const POSL={state:null,res:null,drag:null,
-  fresh(a){return {align:a,off:JSON.parse(JSON.stringify(PL_ALIGN[a].off)),holder:1,sel:2,lines:true,per:{}}},
-  solve(st){const o={all:{help:'auto'}};for(const n in st.per)o[n]=st.per[n];return defTeam(st.off,st.holder,o)},
-  paint(){const st=POSL.state,cv=$('#plCv');if(!cv)return;const r=POSL.res=POSL.solve(st),b=st.off[st.holder];
-    FDN4_SCENES.__poslab={off:st.off,def:r.def,ball:[b[0]+1.1,b[1]+.9],ring:st.sel?[st.sel]:[],label:'Positioning Lab'};
-    fdnCourt(cv,()=>{fdn4Draw(cv,'__poslab');if(!st.lines)return;const g=cv.getContext('2d'),v=view(cv.width,cv.height);g.save();g.setTransform(v.s,0,0,v.s,v.ox,v.oy);g.lineWidth=.12;g.setLineDash([.5,.5]);
-      for(const n in st.off){if(+n===st.holder)continue;g.strokeStyle=+n===st.sel?'rgba(242,104,73,.9)':'rgba(116,154,190,.65)';g.beginPath();g.moveTo(...st.off[n]);g.lineTo(...b);g.stroke()}g.restore()});
-    cv.setAttribute('aria-label','Positioning Lab court. Ball with '+st.holder+'. Defenders: '+Object.keys(r.def).map(n=>'X'+n+' at '+r.def[n].join(', ')).join('; ')+'.');
-    POSL.ui()},
-  toCourt(e){const cv=$('#plCv'),rc=cv.getBoundingClientRect(),k=cv.width/rc.width,v=view(cv.width,cv.height);return [((e.clientX-rc.left)*k-v.ox)/v.s,((e.clientY-rc.top)*k-v.oy)/v.s]},
-  hit(p){const st=POSL.state;for(const n in st.off)if(dist(p,st.off[n])<=VIS.player.r+.3)return {kind:'off',n:+n};for(const n in POSL.res.def)if(dist(p,POSL.res.def[n])<=VIS.def.r+.3)return {kind:'def',n:+n};return null},
-  ui(){const st=POSL.state,pg=$('#poslabView'),r=POSL.res,n=st.sel,info=n&&r.info[n],per=st.per[n]||{};
-    pg.querySelectorAll('[data-pl-ball]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.plBall===st.holder)));
-    pg.querySelectorAll('[data-pl-def]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.plDef===n)));
-    $('#plAlign').value=st.align;$('#plLines').checked=st.lines;
-    const onBall=info&&info.kind==='ball',mode=$('#plMode'),hp=$('#plHelp'),dp=$('#plDepth');
-    mode.disabled=hp.disabled=dp.disabled=!info||onBall;
-    mode.value=typeof per.help==='number'?'custom':per.help||'auto';
-    if(info&&!onBall){hp.value=Math.round(info.help*100);dp.value=info.depth}
-    $('#plHelpO').textContent=info&&!onBall?Math.round(info.help*100)+'%':'–';$('#plDepthO').textContent=info&&!onBall?(+info.depth).toFixed(2)+' ft':'–';
-    $('#plSelH').textContent=n?'Selected defender: X'+n:'Selected defender';
-    $('#plVals').textContent=!info?'Select a defender on the court or above.':onBall?'On the ball: between '+n+' and the basket.\nPosition '+info.p.join(', '):
-      'Guarding '+n+' at '+st.off[n].join(', ')+'\nBall with '+st.holder+'\nPasses away: '+info.passes+'\nHelp: '+info.kind+' · '+Math.round(info.help*100)+'%\nDepth: '+(+info.depth).toFixed(2)+' ft\nPosition: '+info.p.join(', ')+'\nConstraints: '+(info.notes.length?info.notes.join('; '):'none');
-    $('#plAll').innerHTML=Object.keys(r.info).map(k=>{const q=r.info[k];return '<tr><td>X'+k+'</td><td>'+(q.kind==='ball'?'on ball':q.passes+'p · '+Math.round(q.help*100)+'% · '+(+q.depth).toFixed(1)+' ft')+'</td><td>'+q.p.join(', ')+(q.notes.length&&q.kind!=='ball'?'<br>'+q.notes.join('; '):'')+'</td></tr>'}).join('')},
-  copy(){const st=POSL.state,r=POSL.res,t=JSON.stringify({alignment:PL_ALIGN[st.align].name,ball:st.holder,offense:st.off,defense:r.def,
-      settings:Object.fromEntries(Object.keys(r.info).map(k=>[k,r.info[k].kind==='ball'?'on ball':{passes:r.info[k].passes,help:r.info[k].kind,percent:Math.round(r.info[k].help*100),depthFt:+(+r.info[k].depth).toFixed(2),constraints:r.info[k].notes}]))},null,1);
-    const done=ok=>{const b=$('#plCopy');b.textContent=ok?'Copied':'Copy failed';setTimeout(()=>b.textContent='Copy coordinates',1400)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false));else done(false);return t}};
-RENDER.poslab=()=>{if(!POSLAB_ON)return ciqGo('overview');const pg=$('#poslabView');
-  if(!pg.dataset.built){pg.dataset.built='1';POSL.state=POSL.fresh('five');
-    pg.innerHTML=`<div class="plHead"><h1 tabindex="-1">Positioning Lab</h1><p>Development only · calibrates the defensive positioning model (curriculum standard §14). Nothing here is saved.</p></div>
-     <div class="plGrid"><div class="plCourt"><canvas id="plCv" role="img"></canvas><p>Drag an offensive player to move them. Click a defender to select it. Defenders recalculate from the positioning model.</p></div>
-     <div class="plPanel">
-      <fieldset><legend>Alignment</legend><select id="plAlign" aria-label="Alignment">${Object.entries(PL_ALIGN).map(([k,a])=>`<option value="${k}">${a.name}</option>`).join('')}</select><button type="button" id="plReset">Reset</button></fieldset>
-      <fieldset><legend>Ball</legend>${[1,2,3,4,5].map(n=>`<button type="button" data-pl-ball="${n}" aria-label="Give the ball to ${n}">${n}</button>`).join('')}</fieldset>
-      <fieldset><legend>Defenders</legend>${[1,2,3,4,5].map(n=>`<button type="button" data-pl-def="${n}">X${n}</button>`).join('')}<label><input type="checkbox" id="plLines"> Reference lines</label></fieldset>
-      <fieldset><legend id="plSelH">Selected defender</legend>
-       <label>Help <select id="plMode" aria-label="Help setting">${PL_MODES.map(m=>`<option value="${m}">${m==='auto'?'auto (by passes away)':m+' · '+Math.round(DEF_HELP[m]*100)+'%'}</option>`).join('')}<option value="custom">custom</option></select></label>
-       <label>Distance <input type="range" id="plHelp" min="0" max="80" step="1" aria-label="Help distance percent"><output id="plHelpO"></output></label>
-       <label>Depth <input type="range" id="plDepth" min="0" max="6" step=".05" aria-label="Help depth in feet"><output id="plDepthO"></output></label>
-       <button type="button" id="plDefReset">Use defaults</button>
-       <pre class="plVals" id="plVals"></pre></fieldset>
-      <fieldset><legend>All defenders</legend><table class="plAll"><tbody id="plAll"></tbody></table></fieldset>
-      <fieldset><legend>Review</legend><button type="button" id="plCopy">Copy coordinates</button></fieldset>
-     </div></div>`;
-    const st=()=>POSL.state,cv=$('#plCv');
-    $('#plAlign').onchange=e=>{POSL.state=POSL.fresh(e.target.value);POSL.paint()};$('#plReset').onclick=()=>{POSL.state=POSL.fresh(st().align);POSL.paint()};
-    pg.querySelectorAll('[data-pl-ball]').forEach(b=>b.onclick=()=>{st().holder=+b.dataset.plBall;if(st().sel===st().holder)st().sel=null;POSL.paint()});
-    pg.querySelectorAll('[data-pl-def]').forEach(b=>b.onclick=()=>{st().sel=+b.dataset.plDef;POSL.paint()});
-    $('#plLines').onchange=e=>{st().lines=e.target.checked;POSL.paint()};
-    $('#plMode').onchange=e=>{const n=st().sel;if(!n)return;const v=e.target.value,cur=st().per[n]||{};if(v==='auto')delete cur.help;else if(v!=='custom')cur.help=v;else cur.help=POSL.res.info[n].help;st().per[n]=cur;POSL.paint()};
-    $('#plHelp').oninput=e=>{const n=st().sel;if(!n)return;st().per[n]={...st().per[n],help:+e.target.value/100};POSL.paint()};
-    $('#plDepth').oninput=e=>{const n=st().sel;if(!n)return;st().per[n]={...st().per[n],depth:+e.target.value};POSL.paint()};
-    $('#plDefReset').onclick=()=>{delete st().per[st().sel];POSL.paint()};$('#plCopy').onclick=()=>POSL.copy();
-    cv.onpointerdown=e=>{const h=POSL.hit(POSL.toCourt(e));if(!h)return;if(h.kind==='def'){st().sel=h.n;POSL.paint();return}POSL.drag=h.n;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
-    cv.onpointermove=e=>{const p=POSL.toCourt(e);if(POSL.drag){st().off[POSL.drag]=[+clamp(p[0],-24.5,24.5).toFixed(1),+clamp(p[1],.5,41.5).toFixed(1)];POSL.paint();return}const h=POSL.hit(p);cv.style.cursor=h?(h.kind==='off'?'grab':'pointer'):'default'};
-    cv.onpointerup=cv.onpointercancel=()=>{POSL.drag=null;cv.style.cursor='default'};
-    new ResizeObserver(()=>POSL.paint()).observe(cv)}
-  requestAnimationFrame(()=>POSL.paint())};
-
 /* ===================== /DRILL DEMONSTRATION — LOGIC ===================== */
 /* ===================== DRILL LIBRARY — LOGIC =====================
    Adapted from Rosterly's drill library: category > group > drill, compact rows, edit in place, pick several. Reads and writes only through PRACTICE DATA. */
