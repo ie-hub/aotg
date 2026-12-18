@@ -102,6 +102,7 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - The screener's move is `t:'screen'`, stationary and legal.
   - The user goes later: in a following phase, or with a `delay`.
   - The screener re-spaces after the screen.
+- **Off-ball defensive positions:** author them from the Dynamic Defensive Positioning Standard (`BASKETBALL-CURRICULUM-STANDARD.md` §14). Place each defender by help distance along the ball-to-assignment line plus help depth beneath it; the percentages are adjustable defaults. Re-evaluate as the ball moves, and do not collapse defenders before penetration.
 - **Defenders react to every action.** Do not manufacture outcomes with inactive defenders. A defender within about 3.6 ft of the passer never blocks a pass.
 - **No overlaps or teleports.** Players and defenders keep at least 2 ft apart, apart from screens and handoffs.
 - **Not every outcome needs a pass, shot or basket.** "The possession continues" is a valid ending.

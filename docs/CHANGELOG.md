@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Standards: Dynamic Defensive Positioning Standard (documentation only)
+
+- `BASKETBALL-CURRICULUM-STANDARD.md` §14: the ball-to-assignment reference line, help distance and help depth, starting parameters with the supporting coaching references, and the dynamic positioning requirements. Cross-referenced from §8 (animation standards) and §11 (off-ball defenders).
+- `DEVELOPMENT-STANDARD.md` §4: author off-ball defensive positions from §14.
+- `PRODUCT-BACKLOG.md` Future: a reusable defensive positioning model on the technical roadmap, not scheduled.
+- No animations rebuilt, no interface controls, no engine.
+
 ## 2026-12-18 — Roadmap: Open Motion and collective offensive decision-making recorded (approved, deferred)
 
 - `PRODUCT-BACKLOG.md` (roadmap, Phase 2): the Open Motion Principles Foundation, a Motion category in Basketball IQ with its lesson opportunities, and the curriculum relationships.

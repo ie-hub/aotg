@@ -376,6 +376,7 @@ The existing court visual standard is preserved (`PRODUCT-DESIGN-STANDARD.md`).
   - Defensive positioning and movement show why the offensive opportunity develops.
   - Help positioning and actual help commitment are distinguishable.
   - Defensive orientation and awareness are shown when they matter to the lesson.
+  - Off-ball positions follow the Dynamic Defensive Positioning Standard (§14).
 - **Passing:**
   - Passing windows are judged at the actual moment of delivery.
   - Offensive actions do not automatically end in a pass.
@@ -426,6 +427,7 @@ Rules for applying it:
 
 - Defenders keep reading and responding to the possession even when they are not directly involved in the primary action. For example, a help defender recovers toward their player as that player leaves to screen, keeping the ball in view, and responds when the player relocates.
 - Do not freeze defenders artificially to manufacture an offensive advantage. An advantage must come from the offensive action and its execution.
+- Where off-ball defenders stand, and how they adjust, follows §14.
 
 ## 12. Product philosophy: Art of the Game (approved 2026-12-13)
 
@@ -549,3 +551,41 @@ The domains organize our planning. They are not application sections or customer
 - Offensive Activation: initiate actions that create advantages.
 - Movement & Execution: develop mechanics, coordination and timing.
 - Take It to the Court: reinforce understanding through purposeful practice and live decision-making.
+
+## 14. Dynamic Defensive Positioning Standard (approved 2026-12-18)
+
+Use this framework when authoring court diagrams, demonstrations and dynamic animations. It is a documentation standard: existing animations are not rebuilt to it, and no positioning engine or interface control exists yet (see the technical roadmap in `PRODUCT-BACKLOG.md`).
+
+### 14.1 The reference line
+For each off-ball defender, draw an imaginary line between the ball handler and the defender's offensive assignment. Two independent variables place the defender:
+
+- **Help distance:** the percentage of the distance from the assignment toward the ball, measured along the reference line.
+- **Help depth:** the perpendicular offset underneath the reference line, generally toward the basket. It lets the defender protect driving gaps while staying connected to the assignment.
+
+### 14.2 Starting parameters
+| Situation | Help distance (from the assignment toward the ball) |
+|---|---|
+| Staying connected | 10–20% |
+| Shallow gap | 25–30% |
+| Standard gap help | 30–40% |
+| Extended gap help | 40–50% |
+| Weak-side help | about 50%, adjusted for the midline and rim protection |
+
+- **Standard gap depth:** about one to one-and-a-half steps underneath the passing line.
+- These are adjustable, research-informed animation defaults. They are not rigid teaching rules or universally established percentages. Where teams legitimately defend differently, say so (§12).
+
+**Supporting coaching references:**
+- FIBA/WABC Level 1 Coaching Manual: Distance from Opponent.
+- Canada Basketball Jr. NBA Coaching Manual: Off-Ball Defense.
+- Basketball Australia: Building an Introductory Defence.
+- Blue Chip Elite: the 70/30 defensive positioning principle.
+
+### 14.3 Dynamic positioning requirements
+- Reevaluate defensive relationships as the ball and offensive players move.
+- Account for both the distance from the ball and the number of realistic short passes away.
+- Adjust help positioning for penetration, ball location, offensive threats, defensive responsibilities and recovery distances.
+- Move defenders smoothly and purposefully in response to developing actions.
+- Distinguish maintaining gap position, stunting, committing to help, recovering and rotating. This extends §8: help position and help commitment are distinguishable.
+- Do not collapse defenders into the paint automatically before penetration occurs.
+- Allow scenario-specific overrides for screening (§10), cutting, post defense, rim protection and team defensive principles.
+- Off-ball defenders keep awareness of both their assignment and the ball (§11).

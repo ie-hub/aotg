@@ -326,6 +326,7 @@ Principles: `PRODUCT-DESIGN-STANDARD.md` §14. No implementation or architecture
   - Proposed concepts (not finalized drills): ball reversal recognition, closeout reads, gap creation and preservation, penetrate-pitch-reverse, advantage-based continuity, live defensive recognition.
   - Possible progressions: controlled spacing exercises, guided defensive reads, live advantage-based situations.
   - Practice reinforces recognition and application, not set movement or mandatory pass counts.
+- **Reusable defensive positioning model** (technical roadmap, recorded 2026-12-18; not scheduled): a reusable helper that places off-ball defenders from the Dynamic Defensive Positioning Standard (curriculum standard §14). It would use help distance along the ball-to-assignment line and help depth beneath it, with per-scenario overrides, and re-evaluate as the ball moves. Nothing is implemented yet: no positioning engine, no interface controls, and existing animations are not rebuilt.
 - **Defender orientation indicators:** evaluate restrained facing treatments where clarity needs them (curriculum standard §8).
 - **Play Studio** (Phase 6; temporarily out of the active product since 2026-12-17): a coach-controlled workspace to create, animate, customize, save and organize personal plays, actions and sets, eventually including custom interactive teaching possessions. The existing editor is kept unchanged and is not shown in navigation or on the Overview until it returns. Instructional actions such as the Dribble Handoff stay in Basketball IQ.
 - **Telestration.**
