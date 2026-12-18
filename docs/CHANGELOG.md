@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Passing Angles & Windows: C and D pictures removed
+
+- Foundations, Passing Angles & Windows, Creating Better Passing Opportunities: removed "C · Lift into the window" and "D · Cut into the window" with their captions. The list and note are unchanged.
+- Pictures A and B (Recognizing Passing Windows) are kept. The Middle and Baseline Penetration lessons the pictures came from are unchanged.
+
 ## 2026-12-18 — Timing: Too Early, Too Late, Well-Timed removed
 
 - Foundations, Timing: removed the "Too Early, Too Late, Well-Timed" section, including its three pictures, captions and key. The page now goes from Timing Creates Opportunities straight to Anticipate Without Predetermining.
