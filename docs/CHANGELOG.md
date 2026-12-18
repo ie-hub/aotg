@@ -4,6 +4,21 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Basketball IQ catalog refined; nav: Approach, no Workspace label
+
+- **Basketball IQ now shows 11 topics:**
+  - Activation: Wing Entry & Cut Through, Dribble Handoff (DHO), High Entry.
+  - Reads: Help Defender Reads (both lessons).
+  - Actions: Backdoor Cut, Screen Down, Thru, Away, Zoom, Pistol, Pass — Screen Away.
+- **Hidden from the catalog and the lesson menu, kept internally** (pages, animations, paths, coaching points and drill records unchanged; `LAB_OFF` records where each one's links and routes go meanwhile):
+  - Defensive Denial goes to Help Defender Reads.
+  - Baseline Drive — Pitch Back and Baseline Drift — Extra Pass go to Help Defender Reads: Baseline.
+  - Pass — Screen Away & Slip goes to Pass — Screen Away.
+  - DHO — Penetration & Continuity goes to Help Defender Reads.
+- The roadmap (PRODUCT-BACKLOG) records each lesson's future placement: drills for the Drill Library, DHO for the Drill Library and Motion curriculum, and Slip as a variation of Pass — Screen Away.
+- Checked: the catalog, every old route redirect, the lesson menu, and each retained lesson opening and playing, with no errors.
+- **Nav:** "Philosophy" is now "Approach" (same page and route), and the small "Workspace" label above the nav is removed.
+
 ## 2026-12-18 — Defensive Denial no longer a standalone lesson
 
 - Basketball IQ no longer lists Defensive Denial, and it is gone from the lesson menu. Backdoor Cut shares its demonstration, and Help Defender Reads covers overplay / denial more fully.

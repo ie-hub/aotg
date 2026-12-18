@@ -346,3 +346,9 @@ Principles: `PRODUCT-DESIGN-STANDARD.md` §14. No implementation or architecture
 - **Screen Away and Screen Away & Slip as one interactive lesson** (coach, 2026-12-18): eventually, the defensive response decides whether the screener holds the screen or slips. For now the two are built and refined separately.
 
 - **Refine the Recreate pictures (Swinging the Floor & Ball Reversal)** — "C · The drive is cut off" and "D · Recreate" were hidden on 2026-12-18 for refinement. They are kept as `figsHold` in the Maintain or Recreate an Advantage section; rename to `figs` to restore them once refined.
+
+- **Basketball IQ: future placement of lessons hidden on 2026-12-18.** Kept internally (`LAB_OFF` in index.html, with where each one's links go meanwhile); not shown in the catalog or lesson menu.
+  - *Defensive Denial*: redundant with Help Defender Reads and Backdoor Cut. No new placement planned. Links go to Help Defender Reads.
+  - *Baseline Drive — Pitch Back* and *Baseline Drift — Extra Pass*: execution and timing drills, for the Drill Library. Links go to Help Defender Reads: Baseline.
+  - *DHO — Penetration & Continuity*: for the future Drill Library and Motion curriculum. Links go to Help Defender Reads.
+  - *Pass — Screen Away & Slip*: to become a variation within Pass — Screen Away rather than a standalone lesson. Links go to Pass — Screen Away.
