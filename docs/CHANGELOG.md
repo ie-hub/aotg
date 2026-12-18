@@ -4,6 +4,27 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Noblesville 7th West: Take It to the Court from Help Defender Reads; 4-on-4 Live for Zoom and Pistol (pending review)
+
+**Take It to the Court (Noblesville 7th West)**
+- The section now shows exactly the drills in Help Defender Reads' Take it to the court: Screen Down, Curl, Flare, Zoom and Pistol.
+- Both pages read one list (`hdrCourt`): change it once and both follow.
+- Backdoor Cut, Baseline Drive — Pitch Back and Baseline Drift — Extra Pass are removed from this page only; their lessons are unchanged.
+- The three-column layout and playback controls are kept.
+- The decorative section numbers (01–03) and drill numbers are removed on this page. Help Defender Reads is unchanged.
+
+**4-on-4 Live (Zoom and Pistol, on both pages)**
+- A compact "4-on-4 Live" toggle sits beside Play. Selected, it shows as the vermilion pill; the original three-player animation is one click away.
+- When selected, a fourth offensive player (3) is spaced on the weak side and holds the spot through the action:
+  - **Zoom:** left corner. 2 drives to the middle, so the corner keeps the lane open; 3 stays at least 24 ft from the action.
+  - **Pistol:** left wing. 2 penetrates just above the free-throw line; 3 stays at least 22 ft away.
+- Zoom and Pistol's movement, screens, handoffs and rolls are unchanged: 1, 2 and 5 finish exactly where they do in the original.
+- The action ends in a short "Live 4-on-4 from here" moment. No further offensive decisions and no defense are scripted.
+- The card's description gives way to the coaching note: "Add a fourth offensive player and begin 4-on-4 with this action. Once the action begins, play live and respond to the defense. Emphasize spacing, awareness and purposeful movement."
+- Checked on both pages: toggling on and off, play to the end, light and dark; no errors.
+
+The build identifier still shows "Local build" (deploy stamping on hold).
+
 ## 2026-12-18 — Noblesville 7th West team development pilot; practice tools temporarily deferred (pending review)
 
 **Noblesville 7th West**
