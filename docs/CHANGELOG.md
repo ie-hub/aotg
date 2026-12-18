@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — High Entry: 1 to the wing; Pistol: handoff higher toward the wing
+
+- **High Entry (7th West card):** after the pass to 5, 1 clears to the right wing (20.8, 20.4), not the corner. 1 is still the weak-side spacer: about 21 ft from 2 at the end, outside the arc, with no screen. Commentary and drill record say "wing". Nothing else changed.
+- **Pistol (both formats):** the handoff happens higher, toward the wing.
+  - 1 dribbles to (17.2, 19.4) and 2 lifts to (19.8, 20.4), both outside the arc. It was 19.3, 12.2. 2 leaves earlier so they still arrive together.
+  - The rest moves up with it: 5's ball screen is set above the handoff (16.6, 23.6, same angle), and 2 comes off it 2.55 ft from 5 and penetrates to the same spot above the free-throw line.
+  - 1 still spaces to the corner and lifts, and 5's roll ends at the same place.
+  - Checked: spacing, both formats and the 7th West card, with no errors.
+
 ## 2026-12-18 — High Entry: continuous opposite-side action; Zoom: 5 starts on the left lane line
 
 - **High Entry (the 7th West / Help Defender Reads 4-on-4 card):**
