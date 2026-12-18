@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Foundations: Purposeful Movement temporarily out of the active curriculum (pending review)
+
+- Removed from the Foundations home page and sidebar (`FDN_PARTS`) and from Noblesville 7th West's Understand the Game list.
+- New `FDN_OFF` set: links to an off lesson are dropped. This covers lesson intro links, Related Foundations on Defensive Denial, and lesson-card foundation references (`pdRef`). Its address (`#/foundations/purposeful-movement`) opens the Foundations home page.
+- Curriculum references updated: Swinging the Floor's "Connecting the Foundations" map and the Floor Spacing internal "Later" note no longer mention it. Lesson numbers shown to users (`fdnRef`) renumber automatically: Timing is now Foundations 06 through Swinging the Floor at 09. The static accessible labels of those lessons match.
+- No previous/next links pointed to it. All Purposeful Movement content, diagrams and code are kept. Push / Pull is unchanged.
+- Roadmap: recorded the proposal to consolidate Purposeful Movement and Push / Pull into one broader Purposeful Movement foundation.
+
 ## 2026-12-18 — Push/Pull: Read the Defender shows two X2 positions (pending review)
 
 - X2 now appears in two possible spots with dashed outlines (one defender, not two): lower, helping on the drive (labelled "Helps"), and higher, stunting toward 1 (labelled "Stunts"). The solid X2 and its ring are gone.

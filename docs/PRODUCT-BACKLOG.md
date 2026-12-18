@@ -76,6 +76,12 @@ Foundations and Basketball IQ are the primary differentiation. The active produc
 
 **Not prioritized:** statistics, rotations, roster management and generic team administration, unless future evidence establishes meaningful product value.
 
+**Future consideration: consolidate Purposeful Movement and Push / Pull (coach decision 2026-12-18). Not implemented.**
+- Purposeful Movement is temporarily out of the active Foundations curriculum. It is gone from the Foundations home page, sidebar, learning sequences, cross-lesson links and Noblesville 7th West. Its address opens Foundations. All its content, diagrams and code are kept (`FDN_05`, `fdnDoc5`). Restore it by removing `5` from `FDN_OFF` and adding it back to `FDN_PARTS`.
+- Proposal: fold Purposeful Movement and Push / Pull into one broader **Purposeful Movement** foundation, with Push, Pull and Maintain as concepts within it.
+- Keep the emphasis on intentional movement, on maintaining useful positions, and on creating opportunities for teammates without receiving the basketball.
+- Objective: reduce curriculum redundancy without losing instructional value. Push / Pull is not renamed, expanded or changed until this is briefed.
+
 **Temporarily deferred, not abandoned: practice tools (coach decision 2026-12-18).**
 - Drill Library, Practice Planner and Practice Analytics are hidden from the user-facing navigation.
 - The Overview's Develop with Purpose panel is removed: its practice plan preview, analytics graphic, commentary and links.
