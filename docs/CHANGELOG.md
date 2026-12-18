@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — High Entry: the initiating dribble and entry pass
+
+- High Entry (the 4-on-4 Actions & Live Play card) now starts with 1 holding the ball at the top and 5 at the high post. 3 is on the left wing and 2 in the left corner.
+  - 1 dribbles toward the right wing as 5 lifts to the top, and 1 passes to 5.
+  - 1 then clears to the right corner, and as 1 clears, 3 screens down for 2 on the opposite side.
+  - From there it is unchanged: 2 V-cuts and comes off the screen as 5 dribbles toward the action, takes the handoff and attacks the middle; 5 rolls, 3 lifts behind the penetration, and 1 holds the weak side. Then live 4-on-4.
+- Spacing: 1 and 5 stay at least 8 ft apart during the dribble and lift. 2 passes 3's screen at 2.5 ft.
+- The drill record's setup, execution and cues match. The card is still a dedicated 4-on-4, with no toggle.
+
 ## 2026-12-18 — 7th West: Movement & Execution & Shooting
 
 - Noblesville 7th West, Take It to the Court: the first group's heading now reads "Movement & Execution & Shooting". The subtitle "Develop screening, cutting and timing." is unchanged.
