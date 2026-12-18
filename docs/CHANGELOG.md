@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Pistol: 5 starts where Zoom's 5 does and moves as 1 drives
+
+- Pistol (both formats): 5 now starts on the left lane line, halfway up (-6, 11.6), the same spot as Zoom's 5, instead of the right mid-post.
+- 5 starts moving while 1 is still dribbling toward the wing, keeps coming through the handoff, and arrives at the ball-screen spot (16.6, 23.6, same angle) set and still before 2 uses it. 5 never waits along the way.
+- Everything else is unchanged: the handoff at the wing, 2's drive, 5's roll, 1's corner and lift, and 3 in the 4-on-4. 5 stays at least 6 ft from 1, and 2 passes the screen at 2.55 ft.
+- The drill record's setup line matches.
+
 ## 2026-12-18 — Offensive Activation laid out like 7th West
 
 - The Offensive Activation page now uses the 7th West Movement & Execution & Shooting layout: the full content width, with courts at least 240 px wide.
