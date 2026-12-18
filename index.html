@@ -6925,6 +6925,24 @@ const FDN_17={n:17,title:'Finishing the Possession',lede:'Turn a good defensive 
 /* ===================== FOUNDATIONS — LOGIC (in development; read-only use of the Lab for the demonstration) ===================== */
 function fdnWeb(items,note){ /* one editorial panel: five equal rows held by one bracket, below the objective they serve. No numbers, arrows or order implied */
   return `<div class="fWeb">${ovCourt().outerHTML}<div class="fWebO"><small>The objective</small><b>Quality scoring opportunities.</b><p>${note}</p></div><dl class="fWebK">${items.map(o=>`<div><dt>${o.k}</dt><dd>${o.d}<span class="fQ">${o.q}</span></dd></div>`).join('')}</dl></div>`}
+/* See It in Action: the reusable compact pattern for every Foundations page. One sentence and one button to the most relevant current
+   Basketball IQ lesson or action (go: 'adv' = the Advantage Framework screen-down scenario, or a LAB_LESSONS number). No entry: no section. */
+const FDN_WATCH={
+ 1:['Explore how a screen down creates an advantage when two defenders commit to the cutter.','Watch in Basketball IQ','adv'],
+ 2:['Explore how spacing and purposeful movement create opportunities as the defense adjusts.','Watch in Basketball IQ',8],
+ 3:['Explore how a drive attacks a gap and how the help defender’s decision changes where the next opportunity appears.','Watch in Basketball IQ',8],
+ 4:['Watch 2 fill the space behind a baseline drive to stay available for the pitch back.','Watch the Action',11],
+ 5:['Watch how a backdoor cut uses the space behind a denying defender and forces the defense to decide.','Watch the Action',4],
+ 6:['Watch how the screen and the cut are timed together to create separation as the passer is ready to deliver.','Watch the Action',5],
+ 7:['Explore how the help defender’s position, eyes and commitment tell you what the defense is giving you.','Watch in Basketball IQ',8],
+ 8:['Explore how dump-offs, drift passes and pitch-backs open new passing windows as the defense responds to a baseline drive.','Watch in Basketball IQ',2],
+ 9:['Watch how a drift and an extra pass move the ball faster than the defense can recover.','Watch the Action',12],
+ 10:['Explore how recognizing a defender’s denial reveals the space it leaves behind.','Watch in Basketball IQ',3],
+ 14:['Explore how a help defender’s choice to stay, stunt and recover, or commit changes what the offense can do.','Watch in Basketball IQ',8],
+ 15:['Explore how the defense rotates behind a baseline drive and what each rotation leaves open.','Watch in Basketball IQ',2]};
+function fdnSee(n){const w=FDN_WATCH[n];return w?`<div class="fSee1"><p>${w[0]}</p><button type="button" class="gold fWatch" data-fsee="${w[2]}">${w[1]} ▶</button></div>`:''}
+function fdnSeeGo(g){if(g==='adv')return fdnWatch();iqOpenLab(+g)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#foundationsView [data-fsee]');if(b)fdnSeeGo(b.dataset.fsee)});
 function fdnRender(){const L=FDN_01,el=$('#fdnDoc');if(!el||el.dataset.built)return;el.dataset.built='1';const E=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const sec=(id,lab,h,inner)=>`<section class="fS" aria-labelledby="fh${id}"><h2 id="fh${id}">${h}</h2>${inner}</section>`;
   el.innerHTML=`<header><span class="fDev fInt">In development · coach review</span><h1 tabindex="-1">${L.title}</h1><p class="fLede">${L.lede}</p></header>`+
@@ -6933,10 +6951,10 @@ function fdnRender(){const L=FDN_01,el=$('#fdnDoc');if(!el||el.dataset.built)ret
   sec('C','Foundations 01','Types of Offensive Advantages',`<div class="fAdv">${L.advantages.map((a,i)=>`<div><h3>${a.k} advantage</h3><p>${a.d}</p><span class="ex"><b>Example:</b> ${a.ex}</span></div>`).join('')}</div><p class="fNote">${L.advantagesNote}</p>`)+
   sec('D','Foundations 01','Advantages Are a Team Responsibility',`<p class="fState">${L.team.state}</p><p>${L.team.intro}</p><ul class="fList">${L.team.ways.map(w=>`<li>${w}</li>`).join('')}</ul>${L.team.body.map(t=>`<p>${t}</p>`).join('')}`)+
   sec('E','Foundations 01','Connect Actions to Advantages',`<dl class="fMap">${L.actions.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="fNote">${L.actionsNote}</p>`)+
-  sec('F','Foundations 01','See It in Action',`<div class="fSee1"><p>Explore how a screen down creates an advantage when two defenders commit to the cutter.</p><button class="gold fWatch" id="fdnWatch">Watch in Basketball IQ ▶</button></div>`)+
+  sec('F','Foundations 01','See It in Action',fdnSee(1))+
   sec('G','Foundations 01','Teach & Reinforce',`<div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`)+
   '<nav class="fNext" aria-label="Foundations lesson navigation"><button type="button" class="f2Back" data-fl="0">Foundations</button><button type="button" class="f2Back" data-fl="10">Next: Perception &amp; Awareness</button></nav>';
-  el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true));$('#fdnWatch').onclick=fdnWatch}
+  el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 /* Opens the existing Lab demonstration exactly as a coach would select it: position, action, reaction (which plays at once). No Lab code is changed. */
 function fdnWatch(){const d=FDN_01.demo;ciqGo('lab');const j=labLooks().findIndex(l=>l.label===d.look);if(j<0)return;labStopDemo();LAB.look=j;LAB.act=d.act;const rs=labReacts(labAct()),i=rs.findIndex(r=>r.name===d.react);if(i<0)return;
   LAB.react=i;LAB.reveal=false;LAB.start=false;LAB.sel=true;labSit();labSide();requestAnimationFrame(()=>{labSize();labWatch(rs[i].demo,rs[i].who)})}
@@ -7021,7 +7039,7 @@ function fdn2Render(){const L=FDN_02,el=$('#fdnDoc2');if(!el||el.dataset.built)r
   sec('C','Elements of Effective Spacing','<div class="viEls">'+L.elements.map((e,i)=>`<div class="f2El"><div><h3>${e.k}</h3></div><div>${P(e.body)}${e.choose?`<p>Players must keep recognizing whether to:</p>${ul(e.choose)}`:''}${e.after?P(e.after):''}${e.figs?`<div class="f2Pair sm">${fig(e.figs[0],'Limited depth','<p>The offense has width but lacks depth, allowing defenders to remain compact and limit driving and passing windows.</p>')}${fig(e.figs[1],'Varied depth','<p>Width and depth stretch defensive responsibilities.</p>')}</div><p class="f2Key fInt">Provisional illustrations · coach review.</p>`:''}<span class="fQ">${e.q}</span>${e.cue?`<span class="f2Cue">${E(e.cue)}</span>`:''}${e.later?`<span class="f2Later fInt">Later: ${E(e.later)}</span>`:''}</div></div>`).join('')+'</div>')+
   sec('D','Static vs. Dynamic Spacing',`<div class="f2Pair">${fig('mpStart',SD.static.h,`<p>${SD.static.p}</p><ul>${SD.static.list.map(t=>`<li>${t}</li>`).join('')}</ul><p>${SD.static.after}</p>`)}${fig('mpDev',SD.dynamic.h,`<p>${SD.dynamic.p}</p><ul>${SD.dynamic.list.map(t=>`<li>${E(t)}</li>`).join('')}</ul><p><strong>${SD.dynamic.after}</strong></p>`)}</div><p class="f2Key fInt">${E(SD.src)}</p>`)+
   sec('E','Playing Without the Ball',`<p class="fState">${L.offBall.state}</p><p>${L.offBall.intro}</p>${ul(L.offBall.list)}<div class="viAsk"><span class="fEye">${L.offBall.askIntro}</span><ul class="f2Ask">${L.offBall.ask.map(t=>`<li>${t}</li>`).join('')}</ul></div><p class="fNote">${L.offBall.note}</p>`)+
-  sec('F','See It in Action',`<div class="fSee1"><p>Explore how spacing and purposeful movement create opportunities as the defense adjusts.</p><button class="gold fWatch" data-f2go="hdr">Watch in Basketball IQ ▶</button></div>`)+ /* L.see kept in the data; Curriculum Connection and Coaching Cues hidden at the coach's request (L.cues, L.next kept) */
+  sec('F','See It in Action',fdnSee(2))+ /* L.see kept in the data; Curriculum Connection and Coaching Cues hidden at the coach's request (L.cues, L.next kept) */
   sec('G','Teach & Reinforce',`<div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f2go]').forEach(b=>b.onclick=()=>fdn2Go(b.dataset.f2go))}
 /* Opens existing content read-only: the Middle Penetration lesson, or the Lab read with an action selected (no reaction, no demo). */
@@ -7066,9 +7084,8 @@ function fdn3Render(){const L=FDN_03,el=$('#fdnDoc3');if(!el||el.dataset.built)r
   sec('D','Creating and Changing Gaps',`<p>${L.D.intro}</p><div class="fAdv">${L.D.items.map((a,i)=>`<div><h3>${a.k}</h3><p>${a.p}</p><span class="ex">${a.x}</span></div>`).join('')}</div><p class="fState" style="margin-top:34px">${L.D.state}</p>`)+
   sec('E','Recognizing an Attackable Gap',`<p>${L.E.intro}</p><div class="f3Read">${L.E.groups.map(g=>`<div><h3>${g.h}</h3><ul>${g.list.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}</div><p class="fNote">${L.E.note}</p>`)+
   sec('F','Playing Without the Ball',`<p>${L.F.intro}</p>${ul(L.F.list)}${L.F.states.map(t=>`<p class="fState" style="margin-top:22px">${t}</p>`).join('')}<span class="f2Later fInt">Later: ${E(L.F.later)}</span>`)+
-  sec('G','See It in Action',`<div class="f2See">${L.G.map(x=>`<div><span class="src">${E(x.src)}</span><h3>${E(x.h)}</h3><p>${x.p}</p><button class="gold fWatch" data-f3go="${x.go}">${x.btn}</button></div>`).join('')}</div>`)+
-  sec('H','Teach & Reinforce',`<div class="fTwo"><div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><span class="fEye">Coaching cues</span><ul class="fCues">${L.cues.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div></div>`)+
-  sec('I','Curriculum Connection',`<p><button type="button" class="f2Back" data-fl="1">Foundations 01: The Offensive Advantage Framework</button>: space can contribute to creating and maintaining advantages.</p><p><button type="button" class="f2Back" data-fl="2">${fdnRef(2)}: Floor Spacing</button>: effective offensive relationships establish potential attacking areas.</p><p>The next foundational concept is <strong>${E(L.next)}</strong>: how players adjust their spacing in response to developing teammate movement.</p>`);
+  sec('G','See It in Action',fdnSee(3))+
+  sec('H','Teach & Reinforce',`<div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f3go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f3go;if(g==='pg-01'){const p=allPlays().find(q=>q.id==='pg-01');if(!p)return;ciqGo('activation');if(CIQ.route==='activation')setPlay(p)}else fdn2Go(g)});
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 new ResizeObserver(()=>fdn3Paint()).observe($('#foundationsView'));
@@ -7109,9 +7126,8 @@ function fdn4Render(){const L=FDN_04,el=$('#fdnDoc4');if(!el||el.dataset.built)r
   sec('D','Move With the Developing Action',`<p>${L.timing.intro}</p><div class="f4Three f4Time">${L.timing.cols.map(c=>`<div class="${c.on?'on':''}"><h3>${c.k}</h3><p>${c.p}</p></div>`).join('')}</div><p class="fState" style="margin-top:28px">${L.timing.state}</p><span class="f2Later fInt">Later: ${L.timing.later}</span>`)+
   sec('E','Push/Pull Beyond the Ball Handler',`<p>${L.beyond.intro}</p>${ul(L.beyond.list)}<p class="fNote">${L.beyond.note}</p>`)+
   sec('F','Playing Without the Basketball',`<p>${L.off.intro}</p>${ul(L.off.list)}<p class="fState" style="margin-top:22px">${L.off.state}</p><p class="fNote">This is the team responsibility from <button type="button" class="f2Back" data-fl="1">Foundations 01: The Offensive Advantage Framework</button>.</p>`)+
-  sec('G','See It in Action',`<div class="f2See">${L.see.map(x=>`<div><span class="src">${E(x.src)}</span><h3>${E(x.h)}</h3><p>${x.p}</p><button class="gold fWatch" data-f4go="${x.go}">${x.btn}</button></div>`).join('')}</div>`)+
-  sec('H','Coaching Discussion',`<div class="fTwo"><div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><span class="fEye">Coaching cues</span><ul class="fCues">${L.cues.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div></div>`)+
-  sec('I','Connect to the Next Foundation',`<p>The next foundational concept is <strong>${E(L.next)}</strong>. Push/Pull helps players recognize how their positioning should adjust as the possession changes; Purposeful Movement will teach what offensive movement should accomplish.</p>`);
+  sec('G','See It in Action',fdnSee(4))+
+  sec('H','Coaching Discussion',`<div><span class="fEye">Discussion questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f4go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f4go;if(g==='pg-01'){const p=allPlays().find(q=>q.id==='pg-01');if(!p)return;ciqGo('activation');if(CIQ.route==='activation')setPlay(p)}else fdn2Go(g)});
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 new ResizeObserver(()=>fdn4Paint()).observe($('#foundationsView'));
@@ -7135,9 +7151,8 @@ function fdn5Render(){const L=FDN_05,el=$('#fdnDoc5');if(!el||el.dataset.built)r
   sec('B','Recognize When to Move',`<p>${L.when.intro}</p><div class="fAdv fAsk">${L.when.items.map(([k,q],i)=>`<div><h3>${k}</h3><p>${q}</p></div>`).join('')}</div><p class="fNote">${L.when.note}</p>`)+
   sec('C','Recognize When Not to Move',`<p class="fState">${L.not.state}</p><p>${L.not.intro}</p>${ul(L.not.list)}<p class="fNote">${L.not.note}</p>`)+
   sec('D','Create, Capitalize, Maintain',`<div class="f2Pair">${fig('screen',V.a.h,`<p>${V.a.p}</p><p class="f2Key fInt">${V.a.src}</p>`,V.a.p)}${fig('drift4',V.b.h,`<p>${V.b.p}</p><p class="f2Key fInt">${V.b.src}</p>`,V.b.p)}</div><div class="f2Pair">${fig('keep',V.c1.h,`<p>${V.c1.p}</p>`,V.c1.p)}${fig('drift',V.c2.h,`<p>${V.c2.p}</p>`,V.c2.p)}</div><p class="f2Key">${V.key}</p>`)+
-  sec('E','Connected Learning',`<div class="f2See">${L.see.map(x=>`<div><span class="src">${E(x.src)}</span><h3>${E(x.h)}</h3><p>${x.p}</p><button class="gold fWatch" data-f5go="${x.go}">${x.btn}</button></div>`).join('')}</div>`)+
-  sec('F','Coaching Discussion',`<div class="fTwo"><div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><span class="fEye">Coaching cues</span><ul class="fCues">${L.cues.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div></div>`)+
-  sec('G','Connect to the Next Foundation',`<p class="fState">${L.close}</p><p>The next foundational concept is <strong>${E(L.next)}</strong>. Purposeful Movement asks what a movement should accomplish; Timing will teach when that movement is most useful.</p>`);
+  sec('E','See It in Action',fdnSee(5))+
+  sec('F','Coaching Discussion',`<div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f5go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f5go;if(g[0]==='f')return fdnPick(+g[1],true);if(g==='lesson'){ciqGo('lesson');selectRule('OA-R002');return}
     if(g==='lab'){ciqGo('lab');labPickX(1)}});
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
@@ -7158,9 +7173,8 @@ function fdn6Render(){const L=FDN_06,el=$('#fdnDoc6');if(!el||el.dataset.built)r
   sec('B','Too Early, Too Late, Well-Timed',`<div class="f2Pair">${fig('t6early',V.a.h,`<p>${V.a.p}</p>`,FDN4_SCENES.t6early.label)}${fig('t6late',V.b.h,`<p>${V.b.p}</p>`,FDN4_SCENES.t6late.label)}</div><div class="f2Pair">${fig('mpTimed',V.c.h,`<p>${V.c.p}</p><p class="f2Key" style="margin-top:6px">${V.c.src}</p>`,V.c.p)}<div></div></div><p class="f2Key">${V.key}</p>`)+
   sec('C','Anticipate Without Predetermining',`<p class="fState">${L.anticipate.state}</p>${L.anticipate.p.map(t=>`<p>${t}</p>`).join('')}<p class="fNote">${L.anticipate.note}</p>`)+
   sec('D','Shared Timing',`<p>${L.shared.intro}</p><div class="f4Three">${L.shared.items.map(c=>`<div><h3>${c.k}</h3><p>${c.p}</p></div>`).join('')}</div><p class="fState" style="margin-top:30px">${L.shared.state}</p>`)+
-  sec('E','Connected Learning',`<div class="f2See">${L.see.map(x=>`<div><span class="src">${E(x.src)}</span><h3>${E(x.h)}</h3><p>${x.p}</p><button class="gold fWatch" data-f6go="${x.go}">${x.btn}</button></div>`).join('')}</div>`)+
-  sec('F','Coaching Discussion',`<div class="fTwo"><div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><span class="fEye">Coaching cues</span><ul class="fCues">${L.cues.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div></div>`)+
-  sec('G','Connect to the Next Foundation',`<p class="fState">${L.close}</p><p>The next foundational concept is <strong>${E(L.next)}</strong>. Timing depends on reading how the defense is positioned and how it reacts; Defensive Recognition will teach what to read.</p>`);
+  sec('E','See It in Action',fdnSee(6))+
+  sec('F','Coaching Discussion',`<div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`);
   el.querySelectorAll('[data-f6go]').forEach(b=>b.onclick=()=>{const g=b.dataset.f6go;if(g[0]==='f')return fdnPick(+g[1],true);if(g==='mp'||g==='bl'){ciqGo('lesson');selectRule(g==='mp'?'OA-R002':'OA-R001');return}if(g==='sd')fdn2Go('screenDown')});
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 new ResizeObserver(()=>fdn6Paint()).observe($('#foundationsView'));
@@ -7186,10 +7200,8 @@ function fdnXRender(n){const L=FDNX[n],el=$('#fdnDoc'+n);if(!L||!el||el.dataset.
     (S.figs?`<div class="f2Pair">${S.figs.map((F,fi)=>fig(si,fi,F)).join('')}</div>`:'')+(S.after||'');
   let k=0;el.innerHTML=`<header><span class="fDev fInt">In development · coach review</span><h1 tabindex="-1">${E(L.title)}</h1><p class="fLede">${L.lede}</p></header>`+
   `<section class="fS fOpen"><p class="fState">${L.state}</p>${L.intro.map(t=>`<p>${t}</p>`).join('')}${L.links?`<p class="fNote">${L.links.map(([m,t,d])=>`<button type="button" class="f2Back" data-fl="${m}">${fdnRef(m)}: ${E(t)}</button>: ${d}`).join('<br>')}</p>`:''}</section>`+
-  L.secs.map((S,si)=>sec(ids[k++],S.h,body(S,si))).join('')+(L.nav?`<nav class="fNext" aria-label="Foundations lesson navigation">${[[L.nav[0][0],'Previous: '+L.nav[0][1]],[0,'Foundations'],L.nav[1]&&[L.nav[1][0],'Next: '+L.nav[1][1]]].filter(Boolean).map(([m,t])=>`<button type="button" class="f2Back" data-fl="${m}">${E(t)}</button>`).join('')}</nav>`:
-  sec(ids[k++],'Connected Learning',`<div class="f2See">${L.see.map(([g,h,src,d])=>`<div><span class="src">${E(src)}</span><h3>${E(h)}</h3><p>${d}</p><button class="gold fWatch" data-fxgo="${g}">${g[0]==='f'?'Open '+E(src)+' ▶':g==='hdr'?'Open in Basketball IQ ▶':g==='lib'?'Open the library ▶':'Open the lesson ▶'}</button></div>`).join('')}</div>`)+
-  sec(ids[k++],'Coaching Discussion',`<div class="fTwo"><div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div><div><span class="fEye">Coaching cues</span><ul class="fCues">${L.cues.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div></div>`)+
-  sec(ids[k++],L.lib?'Continue to Basketball IQ':'Connect to the Next Foundation',`<p class="fState">${L.close}</p><p>${L.lib?L.bridge:`The next foundational concept is <strong>${E(L.next)}</strong>. ${L.bridge}`}</p>${L.lib?'<button class="gold fWatch" data-fxgo="lib">Open the Basketball IQ library ▶</button>':''}`));
+  L.secs.map((S,si)=>sec(ids[k++],S.h,body(S,si))).join('')+(FDN_WATCH[L.n]?sec(ids[k++],'See It in Action',fdnSee(L.n)):'')+(L.nav?`<nav class="fNext" aria-label="Foundations lesson navigation">${[[L.nav[0][0],'Previous: '+L.nav[0][1]],[0,'Foundations'],L.nav[1]&&[L.nav[1][0],'Next: '+L.nav[1][1]]].filter(Boolean).map(([m,t])=>`<button type="button" class="f2Back" data-fl="${m}">${E(t)}</button>`).join('')}</nav>`:
+  sec(ids[k++],'Coaching Discussion',`<div><span class="fEye">Coaching questions</span><ol class="fQs">${L.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>`));
   el.querySelectorAll('[data-fxgo]').forEach(b=>b.onclick=()=>fdnXGo(b.dataset.fxgo));
   el.querySelectorAll('.f2Back').forEach(b=>b.onclick=()=>fdnPick(+b.dataset.fl,true))}
 new ResizeObserver(()=>fdnXPaint()).observe($('#foundationsView'));

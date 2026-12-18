@@ -4,6 +4,17 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Foundations: standard See It in Action; Curriculum Connection and Coaching Cues removed everywhere (pending review)
+
+- New reusable pattern: `FDN_WATCH` (one sentence, button label and destination per lesson) + `fdnSee(n)` (the compact `.fSee1` statement-and-button row from the Advantage Framework) + `fdnSeeGo` (one delegated click handler). A future Foundations page needs only a `FDN_WATCH` entry.
+- See It in Action now uses that pattern on every foundation with a relevant demonstration. "Connected Learning" lists (lessons 06, 07, 08, 09, 10 in the old numbering) became See It in Action. Destinations are current Basketball IQ lessons only: retired Middle Penetration links now open Help Defender Reads: Middle & Perimeter, and the Wing Entry & Cut Through (Offensive Activation) link is no longer used.
+  - Advantage Framework → Help Defender Reads screen-down scenario · Floor Spacing, Gap Creation, Defensive Recognition, Help & Recovery → Help Defender Reads: Middle & Perimeter · Push/Pull → Baseline Drive — Pitch Back · Purposeful Movement → Backdoor Cut · Timing → Screen Down · Passing Angles & Windows, Defensive Rotations → Help Defender Reads: Baseline · Swinging the Floor → Baseline Drift — Extra Pass · Perception & Awareness → Defensive Denial.
+  - No section on Defensive Objective, Defensive Positioning, Containment, Defensive Pressure & Disruption or Finishing the Possession: no current demonstration fits.
+  - The sentences are new and need coach review.
+- Curriculum Connection / Connect to the Next Foundation / Continue to Basketball IQ sections removed from every foundation. Their text (`next`, `close`, `bridge`) stays in the data.
+- Coaching Cues removed from every Teach & Reinforce / Coaching Discussion section; Discussion and Coaching Questions remain. Cue text stays in the data.
+- The older per-lesson `see` / `G` lists stay in the data, unused.
+
 ## 2026-12-18 — Gap Creation & Recognition: callout removed (pending review)
 
 - Playing Without the Ball: removed the callout "Don’t close your teammate’s gap." The coaching cue with the same words in Teach & Reinforce is unchanged.
