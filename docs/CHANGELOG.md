@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Zoom: 1 lifts with 2's penetration; Dynamic Offensive Positioning Standard recorded (pending review)
+
+- Zoom: after the pin-down, 1 lifts out of the screen as 2 turns the corner, to the right wing at the drive's free-throw-line depth (20.2, 16.8). That puts 1 outside the arc, with a flat pitch-back about 21 ft from 2's last spot. 1 stays at least 9.7 ft from 2 and 7.1 ft from 5. The phase note and the lesson's How it works list mention the lift.
+- 4-on-4: 3's weak-side lift is unchanged. All other Zoom mechanics are unchanged. Checked frame by frame in 3-on-3 and 4-on-4.
+- `DEVELOPMENT-STANDARD.md` §4: off-ball offensive destinations are relational, with the factors to weigh; Zoom is the reference case. `PRODUCT-BACKLOG.md`: a dynamic offensive positioning engine on the technical roadmap, not implemented.
+
 ## 2026-12-18 — Defensive positioning model, phase 1 (internal; pending review)
 
 - New helpers next to `defense()`, which is unchanged:

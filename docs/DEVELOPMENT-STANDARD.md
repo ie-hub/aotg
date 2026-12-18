@@ -103,6 +103,15 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - The user goes later: in a following phase, or with a `delay`.
   - The screener re-spaces after the screen.
 - **Off-ball defensive positions:** author them from the Dynamic Defensive Positioning Standard (`BASKETBALL-CURRICULUM-STANDARD.md` §14). Phase 1 helper (2026-12-18): `defPlace({ball,man,basket?,help?,depth?,penetration?,allowPaint?,override?})` returns `{p,kind,help,depth,passes,notes}`; `defPos(...)` returns just `[x,y]`; `defTeam(off,holder,opts)` places five and keeps defenders 3.4 ft apart. Defaults live in `DEF_HELP` and `DEF_DEPTH`. Calibrate in the browser console with `__dposHarness()` (internal only). Treat the result as a starting point: review it, and override where the scenario needs it. Place each defender by help distance along the ball-to-assignment line plus help depth beneath it; the percentages are adjustable defaults. Re-evaluate as the ball moves, and do not collapse defenders before penetration.
+- **Off-ball offensive destinations are relational (Dynamic Offensive Positioning Standard, recorded 2026-12-18; engine not built).** A lift, drift, fill or flare is an adjustment relative to the developing possession, not a move to a fixed court coordinate. Choose and justify each destination from:
+  - the ball handler's location and movement;
+  - teammate positioning and movement;
+  - defensive positioning and responsibilities;
+  - the available attacking space;
+  - passing angles and receiving windows;
+  - player capabilities;
+  - the timing of the developing advantage.
+  Record the reasoning in a comment beside the authored path. Reference case: Zoom, where 1 lifts to the drive's depth behind 2's penetration. A future engine would calculate these destinations; until then they are authored by hand.
 - **Defenders react to every action.** Do not manufacture outcomes with inactive defenders. A defender within about 3.6 ft of the passer never blocks a pass.
 - **No overlaps or teleports.** Players and defenders keep at least 2 ft apart, apart from screens and handoffs.
 - **Not every outcome needs a pass, shot or basket.** "The possession continues" is a valid ending.
