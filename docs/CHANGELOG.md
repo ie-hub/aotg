@@ -4,6 +4,16 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Zoom: 2's V-cut; Play aligned with the court; High 5 Entry renamed High Entry (pending review)
+
+- **Zoom, 2's movement only:**
+  - 2 now V-cuts down and in toward the basket during the screen phase (22.8, 11.4 → 19.9, 9.4) and plants as 1's screen is set.
+  - 2 then comes straight up off the screen's outside shoulder (19.9, 12.1; about 2.6 ft from 1) and directly into the handoff (18.1, 17.2 → 16.4, 21.7). The intermediate point was moved 0.4 ft onto the line so the path has no extra bend.
+  - The path is drawn with straight segments (`sharp`), so the plant shows as a corner, not a sweep.
+  - Unchanged: 5's dribble, the handoff timing, 2's penetration, 5's roll, 1's lift and 3's 4-on-4 lift. The screen phase note mentions the V-cut.
+- **Play controls:** on Noblesville 7th West and in Help Defender Reads' Take it to the court, the Play icon now lines up with the court's left sideline (1/52 of the canvas width, less the button's padding) in both Movement & Execution and Actions & Live Play. Measured within 0.6 px at 1440, 1024 and 390 px. Styling and spacing are unchanged.
+- **High Entry:** "High 5 Entry", "High 5" and "Top Entry" are now "High Entry" everywhere they show: the Offensive Activation card, the Initiate the Offense option and its setup note, the library name, the Actions & Live Play card (7th West and Help Defender Reads) and its drill record. Internal ids (`pg-03`, `lab-top-entry`, `aotg_top-entry`) and routes are unchanged. Snap stays a separate lesson.
+
 ## 2026-12-18 — Snap: 5 at the top of the arc; Top Entry replaces Snap in Actions & Live Play (pending review)
 
 - **Snap:** 5 now lifts to the top of the arc for the entry instead of the high post. As the down screen develops, 5 dribbles a step or two toward the action (to about -4.6, 24.8), timed with the screen and 4's setup.
