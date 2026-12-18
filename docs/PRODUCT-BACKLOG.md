@@ -76,6 +76,16 @@ Foundations and Basketball IQ are the primary differentiation. The active produc
 
 **Not prioritized:** statistics, rotations, roster management and generic team administration, unless future evidence establishes meaningful product value.
 
+**Temporarily deferred, not abandoned: practice tools (coach decision 2026-12-18).**
+- Drill Library, Practice Planner and Practice Analytics are hidden from the user-facing navigation.
+- The Overview's Develop with Purpose panel is removed: its practice plan preview, analytics graphic, commentary and links.
+- Drill and practice links are removed from lessons ("Explore drill →", "Add to practice", the Backdoor lesson's Drills link) and from Noblesville 7th West.
+- Visibility only:
+  - Code, routes (`#/drills`, `#/planner`), drills, saved practices and analytics data are unchanged.
+  - Drill animations inside lessons and on Noblesville 7th West stay.
+- **Restore:** set `PRACTICE_ON=true` in `index.html`. The navigation, the panel and the links return together.
+- **When reintroduced,** the Develop with Purpose panel must be significantly more compact than before. Its implementation (`ovPanels` Teach panel, `ovStats`, `ovSheet`) is kept for that.
+
 **Deferred is not deleted.** Every earlier backlog item stays below. Items without a phase (Court Explorer, Film Study & Scouting, telestration, orientation indicators) stay under Future until they are evaluated.
 
 ### Development priorities

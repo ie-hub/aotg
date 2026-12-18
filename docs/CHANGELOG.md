@@ -4,6 +4,28 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Noblesville 7th West team development pilot; practice tools temporarily deferred (pending review)
+
+**Noblesville 7th West**
+- The page is now a curated team development page in three visually distinct sections:
+  - **01 Understand the Game** (vermilion-ruled list): Floor Spacing, Perception & Awareness, Gap Creation & Recognition, Purposeful Movement, Push / Pull. Each shows its Foundations lede and links straight to the lesson.
+  - **02 Read the Game** (graphite feature panel with the line-art court): Help Defender Reads and Baseline Penetration, described by their own rule's trigger and objective. Each opens the full interactive lesson.
+  - **03 Take It to the Court** (warm court band): playable previews of Backdoor Cut, Screen Down, Screen Down — Curl, Screen Down — Flare, Baseline Drive — Pitch Back and Baseline Drift — Extra Pass. They reuse the existing court cards and plays (Play, Restart, Copy animation). The lessons' "Open the lesson →" sits in the playback row. Cards line up by row.
+- All content is referenced, not copied. The curated list is a separate data object (`NB7W`) from the renderer; edit the list to change the page.
+- No players, rosters, accounts, progress or curriculum builder.
+- Checked: all 13 items render and every link opens the right destination. All six previews draw and play. Light, dark and phone width work with no overflow; no errors.
+
+**Practice tools temporarily deferred**
+- Drill Library and Practice Planner (which holds Practice Analytics) are hidden from the sidebar.
+- The Overview's Develop with Purpose panel is removed. The Overview now ends with Explore the Game Your Way; the rest of its design is unchanged.
+- Drill and practice links are removed from the Help Defender Reads court cards ("Explore drill →", "Add to practice"), the Backdoor lesson and Noblesville 7th West.
+- Visibility only:
+  - Code, routes, drills, saved practices and analytics are unchanged; `#/drills` and `#/planner` still open directly.
+  - Drill animations inside lessons stay.
+- One switch restores everything: `PRACTICE_ON` in `index.html`. Recorded in the roadmap as deferred, not abandoned. Develop with Purpose returns more compact.
+
+The build identifier still shows "Local build" (deploy stamping on hold).
+
 ## 2026-12-18 — Screen Down when X3 commits to help, X1 recovers branch (pending review)
 
 - **The gap:** the previous update added Screen Down only to X1 is beaten → X3. X1 recovers → Commit to Help is a separate read and still offered only Maintain Spacing.

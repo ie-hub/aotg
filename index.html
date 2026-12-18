@@ -569,6 +569,7 @@ body.playerMode #lessonBar{justify-content:flex-end}
 body.v3 #appnav [data-route=playbook],body.v3 #appnav [data-route=team]{display:none!important}
 /* Play Studio is temporarily out of the active product (2026-12-17): hidden from navigation; the route, editor and saved plays are kept */
 #appnav [data-route=studio]{display:none!important}
+.practiceOff #appnav :is([data-route=drills],[data-route=planner]){display:none!important} /* deferred practice tools: see PRACTICE_ON */
 body.v3:not(.playerMode) #playerBtn{display:none!important}
 body.v3 #bMark,body.v3 .tile .mark{display:none!important}
 
@@ -2292,27 +2293,27 @@ body.v3 .rcom .cmute{margin-top:8px}
 #overviewView .ovPair.solo{grid-template-columns:minmax(0,1fr)}
 /* ===== Offensive Activation collection (2026-12-17): three activations side by side, editorial like the Overview and HDR V2 ===== */
 #activationView{container-type:inline-size}
-:is(#activationView,#labV2) .oaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6cqi,40px);align-items:start;margin-top:clamp(18px,2.4cqi,32px);border-top:1px solid var(--line);padding-top:clamp(18px,2.2cqi,28px)}
-@container (max-width:980px){:is(#activationView,#labV2) .oaGrid{grid-template-columns:minmax(0,1fr);max-width:680px}}
-:is(#activationView,#labV2) .oaC{min-width:0;display:flex;flex-direction:column;scroll-margin-top:80px}
-:is(#activationView,#labV2) .oaC .mono{font-size:12px;letter-spacing:.08em;color:var(--mute)}
-:is(#activationView,#labV2) .oaC h2{font:clamp(34px,3.2cqi,46px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:6px 0 8px;letter-spacing:0}
-:is(#activationView,#labV2) .oaC .oaP{font:400 15px/1.5 Manrope,system-ui,sans-serif;margin:0 0 14px;max-width:46ch}
-:is(#activationView,#labV2) .oaCourt{display:block;width:100%;height:auto;aspect-ratio:52/45.4;border-radius:4px;background:#DFDACC}
+:is(#activationView,#labV2,#noblesvilleView) .oaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6cqi,40px);align-items:start;margin-top:clamp(18px,2.4cqi,32px);border-top:1px solid var(--line);padding-top:clamp(18px,2.2cqi,28px)}
+@container (max-width:980px){:is(#activationView,#labV2,#noblesvilleView) .oaGrid{grid-template-columns:minmax(0,1fr);max-width:680px}}
+:is(#activationView,#labV2,#noblesvilleView) .oaC{min-width:0;display:flex;flex-direction:column;scroll-margin-top:80px}
+:is(#activationView,#labV2,#noblesvilleView) .oaC .mono{font-size:12px;letter-spacing:.08em;color:var(--mute)}
+:is(#activationView,#labV2,#noblesvilleView) .oaC h2{font:clamp(34px,3.2cqi,46px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:6px 0 8px;letter-spacing:0}
+:is(#activationView,#labV2,#noblesvilleView) .oaC .oaP{font:400 15px/1.5 Manrope,system-ui,sans-serif;margin:0 0 14px;max-width:46ch}
+:is(#activationView,#labV2,#noblesvilleView) .oaCourt{display:block;width:100%;height:auto;aspect-ratio:52/45.4;border-radius:4px;background:#DFDACC}
 .animCopy{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:30px;min-height:30px!important;padding:0!important;border:0;border-radius:6px;background:none;color:var(--mute,#8F8C84);cursor:pointer;opacity:.75}
 .animCopy:hover,.animCopy:focus-visible{opacity:1;color:var(--ink,#1B1A17)}
 .animCopy::before{content:none!important}
 .animCopy .animTip{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);padding:3px 7px;border-radius:4px;background:var(--ink,#1B1A17);color:var(--bg,#F3F1EC);font:600 11px/1.2 Manrope,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
 .animCopy.show .animTip{opacity:1}
-:is(#activationView,#labV2) .oaBar{display:flex;align-items:center;gap:4px 4px;margin:8px 0 0 -10px;min-height:32px}
-:is(#activationView,#labV2) .oaBar button,:is(#activationView,#labV2) .oaRow button{min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14px/1.2 Manrope,system-ui,sans-serif;cursor:pointer;text-align:left}
-:is(#activationView,#labV2) .oaBar .oaGo::before,:is(#activationView,#labV2) .oaRow button::before{content:"\25B6\00A0";font-size:12px}
-:is(#activationView,#labV2) .oaBar .oaGo.on::before{content:"\275A\275A\00A0";font-size:10px;letter-spacing:-1px}
-:is(#activationView,#labV2) .oaBar .oaRe{color:var(--mute);font-weight:500}
-:is(#activationView,#labV2) :is(.oaBar,.oaRow) button:hover{text-decoration:underline;text-underline-offset:5px}
-:is(#activationView,#labV2) .oaRow button[aria-pressed=true]{background:var(--accentText);color:#fff;font-weight:700;text-decoration:none}
-:is(#activationView,#labV2) .oaAct{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-:is(#activationView,#labV2) .oaNote{font:400 14px/1.45 Manrope,system-ui,sans-serif;color:var(--mute);margin:6px 0 0;min-height:1.45em}
+:is(#activationView,#labV2,#noblesvilleView) .oaBar{display:flex;align-items:center;gap:4px 4px;margin:8px 0 0 -10px;min-height:32px}
+:is(#activationView,#labV2,#noblesvilleView) .oaBar button,:is(#activationView,#labV2,#noblesvilleView) .oaRow button{min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14px/1.2 Manrope,system-ui,sans-serif;cursor:pointer;text-align:left}
+:is(#activationView,#labV2,#noblesvilleView) .oaBar .oaGo::before,:is(#activationView,#labV2,#noblesvilleView) .oaRow button::before{content:"\25B6\00A0";font-size:12px}
+:is(#activationView,#labV2,#noblesvilleView) .oaBar .oaGo.on::before{content:"\275A\275A\00A0";font-size:10px;letter-spacing:-1px}
+:is(#activationView,#labV2,#noblesvilleView) .oaBar .oaRe{color:var(--mute);font-weight:500}
+:is(#activationView,#labV2,#noblesvilleView) :is(.oaBar,.oaRow) button:hover{text-decoration:underline;text-underline-offset:5px}
+:is(#activationView,#labV2,#noblesvilleView) .oaRow button[aria-pressed=true]{background:var(--accentText);color:#fff;font-weight:700;text-decoration:none}
+:is(#activationView,#labV2,#noblesvilleView) .oaAct{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+:is(#activationView,#labV2,#noblesvilleView) .oaNote{font:400 14px/1.45 Manrope,system-ui,sans-serif;color:var(--mute);margin:6px 0 0;min-height:1.45em}
 :is(#activationView,#labV2) .oaRow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
 :is(#activationView,#labV2) .oaRow>span{font:600 13px/1.35 Manrope,system-ui,sans-serif;color:var(--mute)}
 :is(#activationView,#labV2) .oaRow>div{display:flex;flex-wrap:wrap;gap:2px 6px;margin-left:-10px}
@@ -2458,6 +2459,51 @@ body.v3 .rcom .cmute{margin-top:8px}
   #foundationsView :is(#fdnDoc,#fdnDoc10,#fdnDoc11,#fdnDoc12,#fdnDoc13,#fdnDoc14,#fdnDoc15,#fdnDoc16,#fdnDoc17) .fNext button:last-child{text-align:left}
 }
 /* ===================== /VISUAL IDENTITY — STYLES ===================== */
+
+/* Noblesville 7th West (coach brief 2026-12-18): three sections in the approved patterns. Understand: the paths list (vermilion rule, mono label, Bebas title).
+   Read: the graphite feature panel with the line-art court. Court: the warm Take it to the court band with its cards. Compact spacing throughout */
+#noblesvilleView{container-type:inline-size}
+#noblesvilleView>.lede{margin-bottom:0}
+#noblesvilleView .nbSec{margin-top:clamp(20px,2.4cqi,32px);padding:clamp(18px,2.2cqi,30px) clamp(18px,2.4cqi,34px) clamp(20px,2.4cqi,32px)}
+#noblesvilleView .nbHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 clamp(12px,1.4cqi,18px)}
+#noblesvilleView .nbHead .mono{font-size:12px;letter-spacing:.08em;color:var(--accent)}
+#noblesvilleView .nbHead h2{font:clamp(30px,3cqi,42px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0;letter-spacing:0}
+#noblesvilleView .nbHead p{margin:0;font-size:14.5px;color:var(--mute)}
+#noblesvilleView .nbU{border-top:2px solid var(--ink);padding-left:0;padding-right:0}
+#noblesvilleView .nbUGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 22px}
+#noblesvilleView .nbUItem{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--accent);padding:2px 0 2px 16px;min-width:0}
+#noblesvilleView .nbUItem .mono,#noblesvilleView .nbRItem .mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#noblesvilleView .nbUItem h3{font:28px/.95 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
+#noblesvilleView .nbUItem p{margin:0;flex:1;font-size:14.5px;line-height:1.45;color:var(--mute)}
+#noblesvilleView .nbLink{align-self:flex-start;min-height:30px;padding:0;border:0;background:none;color:var(--ink);font:600 14px/1.3 Manrope,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
+#noblesvilleView .nbLink:hover{color:var(--accent)}
+#noblesvilleView .nbR{background:#252525;color:#F5F3EE}
+#noblesvilleView .nbR .nbHead .mono{color:#F26849}
+#noblesvilleView .nbR .nbHead p{color:#AAA79F}
+#noblesvilleView .nbRGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6cqi,22px)}
+#noblesvilleView .nbRItem{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2cqi,28px);background:#111111;min-height:200px}
+#noblesvilleView .nbRItem>svg{position:absolute;right:-8%;top:-30%;width:62%;height:auto;opacity:.22;pointer-events:none}
+#noblesvilleView .nbRItem>:not(svg){position:relative;z-index:1}
+#noblesvilleView .nbRItem .mono{color:#AAA79F}
+#noblesvilleView .nbRItem h3{font:clamp(38px,4cqi,58px)/.88 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:0}
+#noblesvilleView .nbRItem p{margin:0;flex:1;max-width:52ch;font-size:15px;line-height:1.5;color:#D8D6D0}
+#noblesvilleView .nbR .nbLink{color:#F5F3EE;text-decoration-color:#F26849}
+#noblesvilleView .nbR .nbLink:hover{color:#F26849}
+#noblesvilleView .nbC{background:#E2DCCF;color:#111111;--ink:#111111;--mute:#5B5953;--line:rgba(17,17,17,.14)}
+#noblesvilleView .nbC .oaGrid{margin-top:0;row-gap:0}
+#noblesvilleView .nbC .oaC{display:grid;grid-row:span 7;grid-template-rows:subgrid;align-items:start} /* titles, courts and playback rows line up across each row of cards */
+#noblesvilleView .nbC .oaC:nth-child(n+4)>.mono{margin-top:clamp(22px,2.6cqi,34px)}
+#noblesvilleView .nbC .oaC>canvas{width:100%;aspect-ratio:52/45.4;height:auto}
+#noblesvilleView .nbC .oaBar button.v2Link{margin-left:auto;padding:0;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+#noblesvilleView .nbC .oaBar button.v2Link::before{content:none}
+#noblesvilleView .nbC .oaC h2{font-size:clamp(26px,2.4cqi,34px)}
+#noblesvilleView .nbC .oaC .oaP{font-size:14px;margin-bottom:10px}
+#noblesvilleView .nbC .oaCourt{background:#EAE5DA}
+#noblesvilleView .nbC .oaAct .v2Link{min-height:30px;padding:0;border:0;background:none;color:#111111;font:600 14px/1.3 Manrope,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
+@container (max-width:1100px){#noblesvilleView .nbUGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:980px){#noblesvilleView .nbC .oaC{display:flex;grid-row:auto}#noblesvilleView .nbC .oaC:nth-child(n+2)>.mono{margin-top:clamp(22px,5cqi,34px)}}
+@container (max-width:760px){#noblesvilleView .nbUGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#noblesvilleView .nbRGrid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:460px){#noblesvilleView .nbUGrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -4621,7 +4667,35 @@ RENDER.playbook=()=>{const pg=head($('#playbookView'),'Create / My Playbook','My
 
 /* ---- Coaching Resources: canonical action and principle definitions ---- */
 const BALL_ACTS=['finish','interiorPass','kickOut','pitchBack','maintainDribble'];
-RENDER.noblesville=()=>{head($('#noblesvilleView'),'Workspace','Noblesville 7th West')}; /* standalone page: header only for now (coach 2026-12-18) */
+/* Noblesville 7th West: team development pilot (coach brief 2026-12-18). The curated list is data only: each entry names existing content by its key,
+   and the renderer below looks up titles, descriptions, plays and destinations from that content. Edit this list to change the page. No players, rosters or progress. */
+const NB7W={
+  understand:{title:'Understand the Game',note:'The ideas behind spacing, awareness and movement.',items:['floor-spacing','perception-awareness','gap-creation','purposeful-movement','push-pull']}, /* Foundations lesson keys */
+  read:{title:'Read the Game',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'},{lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'}]},
+  court:{title:'Take It to the Court',note:'Watch it, then run it.',items:[
+    {title:'Backdoor Cut',play:'X3_PLAY',lab:'backdoor-cut',xa:4},
+    {title:'Screen Down',play:'MPS_PLAY',drill:'MPS_ID'},
+    {title:'Screen Down — Curl',play:'MPC_PLAY',drill:'MPC_ID'},
+    {title:'Screen Down — Flare',play:'MPF_PLAY',drill:'MPF_ID'},
+    {title:'Baseline Drive — Pitch Back',play:'A5_BDP',lab:'baseline-drive-pitch-back',xa:11},
+    {title:'Baseline Drift — Extra Pass',play:'A5_BDX',lab:'baseline-drift-extra-pass',xa:12}]}};
+RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
+  head(pg,'Team development','Noblesville 7th West','Space the floor, read the help and move with purpose.');
+  const go=h=>()=>{location.hash=h},sec=(cls,n,S)=>{const s=cel('section','nbSec '+cls),hd=cel('div','nbHead');hd.append(cel('span','mono',n),cel('h2',null,S.title),cel('p',null,S.note));s.append(hd);pg.append(s);return s};
+  /* 1. Understand the Game: Foundations lessons, described by their own ledes */
+  const FD={'floor-spacing':FDN_02,'gap-creation':FDN_03,'push-pull':FDN_04,'purposeful-movement':FDN_05,'perception-awareness':FDN_10};
+  {const s=sec('nbU','01',NB7W.understand),g=cel('div','nbUGrid');NB7W.understand.items.forEach(k=>{const L=FD[k];if(!L||!Object.hasOwn(FDN_KEYS,k))return;const a=cel('article','nbUItem');
+    a.append(cel('span','mono','Foundations'),cel('h3',null,L.title.replace('Push/Pull','Push / Pull')),cel('p',null,L.lede),btn('Open lesson →',go('#/foundations/'+k),'nbLink','Open lesson: '+L.title));g.append(a)});s.append(g)}
+  /* 2. Read the Game: the interactive lessons, described by their rule's trigger and objective */
+  {const s=sec('nbR','02',NB7W.read),g=cel('div','nbRGrid');NB7W.read.items.forEach(it=>{const r=RL.rules.find(x=>x.id===it.rule);if(!r||!LAB_LESSONS.some(l=>l&&l.key===it.lab))return;const a=cel('article','nbRItem');
+    a.append(ovCourt(),cel('span','mono','Interactive lesson'),cel('h3',null,it.title),cel('p',null,[r.trigger,typeof r.objective==='string'?r.objective:''].filter(Boolean).join(' ')),btn('Open the lesson →',go('#/lab/'+it.lab),'nbLink','Open the lesson: '+it.title));g.append(a)});s.append(g)}
+  /* 3. Take It to the Court: the existing court cards with their plays; lessons open by address, drills in the Drill Library (while PRACTICE_ON) */
+  {const s=sec('nbC','03',NB7W.court),g=cel('div','oaGrid'),P={X3_PLAY,MPS_PLAY,MPC_PLAY,MPF_PLAY,A5_BDP,A5_BDX},D={MPS_ID,MPC_ID,MPF_ID};
+    NB7W.court.items.forEach((it,n)=>{const play=P[it.play];if(!play)return;const rec=it.drill&&pdDrills().find(d=>d.id===D[it.drill]),sum=it.xa?(XA[it.xa]||{}).purpose:rec&&rec.sub;
+      const act=it.lab?[['Open the lesson →',go('#/lab/'+it.lab)]]:rec&&PRACTICE_ON?[['Explore drill →',()=>{ciqGo('drills');dlShow(rec.id)}]]:[];
+      const c=oaCard(['nb7-'+n,it.title,sum||''],n,{play,copy:true,actions:act.length?act:undefined});if(!c)return;{const f=c.querySelector('.oaAct');if(f){c.querySelector('.oaBar').append(...f.children);f.remove()}}g.append(c)});s.append(g)}
+  requestAnimationFrame(()=>Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{oaDraw(OAC[k]);oaUi(OAC[k])}));
+  if(!window.__nbRO){window.__nbRO=new ResizeObserver(()=>{if(!$('#noblesvilleView').hidden)Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>oaDraw(OAC[k]))});window.__nbRO.observe(pg)}};
 RENDER.resources=(o)=>{const pg=head($('#resourcesView'),'Teach / Coaching Resources','Coaching resources','Reusable offensive actions and principles from the Basketball IQ library. The same definitions supply the lesson commentary.');
   const acts=sceneActions(),A=RL.actions||{},keys=Object.keys(A);
   const groups=[['Off-ball actions',keys.filter(k=>!A[k].potential&&!BALL_ACTS.includes(k))],['Ball-handler actions',keys.filter(k=>!A[k].potential&&BALL_ACTS.includes(k))],['Potential containment actions',keys.filter(k=>A[k].potential&&coachReady('action',A[k]))]];
@@ -4857,7 +4931,7 @@ RENDER.overview=()=>{const pg=$('#overviewView');pg.textContent='';const cat=cat
   [['Guided exploration','Build your understanding.','Explore the foundational principles of basketball and discover how they connect to decisions, actions and game situations.','Explore Foundations',()=>ciqGo('foundations')],
    ['Independent exploration','Follow your curiosity.','Explore individual concepts, actions and game situations that are relevant to your interests and coaching needs.','Browse Basketball IQ',()=>goCat('All')]
   ].forEach(([e,t,d,b,f])=>{const a=cel('article','wf');const top=cel('div','wftop');top.append(cel('span','mono',e));a.append(ovCourt(),top,cel('h2',null,t),cel('p',null,d),btn(b+' →',f,'wflink',b));ep.append(a)});
-  pg.append(ep,ovPanels())};
+  pg.append(ep);{const w=ovPanels();if(w.childElementCount)pg.append(w)}}; /* no panel band when both panels are deferred */
 /* Create and Teach: one editorial panel each. The court is an existing record drawn by the engine (geometry and authored
    paths unchanged); the practice sheet and the analytics both show the built-in sample practice, never the coach's own saved plans. */
 const OV_PAPER={surface:'#E2DCCF',line:'#9C9485',lineScale:.8,flat:true,ink:'#222222',move:'#326CA6',def:'#93432F',dark:'#222222',fill:{},stroke:{}};
@@ -4946,6 +5020,10 @@ RENDER.activation=o=>{const pg=$('#activationView');Object.values(OAC).forEach(s
   if(!window.__oaRO){window.__oaRO=new ResizeObserver(()=>{if(!$('#activationView').hidden)Object.values(OAC).forEach(oaDraw)});}window.__oaRO.observe(pg)};
 /* links that open one activation (library tiles, Foundations, #/activation/<id>) land on the collection with that activation in view */
 {const _sp=setPlay;setPlay=function(p){const r=_sp.apply(this,arguments);if(CIQ.route==='activation'&&!$('#activationView').hidden&&p){const el=document.getElementById('oa-'+p.id);if(el)el.scrollIntoView({block:'start'})}return r}}
+/* Practice tools temporarily deferred, not abandoned (coach 2026-12-18): Drill Library, Practice Planner and Practice Analytics leave the navigation,
+   the Overview's Develop with Purpose panel and the drill/practice links in lessons. Visibility only: code, routes (#/drills, #/planner), drills, saved
+   practices and analytics are untouched, and drill animations inside lessons and Noblesville 7th West stay. Restore: set PRACTICE_ON=true. */
+const PRACTICE_ON=false;document.documentElement.classList.toggle('practiceOff',!PRACTICE_ON);
 const OV_STUDIO=false; /* Play Studio is temporarily out of the active product (2026-12-17): its Create panel is kept here, not shown */
 function ovPanels(){const w=cel('div','ovPair'+(OV_STUDIO?'':' solo'));
   [['create','Create','Bring ideas to life.','Design and animate your basketball ideas.',[['Open Play Studio',()=>ciqGo('studio')]],
@@ -4953,7 +5031,7 @@ function ovPanels(){const w=cel('div','ovPair'+(OV_STUDIO?'':' solo'));
    ['teach','Teach','Develop with purpose.','Plan purposeful practices, reinforce basketball understanding and evaluate your team\'s practice priorities.',
     [['Practice Planner',()=>{if(PL.tab==='analytics')PL.tab='planned';ciqGo('planner')}],['Drill Library',()=>ciqGo('drills')],['Analytics',()=>{PL.tab='analytics';AN.ret=false;ciqGo('planner')}]],
     [ovStats(),ovSheet()]]
-  ].filter(([k])=>OV_STUDIO||k!=='create').forEach(([k,l,t,d,go,art])=>{const a=cel('article','ovP '+k),g=cel('div','ovArt'),n=cel('div','ovGo');g.append(...art);go.forEach(([b,f])=>n.append(btn(b+' →',f,'ovLink',b)));
+  ].filter(([k])=>(OV_STUDIO||k!=='create')&&(PRACTICE_ON||k!=='teach')).forEach( /* Teach (Develop with Purpose) kept for its return, smaller */([k,l,t,d,go,art])=>{const a=cel('article','ovP '+k),g=cel('div','ovArt'),n=cel('div','ovGo');g.append(...art);go.forEach(([b,f])=>n.append(btn(b+' →',f,'ovLink',b)));
     a.append(cel('div','ovLbl',l),g,cel('h2',null,t),cel('p',null,d),n);w.append(a)});return w}
 
 /* ---- de-emphasised features: hidden from the primary coach experience, code and data retained ---- */
@@ -5828,7 +5906,7 @@ function v2Build(V){const R=RL.rules.find(r=>r.id==='OA-R003'),T=R3_TEACH,A=RL.a
     groups=[['Movement & Execution',[MPS_ID,MPC_ID,MPF_ID]],['Actions & Live Play',[ZM_ID,PS_ID]]].map(([g,ids])=>[g,ids.map(rec).filter(Boolean)]).filter(([,ds])=>ds.length),
     drills=groups.flatMap(([,ds])=>ds),solo=drills.length===1,grids=[];
   groups.forEach(([g,ds])=>{const cg=cel('div','oaGrid');cg.classList.toggle('solo',solo);
-   ds.forEach((d,n)=>{const P=plays[d.id],c=oaCard([P.id,d.name,d.sub],n,{play:P,copy:true,actions:[['Explore drill →',()=>{ciqGo('drills');dlShow(d.id)}],['Add to practice',()=>plFromLibrary([d.id])]]});if(!c)return;
+   ds.forEach((d,n)=>{const P=plays[d.id],c=oaCard([P.id,d.name,d.sub],n,{play:P,copy:true,actions:PRACTICE_ON?[['Explore drill →',()=>{ciqGo('drills');dlShow(d.id)}],['Add to practice',()=>plFromLibrary([d.id])]]:undefined});if(!c)return;
     /* one drill: court and playback on the left; title, purpose, setup, emphasis and progressions from the drill record on the right. Several: the Offensive Activation cards side by side */
     if(solo){const [,h,pp,cv,bar,note,rows,act]=[...c.children],L=cel('div','oaL'),R=cel('div','oaR'),blk=(hd,v)=>{if(!v||!v.length)return;R.append(cel('b','oaH',hd));if(Array.isArray(v)){const o=cel('ol');v.forEach(x=>o.append(cel('li',null,x)));R.append(o)}else R.append(cel('p',null,v))};
       L.append(cv,bar,note,rows);R.append(h,pp);blk('Setup',d.setup);blk('Coaching emphasis',d.objective);blk('Progressions',d.progressions);if(act)R.append(act);c.textContent='';c.classList.add('oaSolo');c.append(L,R)}
@@ -5849,7 +5927,7 @@ function v2Build(V){const R=RL.rules.find(r=>r.id==='OA-R003'),T=R3_TEACH,A=RL.a
   const g=cel('div','g'),col=(t,refs)=>{const d=cel('div');d.append(cel('b',null,t));refs.map(pdRef).filter(Boolean).forEach(r=>d.append(link(r.title,r.open)));if(d.children.length>1)g.append(d);return d};
   col('Foundations',['foundation:defensive-recognition','foundation:purposeful-movement','foundation:passing-windows','foundation:help-recovery']);const ds=col('Demonstrations',['demo:backdoor-cut','demo:screen-down','demo:defensive-denial']);
   R.animations.forEach(a=>ds.append(link(a.label.replace(' — ',', '),()=>openRuleAnim(a))));
-  const dr=pdDrills().find(d=>d.id==='aotg_denial-backdoor-reads');if(dr){const d=cel('div');d.append(cel('b',null,'Drills'),link(dr.name,()=>{ciqGo('drills');dlShow(dr.id)}));g.append(d)}
+  const dr=pdDrills().find(d=>d.id==='aotg_denial-backdoor-reads');if(dr&&PRACTICE_ON){const d=cel('div');d.append(cel('b',null,'Drills'),link(dr.name,()=>{ciqGo('drills');dlShow(dr.id)}));g.append(d)}
   V.append(sec('v2Next',cel('h2',null,'Practice connections'),g))}
 /* ---------- Defensive responses (V2 only). Two initiating actions, each with a default response; the alternatives open after it has been seen.
    Everything is composed from the lesson's authored drives, demonstrations and paths. New here: defender spots, X1's step behind in the stunt and
