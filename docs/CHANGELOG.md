@@ -6,6 +6,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ## 2026-12-18 — Philosophy wording
 
+- Philosophy page: "We encourage coaches and players to question, explore…" now reads "It is to encourage coaches and players to question, explore…". The rest of the paragraph is unchanged.
+
+## 2026-12-18 — Philosophy wording
+
 - Philosophy page: "Basketball is a beautifully complex game." now reads "Basketball is a game of remarkable depth and complexity." Nothing else changed.
 
 ## 2026-12-18 — Small labels removed above two titles
