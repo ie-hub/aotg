@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Push/Pull: Read the Defender shows two X2 positions (pending review)
+
+- X2 now appears in two possible spots with dashed outlines (one defender, not two): lower, helping on the drive (labelled "Helps"), and higher, stunting toward 1 (labelled "Stunts"). The solid X2 and its ring are gone.
+- Potential paths carry small end labels: "Lift" (toward the slot) and "Push", which now extends fully to the corner. "Where is X2?" stays as the main callout.
+- Commentary updated with the coach's Lift / Push / Maintain wording. The "reads, not rules" note stays.
+- Court, offensive positions and 1's dribble path are unchanged. The accessible description is updated.
+
 ## 2026-12-18 — Push/Pull: Maintain / Unnecessary Movement diagrams removed (pending review)
 
 - Visualizing Push, Pull and Maintain now holds only the Read the Defender court and its commentary. The C · Maintain and C · Unnecessary Movement pair is no longer shown; its scenes and text (`keep`, `drift`, `vis.c1`, `vis.c2`) stay in the code.
