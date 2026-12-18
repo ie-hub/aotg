@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Floor Spacing caption removed
+
+- Floor Spacing, Distance vs. Effective Spacing: removed the caption "Shaded area: the right-side driving area in both pictures." The diagrams, their text and the cue are unchanged. The caption line now appears only when a caption is set.
+
 ## 2026-12-18 — Overview wording
 
 - Overview: the line under "See the game differently." now reads "Explore its possibilities, and bring that perspective to the court."
