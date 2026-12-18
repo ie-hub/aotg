@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Timing: Too Early, Too Late, Well-Timed removed
+
+- Foundations, Timing: removed the "Too Early, Too Late, Well-Timed" section, including its three pictures, captions and key. The page now goes from Timing Creates Opportunities straight to Anticipate Without Predetermining.
+- The scene data and text (`FDN_06.vis`, the `t6early` and `t6late` scenes) are left in the file, unused, so the section can be restored. The Middle Penetration lesson it drew from is unchanged.
+
 ## 2026-12-18 — Floor Spacing caption removed
 
 - Floor Spacing, Distance vs. Effective Spacing: removed the caption "Shaded area: the right-side driving area in both pictures." The diagrams, their text and the cue are unchanged. The caption line now appears only when a caption is set.
