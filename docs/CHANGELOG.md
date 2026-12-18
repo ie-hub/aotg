@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Overview wording
+
+- Overview: the line under "See the game differently." now reads "Explore its possibilities, and bring that perspective to the court."
+
 ## 2026-12-18 — Philosophy wording
 
 - Philosophy page: "We encourage coaches and players to question, explore…" now reads "It is to encourage coaches and players to question, explore…". The rest of the paragraph is unchanged.

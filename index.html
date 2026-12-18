@@ -5010,7 +5010,7 @@ const ovCourt=()=>{const v=document.createElementNS('http://www.w3.org/2000/svg'
 function goCat(c){CIQ.libCat=c;CIQ.libSt='All';CIQ.libQ='';CIQ.libScroll=0;const q=$('#libQ');if(q)q.value='';ciqGo('library')}
 RENDER.overview=()=>{const pg=$('#overviewView');pg.textContent='';const cat=catalog();
   const hero=cel('section','v3hero');const h=cel('h1',null,null,{tabindex:'-1'});h.innerHTML='See the game <span class="gold">differently<i class="hDot">.</i></span>';{const c=ovCourt();c.setAttribute('preserveAspectRatio','xMidYMin slice');hero.append(c)}
-  hero.append(h,cel('p','lede','Deepen your understanding of basketball, explore its possibilities and bring that understanding to the court.'));pg.append(hero);
+  hero.append(h,cel('p','lede','Explore its possibilities, and bring that perspective to the court.'));pg.append(hero);
   /* Two open exploration paths (no required sequence, progress or locked content). The featured lessons and the
      offensive category shortcuts were removed from the Overview only; their content stays in Basketball IQ. */
   shead(pg,'Explore the Game Your Way');{const sh=pg.lastElementChild;sh.id='ovPaths';sh.tabIndex=-1;sh.style.scrollMarginTop='80px';sh.style.outline='none';sh.prepend(cel('div','ovLbl','Learn'))}const ep=cel('div','wflows paths');
