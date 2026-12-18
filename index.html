@@ -4670,7 +4670,7 @@ const BALL_ACTS=['finish','interiorPass','kickOut','pitchBack','maintainDribble'
 /* Noblesville 7th West: team development pilot (coach brief 2026-12-18). The curated list is data only: each entry names existing content by its key,
    and the renderer below looks up titles, descriptions, plays and destinations from that content. Edit this list to change the page. No players, rosters or progress. */
 const NB7W={
-  understand:{title:'Understand the Game',note:'The ideas behind spacing, awareness and movement.',items:['floor-spacing','perception-awareness','gap-creation','purposeful-movement','push-pull']}, /* Foundations lesson keys */
+  understand:{title:'Understand the Game',note:'The ideas behind spacing, awareness and movement.',items:['floor-spacing','perception-awareness','gap-creation','purposeful-movement']}, /* Foundations lesson keys (Push / Pull removed here 2026-12-18; it stays in Foundations) */
   read:{title:'Read the Game',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'},{lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'}]},
   court:{title:'Take It to the Court',note:'Watch it, then run it.',from:'Help Defender Reads'}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
@@ -5003,10 +5003,14 @@ function animCopyBtn(get){const b=mk('button','animCopy');b.type='button';b.titl
     tip.textContent=ok?'Copied':'Copy failed';b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('show');tip.textContent=''},1400)};return b}
 /* 4-on-4 Live: where the fourth offensive player (3) waits, on the weak side, for each three-player action. Zoom: 2 drives to the middle, so the left corner
    (about 24 ft from the end of the drive) keeps the lane open and the kick-out available. Pistol: 2 penetrates just above the free-throw line, so the left wing
-   (about 22 ft away). 3 holds the spot through the action; the play then goes live. No further offensive decisions or defense are scripted. */
+   (about 22 ft away). 3 holds the spot through the action; the play then goes live. No further offensive decisions or defense are scripted.
+   Zoom, 4-on-4 only (coach 2026-12-18): as 2 penetrates after the handoff, 3 lifts from the corner along the perimeter, just behind the arc, to the left wing,
+   arriving as 2 reaches the middle: a passing window about 17 ft from 2, with spacing kept. The three-player Zoom is unchanged. */
 const LIVE4={'lab-zoom':[-21.4,4.6],'lab-pistol':[-18.6,15.2]};
+const LIVE4_LIFT={'lab-zoom':{phase:3,delay:.35,path:[[-21.3,7.5],[-20.7,10.6],[-19.4,13.6],[-17.8,15.9]],note:' 3 lifts from the corner to the wing, timed with the penetration, to open a passing window.'}};
 const LIVE4_NOTE='Add a fourth offensive player and begin 4-on-4 with this action. Once the action begins, play live and respond to the defense. Emphasize spacing, awareness and purposeful movement.';
-function live4Play(p){const m={...p.marks};delete m[3];return {...p,id:p.id+'-4on4',start:{...p.start,3:LIVE4[p.id]},marks:m,phases:[...p.phases,{dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'}]}}
+function live4Play(p){const m={...p.marks};delete m[3];const L=LIVE4_LIFT[p.id],ph=p.phases.map((f,i)=>L&&i===L.phase?{...f,note:f.note+L.note,moves:[...(f.moves||[]),{p:3,t:'cut',delay:L.delay,path:L.path}]}:f);
+  return {...p,id:p.id+'-4on4',start:{...p.start,3:LIVE4[p.id]},marks:m,phases:[...ph,{dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'}]}}
 function oaCard([id,title,purpose],n,o={}){const p=o.play||allPlays().find(x=>x.id===id);if(!p)return null;const a=cel('article','oaC');a.id='oa-'+id;
   const cv=cel('canvas','oaCourt',null,{role:'img','aria-label':title+' court'}),bar=cel('div','oaBar'),note=cel('p','oaNote',null,{'aria-live':'polite'}),rows=cel('div','oaRows');
   const s=OAC[id]={p,ch:[],T:0,playing:false,cv,note,rows};oaCompile(s);

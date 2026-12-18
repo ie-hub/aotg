@@ -4,6 +4,20 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-18 — Zoom 4-on-4 Live: 3 lifts with the penetration; Push / Pull off the Noblesville list (pending review)
+
+**Zoom, 4-on-4 Live only** (coach: "This should only happen when 4v4 is selected")
+- As 2 penetrates after the handoff, 3 lifts from the left corner along the perimeter to the left wing.
+- 3 starts as 2 turns the corner and arrives as 2 reaches the middle. That opens a passing window about 17 ft from 2 and keeps the spacing.
+- 3 stays behind the arc throughout (at least 20.7 ft from the basket) at a peak of about 17 ft/s.
+- 5's roll, and every other movement of 1, 2, 5 and the ball, are identical to the original.
+- The three-player Zoom and Pistol (both versions) are unchanged.
+
+**Noblesville 7th West**
+- Push / Pull is removed from Understand the Game, which now lists four lessons. Push / Pull stays in the Foundations curriculum.
+
+The build identifier still shows "Local build" (deploy stamping on hold).
+
 ## 2026-12-18 — Noblesville 7th West: Take It to the Court from Help Defender Reads; 4-on-4 Live for Zoom and Pistol (pending review)
 
 **Take It to the Court (Noblesville 7th West)**
