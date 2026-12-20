@@ -418,6 +418,12 @@ Rules for applying it:
 - Set the screen relative to the defender's actual position: adjacent to the defender, legal and stationary, on the route the defender needs to pursue. Icons must not overlap.
 - Author the angle and orientation explicitly. Do not take them from the last segment of the screener's approach.
 - The player using the screen comes off it tightly enough to use it.
+- **Approach, orientation and angle (recorded 2026-12-20, coach):**
+  - The screening approach is direct and purposeful: the screener goes straight to the spot, with no wandering route.
+  - Screening orientation is independent of the approach direction. The screener arrives, then sets the body for the screen (see "author the angle and orientation explicitly" above).
+  - A down screen's angle challenges both the over and the under recovery routes. "Back toward the ball" is a general cue, not an absolute requirement.
+  - Provisional reference, pending further coach review: a screen angle of about 25–30 degrees relative to the baseline for our representative weak-side down screen.
+  - A future engine is to generate screening angles from the context (Development Standard §15).
 - The potential pathway, the screen marker, the screener's animated position, the angle and the defensive pursuit must agree. A potential pathway must represent the corresponding authored movement.
 - Apply this to every future screening demonstration: down screens, ball screens, flare screens, back screens, cross screens and re-screens.
 - Movement pathways reflect purposeful basketball movement in the actual situation.

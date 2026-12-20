@@ -3020,12 +3020,6 @@ function toHSPlay(p){
 /* ---------- Entry 02 spots and shared sequences (high school court) ---------- */
 const TOP=[0,27.5],RS=[9.5,24.8],LS=[-9.5,24.8],RW=[17.5,17.5],LW=[-17.5,17.5],RC=[21.5,3],LC=[-21.5,3];
 const RESET_NOTE='No shot yet, and that\'s fine: the offense keeps the ball and re-balances. Everyone fills an open spot at the top, the wings and the corners, ready for the next action.';
-/* 2 passes out of the drive, then the offense re-spaces in order (1 vacates the wing, 5 fills it, 2 clears to the corner 5 left), then resets. */
-function passOut(to,note,defs){return [
-  {dur:1.1,note,pass:[2,to],...(defs?{defs}:{})},
-  {dur:2.0,note:'Re-space in order, so nobody runs into the same spot: 1 slides from the wing up to the slot first, 5 lifts out of the corner into the wing 1 just left, and 2 clears low along the baseline into the corner 5 vacated. Everyone ends outside the arc.',
-   moves:[{p:1,t:'cut',path:perim(RW,RS)},{p:5,t:'cut',delay:.25,path:perim(RC,RW)},{p:2,t:'cut',delay:.3,path:[[4.5,9.5],[10,5.2],[16,3.4],[21.5,3]]}],defs:{2:null}},
-  {reset:true,note:RESET_NOTE}]}
 const OA='Offensive Activation',G_INT='Interactive Offense',G_ACT='Individual Offensive Actions';
 const BUILTIN=([
  {id:'pg-01',coachVisible:true,group:G_ACT,library:OA,name:'01 — Wing Entry & Cut Through',tags:[OA],defense:'man',showDefense:true,
@@ -3033,63 +3027,7 @@ const BUILTIN=([
   court:'hs',start:null,ball:1,phases:[] /* Phase 3A: filled from the court registry after AOTG_COURT is defined (see "Phase 3A: Wing Entry & Cut Through"). The old NBA-court coordinates and their courtMap conversion are retired: they put the corners 18.9 ft from the rim, inside the arc. */},
  {id:'pg-02',coachVisible:true,court:'hs',group:G_ACT,library:OA,name:'02 — Dribble Handoff (DHO)',tags:[OA],defense:'man',showDefense:true,
   desc:'1 dribbles at the right wing and hands off to 2, who turns the corner toward the middle. 1 screens, holds, then refills the wing. First pick how the defense reacts, then make the offensive read.',
-  start:{1:TOP.slice(),2:RW.slice(),3:LW.slice(),4:LC.slice(),5:RC.slice()},ball:1,phases:[
-  {dur:1.6,note:'1 dribbles toward 2 on the right wing. 2 waits a beat, then steps up to meet 1 at the arc, timing it so they arrive together. 3, 4 and 5 hold their spots outside the arc.',moves:[{p:1,t:'dribble',path:[[4.5,27],[9.3,24.2]]},{p:2,t:'cut',delay:.25,path:[[16.2,19.6],[12,22.6]]}]},
-  {dur:2.0,note:'Handoff: 1 stops, becomes a stationary screener and hands the ball to 2, who wraps tightly around 1 and attacks the middle toward the free-throw line. 1 holds the screen until 2 is clear, then releases and refills the right wing along the arc.',handoff:[1,2],moves:[{p:2,t:'dribble',path:[[11.6,25.4],[9.4,26.7],[6.8,25.4],[3.8,21.2],[1.5,16.5]]},{p:1,t:'cut',delay:.55,path:perim([9.3,24.2],RW)}]}],
-  decision:{type:'defense',prompt:'Defense — How does the defense react to 2\'s drive?',note:'Pick the defensive reaction. It plays out first, then you make the offensive read.',options:[
-   {label:'X2 trails 2',desc:'X2 gets caught on 1\'s screen and chases from behind.',phases:[
-    {dur:1.0,note:'X2 gets caught on 1\'s screen and trails behind 2. Nobody is in front of 2.',moves:[{p:2,t:'dribble',path:[[1.4,14.5]]}],defs:{2:[3.6,18.5]}}],
-    decision:{who:2,prompt:'Player 2 — X2 is trailing. What\'s the read?',options:[
-     {label:'Attack the rim',desc:'Keep going downhill and finish before X2 recovers.',phases:[
-      {dur:1.0,note:'2 keeps attacking downhill. X2 is still behind, so the lane is open.',moves:[{p:2,t:'dribble',path:[[1,9.5]]}],defs:{2:[2.6,13]}},
-      {dur:1.1,note:'2 finishes at the rim before X2 can recover.',shot:true}]},
-     {label:'Pull-up jumper',desc:'Stop on balance for a short pull-up before X2 catches up.',phases:[
-      {dur:1.2,note:'2 stops on two feet for a short pull-up in the lane. X2 is behind and can\'t contest.',shot:true}]}]}},
-   {label:'X4 helps on the drive',desc:'X4 leaves 4 in the corner to stop 2.',phases:[
-    {dur:1.0,note:'X4 leaves 4 and steps into the lane to stop the drive. 4 is now open in the weak-side corner.',moves:[{p:2,t:'dribble',path:[[1.4,14.5]]}],defs:{4:[-4.5,10]}}],
-    decision:{who:2,prompt:'Player 2 — X4 helped. Where does the ball go?',options:[
-     {label:'Kick out to 4',desc:'Hit the open corner. X4 has a long closeout.',phases:passOut(4,'2 kicks out to 4 in the weak-side corner. X4 has a long closeout, so 4 is ready to shoot or attack.',{4:[-17.5,5.5]})},
-     {label:'Finish over the help',desc:'Keep attacking into X4.',phases:[
-      {dur:.9,note:'2 keeps attacking into X4. This is a tough, contested shot: the open player was 4 in the corner.',moves:[{p:2,t:'dribble',path:[[1,10.5]]}]},
-      {dur:1.1,note:'Contested finish over the help defender.',shot:true}]}]}},
-   {label:'X2 recovers',desc:'X2 gets back in front, and X4 stays home.',phases:[
-    {dur:1.1,note:'X2 fights over 1\'s screen and recovers in front of 2. X4 stays home on 4. No finish and no kick-out: 2 keeps the dribble alive while the weak side goes to work.',moves:[],defs:{2:[1.4,12.8]}}],
-    decision:{who:3,prompt:'Player 3 — Weak-side action',options:[
-     {label:'Lift',desc:'3 lifts along the arc behind the drive for a pitch-back.',phases:[
-      {dur:1.6,note:'3 lifts from the weak-side wing toward the top along the arc, not through the free-throw area. 3 stays deep behind 2 and out of the driving lane, for a clear pitch-back. 1, 4 and 5 hold: holding your spot keeps the floor spaced.',moves:[{p:3,t:'cut',path:perim(LW,[-8.5,25.6])}]}],
-      decision:{who:2,prompt:'Player 2 — Hit 3 on the lift or look to 4?',options:[
-       {label:'Pass to 3',desc:'Pitch back to 3 on the lift.',phases:passOut(3,'2 pitches back to 3 on the lift. 3 catches at the top, ready to shoot or swing it.',{2:null})},
-       {label:'Look to 4',desc:'2 reads 4 on the weak side.',phases:[],
-        decision:{type:'defense',prompt:'Defense — Where is X4 playing 4?',options:[
-         {label:'X4 sinks to help side',desc:'X4 drops toward the lane to help on 2.',phases:[
-          {dur:1.1,note:'X4 sinks into help side, closer to the lane than to 4, to stop 2\'s drive. The passing line from 2 to 4 is open.',moves:[],defs:{4:[-9,8.5]}}],
-          decision:{who:4,prompt:'Player 4 — Lift or stay?',note:'This depends on whether your defender is in the line of the pass from 2 or not. You must make yourself available.',options:[
-           {label:'Lift',desc:'Lift up the sideline into the wing 3 left.',phases:[
-            {dur:1.4,note:'4 lifts up the sideline into the wing 3 vacated, away from X4. The farther X4 has to close out, the more open 4 is.',moves:[{p:4,t:'cut',path:perim(LC,LW)}]},
-            ...passOut(4,'2 hits 4 on the lift. X4 has a long closeout from the lane.',{4:[-14.5,13.5],2:null})]},
-           {label:'Maintain Spacing',desc:'Hold the corner for the kick-out.',phases:[
-            {dur:1.1,note:'4 holds the corner: spaced, and in a clear passing line for a kick-out. Holding your spot is a real job here.',moves:[]},
-            {reset:true,note:RESET_NOTE}]}]}},
-         {label:'X4 stays home, below 4',desc:'X4 stays with 4 but sits lower, on the baseline side.',phases:[
-          {dur:1.1,note:'X4 stays home on 4, in line with the pass, but sits lower than 4 on the baseline side. Nobody is between 4 and the wing.',moves:[],defs:{4:[-19.8,1]}}],
-          decision:{who:4,prompt:'Player 4 — X4 is lower than you',note:'If X4 is lower than you, lift to the wing.',options:[
-           {label:'Lift to the wing',desc:'Lift up the sideline. X4 trails underneath.',phases:[
-            {dur:1.4,note:'4 lifts up the sideline into the wing 3 vacated, staying outside the arc. X4 started low, so X4 trails underneath and can\'t deny the catch.',moves:[{p:4,t:'cut',path:perim(LC,LW)}],defs:{4:[-15.5,13.5]}},
-            ...passOut(4,'2 hits 4 on the wing, above X4.',{4:[-15.5,15],2:null})]}]}},
-         {label:'X4 overplays on top',desc:'X4 sits above 4 to deny the lift.',phases:[
-          {dur:1.1,note:'X4 overplays on top of 4, sitting above 4 on the wing side to take away the lift. The baseline behind X4 is open.',moves:[],defs:{4:[-19.6,6.6]}}],
-          decision:{who:4,prompt:'Player 4 — X4 is overplaying on top',note:'If X4 is overplaying on top, go back door.',options:[
-           {label:'V-cut, then back door',desc:'Sell the lift, plant, and cut behind X4 to the rim.',phases:[
-            {dur:.9,note:'V-cut: 4 takes a hard step up the sideline to sell the lift. X4 jumps higher to deny it.',moves:[{p:4,t:'cut',path:[[-21.5,7]]}],defs:{4:[-19.3,10]}},
-            {dur:1.5,note:'4 plants on the outside foot and changes direction, cutting back door along the baseline behind X4. 2 delivers the pass as 4 turns the corner to the rim.',pass:[2,4],moves:[{p:4,t:'cut',path:[[-20,4.2],[-14,2.8],[-7.5,3],[-2.6,4.8]]}],defs:{4:[-13,8]}},
-            {dur:1.4,note:'4 finishes at the rim. Behind the play, 2 clears out of the lane to the right corner as 5 lifts to the wing and 1 slides up to the slot.',shot:true,moves:[{p:1,t:'cut',path:perim(RW,RS)},{p:5,t:'cut',delay:.15,path:perim(RC,RW)},{p:2,t:'cut',delay:.2,path:[[4.5,9.5],[10,5.2],[16,3.4],[21.5,3]]}],defs:{2:null}}]}]}}]}}]}},
-     {label:'Screen down',desc:'3 sets a down screen for 4. 4 uses it tight and lifts to the wing.',phases:[
-      {dur:1.4,note:'3 sprints down toward 4 and gets to the screening spot: just above X4, on the line X4 needs to take to follow 4.',moves:[{p:3,t:'screen',path:[[-19.5,12],[-18.6,7]]}]},
-      {dur:.8,note:'3 is set: feet wide, stationary, angled so X4 can\'t go over the top. 4 waits for the screen and sets up X4 with a step toward the baseline.',moves:[{p:4,t:'cut',path:[[-20.6,1.7]]}]},
-      {dur:1.7,note:'4 comes off the screen tight, shoulder to shoulder with 3, and lifts to the wing outside the arc. X4 is caught behind the screen. Only after 4 clears does 3 release and fill the corner 4 left.',moves:[{p:4,t:'cut',path:[[-21.1,5],[-21,9.5],[-19.8,14],[-17.5,17.5]]},{p:3,t:'cut',delay:.55,path:[[-20,5],[-21.5,3]]}],defs:{4:[-17.2,9.5]}}],
-      decision:{who:2,prompt:'Player 2 — 4 is coming off the screen. Hit 4?',options:[
-       {label:'Pass to 4 on the wing',desc:'Hit 4 while X4 trails the screen.',phases:passOut(4,'2 hits 4 on the wing while X4 is still trailing the screen.',{4:[-15.5,14],2:null})},
-       {label:'Keep it and reset',desc:'No pass. The offense re-balances and keeps the ball.',phases:[{reset:true,note:RESET_NOTE}]}]}}]}}]}},
+  start:null,ball:1,phases:[] /* Phase 3A: start, phases and decisions are filled from the court registry after AOTG_COURT is defined (see "Phase 3A: Dribble Handoff") */},
  {id:'pg-03',coachVisible:true,group:G_ACT,library:OA,name:'03 — High Entry',tags:[OA],defense:'man',showDefense:true,
   desc:'1 dribbles to the right slot to clear the top, and 5 lifts straight up the lane for the entry pass. 1 down screens for 2, then 5 reads it: hand off to 2 coming off the screen, or turn to the 3 side, where 3 down screens for 4 and 5 hands off to 4. 5 rolls after either handoff.',
   start:{1:[0,31],2:[23.3,8],3:[-20.5,23],4:[-23.3,4],5:[-4,8]},ball:1,phases:[
@@ -3823,11 +3761,11 @@ const AOTG_COURT=(()=>{
   /* defensive positioning principles: the versioned positioning engine (AOTGPositioning) stays the authority */
   const defense={engine:AOTG_POS,version:AOTG_POS.VERSION,help:AOTG_POS.HELP,place:AOTG_POS.place,pos:AOTG_POS.pos,team:AOTG_POS.team,minDefenderSpacing:3.4};
   /* shared scenario and animation data, by reference only (read when asked, so later definitions are fine) */
-  const scenarios={wingEntry:()=>BUILTIN.find(p=>p.id==='pg-01'),zoom:()=>ZOOM,pistol:()=>PISTOL,highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
+  const scenarios={wingEntry:()=>BUILTIN.find(p=>p.id==='pg-01'),dho:()=>BUILTIN.find(p=>p.id==='pg-02'),zoom:()=>ZOOM,pistol:()=>PISTOL,highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
   /* known divergences from this registry, kept as authored until each one's dependencies are reviewed (migration phases 2-5) */
   const legacy=[{name:'NAIL',at:[0,19.6],registry:'nail',note:'Help Defender Reads drives finish here; the registry nail is the middle of the free-throw line (0, 19)'},
     {name:'R3 starting spots',note:'Help Defender Reads alignment, authored per scene: 1 (17.4, 26.8), 2 (20.3, 10.6), 3 (-18.7, 21.5), 4 (-20.9, 4.4), 5 (6.6, 4.3)'},
-    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out (OA_START, the combined entry): top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19). Wing Entry (pg-01) itself reads the registry since Phase 3A; the rest migrate with the remaining entries'},
+    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out (OA_START, the combined entry): top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19). Wing Entry (pg-01) and Dribble Handoff (pg-02) read the registry since Phase 3A; OA_START migrates once every entry has been reviewed'},
     {name:'Play starting spots',note:'each play (Zoom, Pistol, High Entry, Snap, the Movement & Execution drills, the Basketball IQ lessons) authors its own; reviewed phase by phase'}];
   return Object.freeze({version:'1.0.0-phase1',geometry,positions:P,byId,pos,spots,templates,align,movement,defense,scenarios,legacy})})();
 /* ===================== AOTG COURT REGISTRY — END ===================== */
@@ -3847,6 +3785,83 @@ const AOTG_COURT=(()=>{
   {note:'No return pass: 1 clears through the lane to the left corner as 4 lifts to the left wing. Balanced five-out, ready for the next action.',
    moves:[{p:1,t:'cut',path:[[-5,4.6],C.pos('short-corner','L'),LCs]},{p:4,t:'cut',path:perim(S[4],LWs)}]}];
 })();
+/* ---------- Phase 3A: Dribble Handoff (pg-02) reads the registry (2026-12-20, coach review) ----------
+   Start: the five-out template. Lateral dribble entry with depth (Development Standard §4): 1 dribbles from the top toward the
+   right slot area and stays about 25.6 ft from the rim; 2 steps up from the registry wing to meet 1, about 3 ft away, then wraps
+   tightly over the top of 1 and attacks the middle. The drive finishes where it did before, so every branch keeps its reads.
+   Wing, slot and corner relocations use registry spots; the reset re-balances to the registry five-out.
+   Down screen: direct approach, orientation authored at 27.5 degrees to the baseline (the provisional 25-30 degree reference,
+   BASKETBALL-CURRICULUM-STANDARD §10). Closeout and trailing defender spots on the wing are re-placed for the registry wing.
+   Dependency: inside the combined entry (oa-1) pg-02 still starts from OA_START (legacy FIVE_OUT). */
+(()=>{const p=BUILTIN.find(q=>q.id==='pg-02');if(!p)return;const C=AOTG_COURT,S=C.align('five-out'),
+  Q={TOP:C.pos('top'),RS:C.pos('slot','R'),RW:C.pos('wing','R'),LW:C.pos('wing','L'),RC:C.pos('corner','R'),LC:C.pos('corner','L')},
+  FIVE=[Q.TOP,Q.LW,Q.RW,Q.LC,Q.RC],HO=[10.5,28.6],HO2=[13,26.6],SD_BACK=[0.462,0.887];
+  /* 2 passes out of the drive, then the offense re-spaces in order (1 vacates the wing, 5 fills it, 2 clears to the corner 5 left), then resets. */
+  const PO=(to,note,defs)=>[
+  {dur:1.1,note,pass:[2,to],...(defs?{defs}:{})},
+  {dur:2.0,note:'Re-space in order, so nobody runs into the same spot: 1 slides from the wing up to the slot first, 5 lifts out of the corner into the wing 1 just left, and 2 clears low along the baseline into the corner 5 vacated. Everyone ends outside the arc.',
+   moves:[{p:1,t:'cut',path:perim(Q.RW,Q.RS)},{p:5,t:'cut',delay:.25,path:perim(Q.RC,Q.RW)},{p:2,t:'cut',delay:.3,path:[[4.5,9.5],[10,5.2],[16,3.4],Q.RC]}],defs:{2:null}},
+  {reset:true,spots:FIVE,note:RESET_NOTE}];
+  p.start=S;p.phases=[
+  {dur:1.6,note:'1 dribbles toward 2 on the right wing. 2 waits a beat, then steps up to meet 1, timing it so they arrive together. 3, 4 and 5 hold their spots outside the arc.',moves:[{p:1,t:'dribble',path:[[5.4,30.4],HO]},{p:2,t:'cut',delay:.25,path:[[17.6,21.6],HO2]}] /* lateral entry keeps depth: 1 stays well above the arc (25.6 ft from the rim) */},
+  {dur:2.2,note:'Handoff: 1 stops, becomes a stationary screener and hands the ball to 2, who wraps tightly around 1 and attacks the middle toward the free-throw line. 1 holds the screen until 2 is clear, then releases and refills the right wing along the arc.',handoff:[1,2],moves:[{p:2,t:'dribble',path:[[12.8,29.8],[10.6,31.1],[8,29.8],[5,25.4],[3,20.5],[1.5,16.5]]},{p:1,t:'cut',delay:.55,path:perim(HO,Q.RW)}]}];
+  p.decision=
+{type:'defense',prompt:'Defense — How does the defense react to 2\'s drive?',note:'Pick the defensive reaction. It plays out first, then you make the offensive read.',options:[
+   {label:'X2 trails 2',desc:'X2 gets caught on 1\'s screen and chases from behind.',phases:[
+    {dur:1.0,note:'X2 gets caught on 1\'s screen and trails behind 2. Nobody is in front of 2.',moves:[{p:2,t:'dribble',path:[[1.4,14.5]]}],defs:{2:[3.6,18.5]}}],
+    decision:{who:2,prompt:'Player 2 — X2 is trailing. What\'s the read?',options:[
+     {label:'Attack the rim',desc:'Keep going downhill and finish before X2 recovers.',phases:[
+      {dur:1.0,note:'2 keeps attacking downhill. X2 is still behind, so the lane is open.',moves:[{p:2,t:'dribble',path:[[1,9.5]]}],defs:{2:[2.6,13]}},
+      {dur:1.1,note:'2 finishes at the rim before X2 can recover.',shot:true}]},
+     {label:'Pull-up jumper',desc:'Stop on balance for a short pull-up before X2 catches up.',phases:[
+      {dur:1.2,note:'2 stops on two feet for a short pull-up in the lane. X2 is behind and can\'t contest.',shot:true}]}]}},
+   {label:'X4 helps on the drive',desc:'X4 leaves 4 in the corner to stop 2.',phases:[
+    {dur:1.0,note:'X4 leaves 4 and steps into the lane to stop the drive. 4 is now open in the weak-side corner.',moves:[{p:2,t:'dribble',path:[[1.4,14.5]]}],defs:{4:[-4.5,10]}}],
+    decision:{who:2,prompt:'Player 2 — X4 helped. Where does the ball go?',options:[
+     {label:'Kick out to 4',desc:'Hit the open corner. X4 has a long closeout.',phases:PO(4,'2 kicks out to 4 in the weak-side corner. X4 has a long closeout, so 4 is ready to shoot or attack.',{4:[-17.5,5.5]})},
+     {label:'Finish over the help',desc:'Keep attacking into X4.',phases:[
+      {dur:.9,note:'2 keeps attacking into X4. This is a tough, contested shot: the open player was 4 in the corner.',moves:[{p:2,t:'dribble',path:[[1,10.5]]}]},
+      {dur:1.1,note:'Contested finish over the help defender.',shot:true}]}]}},
+   {label:'X2 recovers',desc:'X2 gets back in front, and X4 stays home.',phases:[
+    {dur:1.1,note:'X2 fights over 1\'s screen and recovers in front of 2. X4 stays home on 4. No finish and no kick-out: 2 keeps the dribble alive while the weak side goes to work.',moves:[],defs:{2:[1.4,12.8]}}],
+    decision:{who:3,prompt:'Player 3 — Weak-side action',options:[
+     {label:'Lift',desc:'3 lifts along the arc behind the drive for a pitch-back.',phases:[
+      {dur:1.6,note:'3 lifts from the weak-side wing toward the top along the arc, not through the free-throw area. 3 stays deep behind 2 and out of the driving lane, for a clear pitch-back. 1, 4 and 5 hold: holding your spot keeps the floor spaced.',moves:[{p:3,t:'cut',path:perim(Q.LW,[-8.5,25.6]) /* relational: 3 lifts deep behind the drive for the pitch-back (authored, not a registry spot) */}]}],
+      decision:{who:2,prompt:'Player 2 — Hit 3 on the lift or look to 4?',options:[
+       {label:'Pass to 3',desc:'Pitch back to 3 on the lift.',phases:PO(3,'2 pitches back to 3 on the lift. 3 catches at the top, ready to shoot or swing it.',{2:null})},
+       {label:'Look to 4',desc:'2 reads 4 on the weak side.',phases:[],
+        decision:{type:'defense',prompt:'Defense — Where is X4 playing 4?',options:[
+         {label:'X4 sinks to help side',desc:'X4 drops toward the lane to help on 2.',phases:[
+          {dur:1.1,note:'X4 sinks into help side, closer to the lane than to 4, to stop 2\'s drive. The passing line from 2 to 4 is open.',moves:[],defs:{4:[-9,8.5]}}],
+          decision:{who:4,prompt:'Player 4 — Lift or stay?',note:'This depends on whether your defender is in the line of the pass from 2 or not. You must make yourself available.',options:[
+           {label:'Lift',desc:'Lift up the sideline into the wing 3 left.',phases:[
+            {dur:1.4,note:'4 lifts up the sideline into the wing 3 vacated, away from X4. The farther X4 has to close out, the more open 4 is.',moves:[{p:4,t:'cut',path:perim(Q.LC,Q.LW)}]},
+            ...PO(4,'2 hits 4 on the lift. X4 has a long closeout from the lane.',{4:[-15.7,15.2],2:null})]},
+           {label:'Maintain Spacing',desc:'Hold the corner for the kick-out.',phases:[
+            {dur:1.1,note:'4 holds the corner: spaced, and in a clear passing line for a kick-out. Holding your spot is a real job here.',moves:[]},
+            {reset:true,spots:FIVE,note:RESET_NOTE}]}]}},
+         {label:'X4 stays home, below 4',desc:'X4 stays with 4 but sits lower, on the baseline side.',phases:[
+          {dur:1.1,note:'X4 stays home on 4, in line with the pass, but sits lower than 4 on the baseline side. Nobody is between 4 and the wing.',moves:[],defs:{4:[-19.8,1]}}],
+          decision:{who:4,prompt:'Player 4 — X4 is lower than you',note:'If X4 is lower than you, lift to the wing.',options:[
+           {label:'Lift to the wing',desc:'Lift up the sideline. X4 trails underneath.',phases:[
+            {dur:1.4,note:'4 lifts up the sideline into the wing 3 vacated, staying outside the arc. X4 started low, so X4 trails underneath and can\'t deny the catch.',moves:[{p:4,t:'cut',path:perim(Q.LC,Q.LW)}],defs:{4:[-17.5,15]}},
+            ...PO(4,'2 hits 4 on the wing, above X4.',{4:[-17.5,16.5],2:null})]}]}},
+         {label:'X4 overplays on top',desc:'X4 sits above 4 to deny the lift.',phases:[
+          {dur:1.1,note:'X4 overplays on top of 4, sitting above 4 on the wing side to take away the lift. The baseline behind X4 is open.',moves:[],defs:{4:[-19.6,6.6]}}],
+          decision:{who:4,prompt:'Player 4 — X4 is overplaying on top',note:'If X4 is overplaying on top, go back door.',options:[
+           {label:'V-cut, then back door',desc:'Sell the lift, plant, and cut behind X4 to the rim.',phases:[
+            {dur:.9,note:'V-cut: 4 takes a hard step up the sideline to sell the lift. X4 jumps higher to deny it.',moves:[{p:4,t:'cut',path:[[-21.5,7]]}],defs:{4:[-19.3,10]}},
+            {dur:1.5,note:'4 plants on the outside foot and changes direction, cutting back door along the baseline behind X4. 2 delivers the pass as 4 turns the corner to the rim.',pass:[2,4],moves:[{p:4,t:'cut',path:[[-20,4.2],[-14,2.8],[-7.5,3],[-2.6,4.8]]}],defs:{4:[-13,8]}},
+            {dur:1.4,note:'4 finishes at the rim. Behind the play, 2 clears out of the lane to the right corner as 5 lifts to the wing and 1 slides up to the slot.',shot:true,moves:[{p:1,t:'cut',path:perim(Q.RW,Q.RS)},{p:5,t:'cut',delay:.15,path:perim(Q.RC,Q.RW)},{p:2,t:'cut',delay:.2,path:[[4.5,9.5],[10,5.2],[16,3.4],[21.5,3]]}],defs:{2:null}}]}]}}]}}]}},
+     {label:'Screen down',desc:'3 sets a down screen for 4. 4 uses it tight and lifts to the wing.',phases:[
+      {dur:1.4,note:'3 sprints down toward 4 and gets to the screening spot: just above X4, on the line X4 needs to take to follow 4.',moves:[{p:3,t:'screen',path:[[-18.6,7]],back:SD_BACK}] /* direct approach; orientation authored, not taken from the approach */},
+      {dur:.8,note:'3 is set: feet wide, stationary, angled so X4 can\'t go over the top. 4 waits for the screen and sets up X4 with a step toward the baseline.',moves:[{p:4,t:'cut',path:[[-20.6,1.7]]}]},
+      {dur:1.7,note:'4 comes off the screen tight, shoulder to shoulder with 3, and lifts to the wing outside the arc. X4 is caught behind the screen. Only after 4 clears does 3 release and fill the corner 4 left.',moves:[{p:4,t:'cut',path:[[-21.1,5],[-21.2,9.5],[-20.6,14],Q.LW]},{p:3,t:'cut',delay:.55,path:[[-20,5],[-21.5,3]]}],defs:{4:[-17.2,9.5]}}],
+      decision:{who:2,prompt:'Player 2 — 4 is coming off the screen. Hit 4?',options:[
+       {label:'Pass to 4 on the wing',desc:'Hit 4 while X4 trails the screen.',phases:PO(4,'2 hits 4 on the wing while X4 is still trailing the screen.',{4:[-17.5,15.5],2:null})},
+       {label:'Keep it and reset',desc:'No pass. The offense re-balances and keeps the ball.',phases:[{reset:true,spots:FIVE,note:RESET_NOTE}]}]}}]}}]};
+})();
+
 
 /* ---------- drawing ---------- */
 /* Shared visual system: every court (playbook, Offensive Reads, play creator, fullscreen, exports) draws with these. */

@@ -4,6 +4,34 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Movement and screening principles; Phase 3A: Dribble Handoff migrated (coach review)
+
+**Standards (coach principles recorded)**
+- Development Standard §4: offensive initiation provides sufficient depth above the arc; a lateral dribble entry keeps that depth while creating separation and an effective passing angle. The screens bullet now points to the screening standard.
+- Basketball Curriculum Standard §10:
+  - screening approaches are direct and purposeful;
+  - orientation is independent of the approach;
+  - a down screen's angle challenges both over and under recovery routes ("back toward the ball" is a general cue, not absolute);
+  - a provisional 25–30 degree screen angle to the baseline for the representative weak-side down screen, pending further coach review.
+- Development Standard §15: contextual screening-angle generation recorded as a future GDE requirement.
+
+**Dribble Handoff (`pg-02`)**
+- Start: `AOTG_COURT.align('five-out')`, replacing the legacy Entry 02 spots (top 0, 27.5; wings ±17.5, 17.5).
+- Dribble entry with depth: 1 dribbles from the top (0, 31) toward the right slot area and meets 2 at (10.5, 28.6), 25.6 ft from the rim. Before, 1 sank to (9.3, 24.2), 20.6 ft, almost on the arc. 2 steps up from the registry wing to (13, 26.6), about 3 ft from 1, then wraps tightly over the top of 1 and attacks the middle. The drive ends where it did before (1.5, 16.5), so every branch keeps its reads. The handoff phase is 2.2 s (was 2.0) for the longer drive.
+- Relocations: 1's refill, the slot slide, 5's lift, 4's lifts and the reset use registry spots (right slot, wings, corners; the reset re-balances to the registry five-out via `spots`). The 3 lift to (-8.5, 25.6) stays an authored relational destination: deep behind the drive for the pitch-back.
+- Down screen: direct approach (3 goes straight to the screening spot); orientation authored with `back`, at 27.5 degrees to the baseline (within the provisional reference). 4 comes off tight to the registry wing.
+- Defenders: still placed live by the man-to-man engine. The authored overrides near the lane are unchanged; the wing closeout and trailing spots for 4 are re-placed for the registry wing (same share of the closeout line, same offsets).
+- Code: pg-02's start, phases and decisions are filled after the registry (block "Phase 3A: Dribble Handoff"). The global `passOut` helper, used only by pg-02, moved into that block. The registry's `scenarios` gains `dho`.
+
+**Dependencies and follow-ups**
+- `OA_START` (combined entry) still uses the legacy five-out until every entry has been reviewed.
+- The Help Defender Reads down screen is at 35 degrees; noted for Phase 3C.
+
+**Validation**
+- `__pbCheck` on `pg-02` (11 outcomes) and `oa-1`: no flags.
+- Every outcome rendered from start to finish with defense; the handoff and down-screen moments enlarged.
+- Real-page playback to the first decision; no console errors.
+
 ## 2026-12-20 — Phase 3A: Wing Entry & Cut Through approved
 
 - The coach approved the registry-based Wing Entry & Cut Through (a05c309). The remaining Offensive Activation entries and `OA_START` are not yet migrated.

@@ -97,11 +97,15 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
 ## 4. Movement and spacing standards
 
 - **Perimeter relocations** (lifts, fills, drifts): use `perim(from,to)` or `bez(…)` along the arc, never through the three-point area.
+- **Initiation and dribble entries (recorded 2026-12-20, coach):**
+  - Offensive initiation provides sufficient depth above the arc (the registry's top, slot and their high variations are the references).
+  - A lateral dribble entry keeps that depth while it creates separation and an effective passing angle; it does not sink toward the arc as it moves sideways.
 - **Interior cuts** need a purpose. Use explicit waypoints, and add `sharp:true` for plant-and-go cuts.
 - **Screens:**
   - The screener's move is `t:'screen'`, stationary and legal.
   - The user goes later: in a following phase, or with a `delay`.
   - The screener re-spaces after the screen.
+  - Screening approach, orientation and angle: `BASKETBALL-CURRICULUM-STANDARD.md` §10.
 - **Off-ball defensive positions:** author them from the Dynamic Defensive Positioning Standard (`BASKETBALL-CURRICULUM-STANDARD.md` §14). Phase 1 helper (2026-12-18): `defPlace({ball,man,basket?,help?,depth?,penetration?,allowPaint?,override?})` returns `{p,kind,help,depth,passes,notes}`; `defPos(...)` returns just `[x,y]`; `defTeam(off,holder,opts)` places five and keeps defenders 3.4 ft apart. These come from the versioned engine module `AOTGPositioning(court)`, between the "AOTG POSITIONING ENGINE — BEGIN/END" markers. AOTG uses its instance `AOTG_POS`, whose `VERSION`, `HELP`, `DEPTH`, `POST` and other values carry the defaults. Calibrate in the standalone Positioning Lab (a development file outside the repo; see the engine workflow below), never in AOTG. Auto help gives a post player's defender a tight default (`DEF_POST`: 15%, 1.2 ft). Treat the result as a starting point: review it, and override where the scenario needs it. Place each defender by help distance along the ball-to-assignment line plus help depth beneath it; the percentages are adjustable defaults. Re-evaluate as the ball moves, and do not collapse defenders before penetration.
 - **Engine development workflow (recorded 2026-12-18).** The positioning engine is developed and calibrated in the standalone **Positioning Lab.html**: a single offline file kept outside the repository and never published to GitHub Pages. AOTG carries no development lab, harness or experimental route.
   - The engine is one self-contained module (`AOTGPositioning`, BEGIN/END markers, a `VERSION` string). Its text is identical in the lab and in `index.html`. It has no DOM, no drawing and no globals; court geometry is passed in.
@@ -409,6 +413,8 @@ Creating advantages is the foundational basketball language of Court IQ, matchin
 - screening and passing relationships;
 - decision points;
 - scenario and animation data.
+
+**Future GDE requirement: contextual screening angles (recorded 2026-12-20).** The engine must generate a screen's angle and orientation from the situation (the defender's position and likely recovery routes, the user's intended direction, the ball's location), not from fixed values. Until then, angles are authored by hand to `BASKETBALL-CURRICULUM-STANDARD.md` §10.
 
 Keep basketball logic and visualization separate where practical: positions, paths and relationships live in data and helpers; renderers only draw them. Coach-approved scenarios (Help Defender Reads, the Penetration lessons, the Foundations frames, the 7th West actions) stay available as future GDE reference and validation cases. Do not alter them to suit an engine.
 
