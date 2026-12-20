@@ -4,6 +4,29 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: Team Development pilot (coach review)
+
+A content and presentation update to the 7th West page only; separate from the court registry migration.
+
+- **Opening principles:** Space the Floor / Move the Ball / Move with Purpose, with the coach's descriptions. "Read the Defense" is replaced by "Move the Ball".
+- **New section, Playing Without the Ball** (between Understand the Game and Take It to the Court; off-white with a top rule, like Understand the Game):
+  - the coach's opening copy and four principles in a simple grid, with no cards;
+  - the primary coaching question with the 5 px accent rule;
+  - one comparison, "Penetration alone" and "Penetration with weak-side action".
+- **The comparison uses no new basketball data.** Both frames are the approved Help Defender Reads read "Sinking into help: middle drive": the same alignment, drive and defense that Purposeful Movement used.
+  - The second frame adds that lesson's shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`) and 4's cut off it (`LAB_SD_CUT`) as dashed potential paths. The captions name the competing responsibilities for X3 and X4.
+  - `nbOffBallDraw` reads the frame from the original lesson by pinning `LAB_X` only while reading, then restoring it (checked after visiting the V2 lesson).
+  - The registry, the shared geometry and the animations are unchanged.
+- **Take It to the Court:** the same animations, controls, layout and two groups. The note now reads "Develop and apply these principles in practice", and the group lines describe building and applying the principles.
+- **Coaching Resources:** Help Defender Reads moved after Take It to the Court, under the heading Coaching Resources. Its card and link are unchanged.
+- **New copy for coach approval:** the comparison captions and source line, the Take It to the Court note and group lines, and the Coaching Resources heading.
+- **Validated:**
+  - the section order and principles on the page;
+  - both comparison figures at 1440 and 390 px;
+  - the figures after a visit to Help Defender Reads V2, and the V2 lesson reopening afterwards;
+  - a Take It to the Court card playing;
+  - no console errors.
+
 ## 2026-12-20 — Phase 3A approved
 
 - The coach approved Dribble Handoff, High Entry, Snap (with its 4-on-4 Live and 3-on-0 drill consumers), the combined entry's registry five-out start, and the reworded High Entry, Snap and setup notes. Phase 3A (Offensive Activation) is complete. Next in the registry migration: Phase 3C (Help Defender Reads, including its down-screen angle review) and Phase 4.

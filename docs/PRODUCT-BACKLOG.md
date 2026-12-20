@@ -216,6 +216,16 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
 5. **Phase 5, dynamic positioning engine** (groundwork for the Game Dynamics Engine below): let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
 
+## Noblesville 7th West: Team Development pilot (2026-12-20, coach review)
+
+- **Done for review:**
+  - the new opening principles (Space the Floor, Move the Ball, Move with Purpose);
+  - the Playing Without the Ball section: four principles, the primary coaching question and one comparison drawn from the approved Help Defender Reads read;
+  - Take It to the Court reframed as developing and applying the principles;
+  - Help Defender Reads moved after it under Coaching Resources.
+- **Phase 4, retained:** the larger Team Development architecture improvements (connecting the page's principles, lessons and practice activities more deeply; no new Motion category until a brief).
+- **Phase 3C dependency:** the comparison draws Help Defender Reads' shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`, currently 35 degrees) and 4's cut (`LAB_SD_CUT`). It follows automatically when Phase 3C reviews that screen angle.
+
 ## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)
 
 - A future engine that reasons about court geometry, positions, player relationships, movement, timing, screening, passing, defensive states and decision points. Requirements and readiness rules: Development Standard §15.
