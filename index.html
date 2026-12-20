@@ -3784,7 +3784,7 @@ const OA_REF=(()=>{const C=AOTG_COURT,q=C.pos,o={TOP:q('top'),HS:q('high-slot','
   {note:'No return pass: 1 clears through the lane to the left corner as 4 lifts to the left wing. Balanced five-out, ready for the next action.',
    moves:[{p:1,t:'cut',path:[[-5,4.6],C.pos('short-corner','L'),LCs]},{p:4,t:'cut',path:perim(S[4],LWs)}]}];
 })();
-/* ---------- Phase 3A: Dribble Handoff (pg-02) reads the registry (2026-12-20, coach review) ----------
+/* ---------- Phase 3A: Dribble Handoff (pg-02) reads the registry (approved by the coach 2026-12-20) ----------
    Start: the five-out template. Lateral dribble entry with depth (Development Standard §4): 1 dribbles from the top toward the
    right slot area and stays about 25.6 ft from the rim; 2 steps up from the registry wing to meet 1, about 3 ft away, then wraps
    tightly over the top of 1 and attacks the middle. The drive finishes where it did before, so every branch keeps its reads.
@@ -3860,7 +3860,7 @@ const OA_REF=(()=>{const C=AOTG_COURT,q=C.pos,o={TOP:q('top'),HS:q('high-slot','
        {label:'Pass to 4 on the wing',desc:'Hit 4 while X4 trails the screen.',phases:PO(4,'2 hits 4 on the wing while X4 is still trailing the screen.',{4:[-17.5,15.5],2:null})},
        {label:'Keep it and reset',desc:'No pass. The offense re-balances and keeps the ball.',phases:[{reset:true,spots:FIVE,note:RESET_NOTE}]}]}}]}}]};
 })();
-/* ---------- Phase 3A: High Entry (pg-03) reads the registry (2026-12-20, coach review) ----------
+/* ---------- Phase 3A: High Entry (pg-03) reads the registry (approved by the coach 2026-12-20) ----------
    Start: OA_REF.high. 1 dribbles from the high slot toward the high wide slot (lateral entry with depth) as 5 lifts to the top; the dribble is
    timed to arrive as 5 does, and the entry pass goes from the high wide slot to the top. Both down screens use OA_REF (direct approach,
    authored orientation); the cutters step down to set up their defenders first; the handoffs use OA_REF.hoL / hoR. The approved sequence
@@ -3881,7 +3881,7 @@ const OA_REF=(()=>{const C=AOTG_COURT,q=C.pos,o={TOP:q('top'),HS:q('high-slot','
     {note:'Handoff: 5 hands the ball to 4, who wraps tightly around 5 and attacks the middle. 5 rolls to the rim. Once 4 is dribbling, 3 lifts back to the left wing. As 4 drives, 2 comes off 1\'s down screen to the right wing, outside the 3-point line, ready for the kick-out. 1 fills the right corner behind 2.',handoff:[5,4],moves:[{p:4,t:'dribble',path:[[-9.4,32],[-6.8,31.6],[-4.4,28.6],[-2.4,24.4],[-1,20]]},{p:5,t:'cut',delay:.4,path:[[-6.6,22.6],[-3,9]]},{p:3,t:'cut',delay:.4,path:[[-20.4,13],R.LW]},{p:2,t:'cut',delay:.3,path:[[21.2,13],R.RW]},{p:1,t:'cut',delay:.65,path:[R.RC]}]},
     {note:'Kick-out: 4 draws the defense on the drive and kicks it out to 2 on the right wing.',pass:[4,2]}]}]};
 })();
-/* ---------- Phase 3A: combined entry (oa-1) starts from the registry five-out (2026-12-20, coach review) ----------
+/* ---------- Phase 3A: combined entry (oa-1) starts from the registry five-out (approved by the coach 2026-12-20) ----------
    Resolves the legacy OA_START (FIVE_OUT) dependency. Wing Entry and Dribble Handoff start from exactly this alignment, so they play as they
    do on their own. High Entry needs its own alignment: the setup moves 5 from the right corner to the left block, 2 down to the right low
    wing and 1 up to the high slot, so High Entry then plays from OA_REF.high exactly as it does on its own. */
@@ -6637,7 +6637,7 @@ xdDef('xa15',{build:()=>({c:compile(A5_DHO)}),focus:()=>3,opt:d=>({def:false,ext
    demonstration (Offensive Activation), the 3-on-0 action (5, 3 and 4, as in Actions & Live Play) and 4-on-4 Live (adds 1, the entry passer).
    Phase notes: n1 / n2 are added only when 1 / 2 are on the floor. */
 const SN_ID='aotg_snap';
-/* Phase 3A (2026-12-20, coach review): Snap reads OA_REF, like High Entry: the same registry alignment, 1's lateral entry from the high slot toward the
+/* Phase 3A (approved by the coach 2026-12-20): Snap reads OA_REF, like High Entry: the same registry alignment, 1's lateral entry from the high slot toward the
    high wide slot, 5's lift to the top, the shared weak-side down screen (direct approach, authored orientation) and the shared handoff spots.
    Consumers: SNAP_FULL (Offensive Activation), SNAP_4 (4-on-4 Live) and SNAP (the 3-on-0 drill), which all follow automatically. */
 const SNAP_SRC={start:OA_REF.high,

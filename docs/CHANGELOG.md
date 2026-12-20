@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 3A approved
+
+- The coach approved Dribble Handoff, High Entry, Snap (with its 4-on-4 Live and 3-on-0 drill consumers), the combined entry's registry five-out start, and the reworded High Entry, Snap and setup notes. Phase 3A (Offensive Activation) is complete. Next in the registry migration: Phase 3C (Help Defender Reads, including its down-screen angle review) and Phase 4.
+
 ## 2026-12-20 — Phase 3A: High Entry and Snap migrated; combined entry starts from the registry (coach review)
 
 **Shared references (`OA_REF`, new, right after the registry)**
