@@ -4,6 +4,33 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 2: Foundations migrated to the court registry (for coach review)
+
+- **Single source:** a new `FPOS` (top, slots, wings, corners) is read from `AOTG_COURT`. Foundations no longer uses the legacy `TOP`/`RS`/`LS`/`RW`/`LW` constants, which stay untouched for Offensive Activation and Basketball IQ (Phase 3).
+- **Foundations updated (28 diagrams):**
+  - Floor Spacing: Varied Depth.
+  - Gap Creation & Recognition: all ten diagrams. Its own slot and top definitions (10, 32.5 and 0, 32.5) are retired, and the copy now says "well beyond the three-point line" instead of "about halfway to half court".
+  - Push/Pull: Read the Defender (1 starts at the registry left slot; 2's lift now ends with arc clearance at 14.4, 26).
+  - Defensive Objective and Defensive Positioning: the five-around-the-arc sets.
+  - Containment: all four, from the registry slot.
+  - Defensive Rotations: all three.
+  - Defensive Pressure: both.
+  - Finishing the Possession: both.
+  - The unused Push scene is also migrated.
+- **Defenders re-placed relationally, not left behind:** an on-ball defender keeps the same offset toward the basket from the moved player. An off-ball defender keeps the same help share along assignment-to-ball and the same depth off that line. Help, gap and denial relationships are preserved, with no new universal rule. Drive paths, defender movement lines, ghosts, the ball in flight and the drive-gap shading follow the new spots. Two labels were nudged clear of defenders ("Helps", "Easier Path").
+- **Shared scenarios:** the Help Defender Reads alignment in Push/Pull, Perception & Awareness, Help & Recovery and Defensive Recognition now references `R3`/`R3_PULL` instead of holding copies. No spot changed (verified to the decimal).
+- **Intentional exceptions preserved:**
+  - Congested Spacing and Limited Depth.
+  - Unnecessary drift.
+  - Timing's too-early and too-late frames.
+  - Attached to the Assignment, Situation B (vulnerable defense), Pressure Without Support and Follow the Ball.
+  - The approved Pressure wings (±20, 19.6).
+- **Unchanged, and dependencies for Phase 3:** the Help Defender Reads frames (R3 alignment; the left corner at -20.9, 4.4 sits only 1.1 ft beyond the arc; the nail at 0, 19.6), the Baseline frame (LBX), Middle and Baseline Penetration lesson frames, and Floor Spacing's Improved Spacing and Dynamic Spacing (R3).
+- **Validated:**
+  - A before/after audit of every scene: exactly the 28 intended scenes changed and 16 were identical.
+  - Every changed diagram was reviewed visually, with no console errors.
+  - No Offensive Activation, Basketball IQ, Drill Library, 7th West or engine code changed.
+
 ## 2026-12-20 — Court registry: high wide slot added
 
 - **New variation in `AOTG_COURT`:** high wide slot, at (14, 35) and (-14, 35). It is wider than the high slot at the same depth toward half court.
