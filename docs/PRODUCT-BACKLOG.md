@@ -217,6 +217,10 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 
 - **Approach and Overview** are temporarily hidden from the public site with `PAGE_OFF` in `index.html`. All content and code are kept. Restore either by removing it from the set (and resetting `HOME_ROUTE` if Approach becomes the landing page again).
 
+## Foundations section tones (pilot 2026-12-20)
+
+- **Floor Spacing pilot** with reusable `.fTone-sand`, `.fTone-char` and `.fTone-verm` section treatments, awaiting visual review. After approval, apply them to the other Foundations, keeping charcoal and vermilion selective.
+
 ## Next
 - **Initial Practice Analytics** (Phase 1): built and approved 2026-12-16. Time follows each activity's one primary category; secondary tags never add minutes.
 - **Curriculum (Phase 2; the main effort after analytics, and after coach approval of the baseline):**

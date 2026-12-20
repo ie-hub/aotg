@@ -4,6 +4,22 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Floor Spacing visual design pilot (for review)
+
+- **Reusable section tones** (CSS block "FOUNDATIONS SECTION TONES"; applied only to Floor Spacing so far):
+  - `.fTone-sand` (#E2DCCF, the 7th West Take It to the Court sand) for supporting concepts, comparisons and court positioning references.
+  - `.fTone-char` (#111111 with off-white text) for selective emphasis on diagram-focused content.
+  - `.fTone-verm` (deep vermilion #C53D25 with off-white text, chosen for legible contrast) for primary coaching questions and significant teaching statements.
+  - Off-white stays the default for primary instruction. `fdn2Render`'s `sec()` takes an optional tone.
+- **Floor Spacing rhythm:**
+  - Off-white: title, opening statement, Purpose, Elements, Playing Without the Ball, See It in Action.
+  - Sand: Court Positioning & Terminology, Distance vs. Effective Spacing, Teach & Reinforce.
+  - Charcoal: Static vs. Dynamic Spacing (the court diagrams sit on it as #252525 panels).
+  - Vermilion: the Primary Coaching Question.
+- **Design rules followed:** backgrounds are section-wide and bleed to the column's gutters (clamped 14–32 px), so text alignment is unchanged. Square corners, no enclosing borders, shadows or boxed cards. The section divider line is dropped next to a toned section. The existing accent borders are kept (3 px; off-white on the vermilion band).
+- **Unchanged:** content, diagrams, positioning data and behavior. Other Foundations are untouched.
+- **Validated:** checked at 1440 px and 390 px, with no console errors.
+
 ## 2026-12-20 — Approach and Overview temporarily hidden
 
 - **Flag:** `PAGE_OFF` (beside the router, like `FDN_OFF` and `LAB_OFF`) hides Approach (`philosophy`) and Overview (`overview`).
