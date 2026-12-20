@@ -7,4 +7,6 @@
 - `archive/`: historical applications (original app, Integrated V1–V4), reports, screenshots and build layers. Read-only.
 - `backups/`: dated recovery checkpoints.
 
+`CLAUDE.md` holds the standing development instructions, loaded at the start of every Claude Code session. It points to the governing documents below.
+
 Do not create new standalone application versions. Change `index.html` directly and record the change in `docs/CHANGELOG.md`.

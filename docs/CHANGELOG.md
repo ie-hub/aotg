@@ -4,6 +4,19 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Development governance: CLAUDE.md and GDE readiness
+
+- **New `CLAUDE.md`** (project root, loaded at the start of every Claude Code session in this folder):
+  - a table of the authoritative sources to consult before any change (registry, geometry and templates, movement, defensive positioning, acceptance, scenario data, design, architecture, roadmap, GDE, workflow, status);
+  - the standing rules in short form;
+  - the project constraints.
+  It references the documents rather than repeating them, and contains nothing personal (the repository is public).
+- **Development Standard §11:** new Before implementing, Basketball validation, Completion report and Documentation maintenance rules. The Screenshots rule is clarified: delivering screenshots stays optional, but inspecting rendered diagrams and playback is required when they are affected. The Version control line now records the `live` branch publishing exception.
+- **Development Standard §15 (new):** the single source of truth rules, the GDE readiness requirements, and "not authorized until explicitly approved".
+- **Product Backlog:** a GDE entry (future direction, not authorized); the registry migration's Phase 5 is linked to it.
+- **README:** points to `CLAUDE.md`.
+- No application code changed.
+
 ## 2026-12-20 — Floor Spacing visual design pilot (for review)
 
 - **Reusable section tones** (CSS block "FOUNDATIONS SECTION TONES"; applied only to Floor Spacing so far):

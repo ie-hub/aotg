@@ -211,7 +211,12 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 2. **Phase 2, Foundations: done 2026-12-20, awaiting coach review.** Foundations reads `FPOS` from the registry; defenders re-placed relationally; Help Defender Reads frames referenced, not copied. Originally: review each Foundations figure's spots against the registry. Move the ones that should match and record the intentional offsets.
 3. **Phase 3, Offensive Activation and Basketball IQ** (carried from Phase 2: the Help Defender Reads R3 alignment, whose left corner at -20.9, 4.4 is only 1.1 ft beyond the arc, and NAIL; these also feed Foundations frames, which will follow automatically) (also: where appropriate, apply the high wide slot, e.g. in Snap and High Entry 1 dribbles from the high slot toward the high wide slot as 5 lifts to the top, keeping depth and opening the entry passing angle): review the R3 alignment, NAIL (0, 19.6 against the registry nail at 0, 19) and the lesson starting spots.
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
-5. **Phase 5, dynamic positioning engine:** let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
+5. **Phase 5, dynamic positioning engine** (groundwork for the Game Dynamics Engine below): let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
+
+## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)
+
+- A future engine that reasons about court geometry, positions, player relationships, movement, timing, screening, passing, defensive states and decision points. Requirements and readiness rules: Development Standard §15.
+- **Not to be built or integrated until it is explicitly authorized.** Until then, development keeps the data reusable, and coach-approved scenarios stay intact as reference and validation cases.
 
 ## Hidden pages (recorded 2026-12-20)
 

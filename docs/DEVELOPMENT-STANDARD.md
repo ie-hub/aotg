@@ -26,7 +26,7 @@ Basketball detail: `BASKETBALL-CURRICULUM-STANDARD.md` §1.
 - **A. Curriculum development (primary):** new concepts, lessons and authored demonstrations. Approved lessons are kept unless a correction is identified.
 - **B. Maintenance and corrections:** narrowly scoped fixes to identified basketball, instructional or functional problems, with no unrelated improvements.
 - **C. Experimental development:** unapproved interactions and interface ideas go on a local Git branch (`experiment/<name>`) or in a temporary experimental lesson, never in an approved lesson. They merge into `main` only after coach approval. Failed experiments are discarded or archived.
-- **Version control:** local Git only, with no remote. `main` holds the stable baseline, and each completed change is its own commit. Recovery backups in `backups/` stay on disk and are not committed.
+- **Version control:** local Git, with one exception: the `live` branch is published to the public `ie-hub/aotg` repository for GitHub Pages (coach decision, recorded 2026-12-18). Never push other branches or tags. `main` holds the stable baseline, and each completed change is its own commit. Recovery backups in `backups/` stay on disk and are not committed.
 
 ## 1. Where things live
 
@@ -209,7 +209,14 @@ Never show favorable conditions or the outcome before the player chooses and wat
 
 ## 11. Project workflow
 
-These procedures govern every future change.
+These procedures govern every future change. The project `CLAUDE.md` points here and is loaded at the start of every Claude Code session.
+
+**Before implementing (governance, recorded 2026-12-20)**
+- Review the governing standards that apply (the table in `CLAUDE.md` lists them).
+- Identify the existing shared data and utilities involved: the court registry, alignment templates, scenario constants, movement helpers and the positioning engine (§4, §15).
+- Determine the affected dependencies: every consumer of a shared definition you will touch.
+- Name the approved basketball behavior the change must preserve (`docs/REGRESSION-CHECKS.md`).
+- If the request conflicts with an established standard, say so before implementing. Do not silently override the standard, and do not add a local workaround.
 
 **Every change**
 - Modify `index.html` directly. Do not create another complete application file (no V5, no "-new" copies).
@@ -226,7 +233,7 @@ These procedures govern every future change.
 **Validation scope and efficiency**
 - **Proportional.** Validation matches the actual change. A small, contained change gets a small, focused check.
 - **No fixed matrix.** Fixed viewport and theme testing is not mandatory for routine updates. Test another size or theme only when the change targets it or a problem calls for it.
-- **Screenshots** are not mandatory unless specifically requested, or needed to show a visual issue.
+- **Screenshots** do not have to be delivered unless requested or needed to show an issue. When a change affects court diagrams or animation, rendering them and looking at the result is still required (see Basketball validation below).
 - **Commentary and documentation changes** do not need browser testing by default.
 - **Animation and decision changes** need targeted verification of the affected behaviour.
 - **Basketball animations.** When an update affects an animation, validate that animation for movement, spacing, timing and instructional accuracy.
@@ -235,6 +242,26 @@ These procedures govern every future change.
 - **Never trade quality for speed.** Do not sacrifice basketball accuracy or instructional quality to move faster. Cut unnecessary software work, redundant validation and premature features instead.
 - **Reuse.** Reuse existing implementations wherever practical, rather than building new layout systems, components or wrappers.
 - **One pass.** Complete one implementation pass, perform targeted validation, report limitations and anything untested, then stop for review.
+
+**Basketball validation (recorded 2026-12-20)**
+- Validate the affected basketball behavior, not merely the absence of code errors.
+- Inspect the rendered diagrams and the animation playback the change affects.
+- Check positioning, spacing, timing, movement paths, screening angles and defensive relationships.
+- When shared data changed, check consistency across all of its affected consumers (a before/after comparison of the scene data is a good way to prove what changed and what did not).
+- Name intentional exceptions and anything left unverified. Never claim visual validation when only source code was read.
+
+**Completion report**
+For each development task, confirm concisely:
+- the governing standards consulted;
+- the shared definitions reused or updated;
+- intentional exceptions;
+- the validation performed, and what was not verified;
+- any remaining issues.
+
+**Documentation maintenance**
+- When an approved basketball or design decision changes an established standard, update that standard's document in the same task.
+- Keep deferred work in `PRODUCT-BACKLOG.md`.
+- Keep `CLAUDE.md` short: it references these documents and never duplicates them.
 
 **Approved milestones**
 - When appropriate, keep a dated snapshot in `backups/YYYY-MM-DD-milestone-<name>/`. Snapshots are for recovery only and are never developed further.
@@ -365,3 +392,24 @@ Creating advantages is the foundational basketball language of Court IQ, matchin
 
 **Priorities.** Grow basketball content faster than software. After initial Practice Analytics, about 70% of effort goes to curriculum, curated drills and connected teaching resources. Improve authoring efficiency without sacrificing basketball accuracy. Play Studio expansion is Phase 6. The roadmap and product principles are in `PRODUCT-BACKLOG.md`.
 
+---
+
+## 15. Single source of truth and Game Dynamics Engine (GDE) readiness (recorded 2026-12-20)
+
+**Single source of truth.** Before creating or changing any basketball demonstration:
+- Identify the reusable positions (`AOTG_COURT`, `FPOS`), alignments (`AOTG_COURT.templates`), scenarios (`AOTG_COURT.scenarios`, the Help Defender Reads `R3`/`LBX` data, the Zoom, Pistol, High Entry and Snap records) and movement utilities (`perim`, `bez`, `sharp:true`, the positioning engine) that already exist.
+- Reuse them. Do not recreate existing basketball data as local copies, and do not introduce a position definition that conflicts with the registry.
+- When basketball context needs an intentional exception (a custom alignment, an offset spot, a deliberately poor example), keep it, and comment it with the reason beside the data.
+- When a shared definition changes, identify and review its affected consumers. Legacy constants that still diverge from the registry are listed in `AOTG_COURT.legacy`, and they migrate only through the phased plan in `PRODUCT-BACKLOG.md`.
+
+**GDE readiness.** All basketball development keeps these reusable and explicit in the data, not buried in drawing code:
+- court geometry, named positions and alignment templates;
+- offensive and defensive player relationships, and defensive positioning states;
+- movement paths and timing dependencies;
+- screening and passing relationships;
+- decision points;
+- scenario and animation data.
+
+Keep basketball logic and visualization separate where practical: positions, paths and relationships live in data and helpers; renderers only draw them. Coach-approved scenarios (Help Defender Reads, the Penetration lessons, the Foundations frames, the 7th West actions) stay available as future GDE reference and validation cases. Do not alter them to suit an engine.
+
+**Not authorized.** Do not build or integrate the GDE until it is explicitly authorized. The positioning engine (`AOTGPositioning`) and the court registry are its groundwork. Engine work follows the Positioning Lab workflow in §4. The GDE is on the roadmap in `PRODUCT-BACKLOG.md`.
