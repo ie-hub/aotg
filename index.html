@@ -3030,10 +3030,7 @@ const OA='Offensive Activation',G_INT='Interactive Offense',G_ACT='Individual Of
 const BUILTIN=([
  {id:'pg-01',coachVisible:true,group:G_ACT,library:OA,name:'01 — Wing Entry & Cut Through',tags:[OA],defense:'man',showDefense:true,
   desc:'Five-out alignment. 1 enters to the wing, basket cuts looking for the give-and-go, then clears to the weak-side corner. 3 fills the top and 4 lifts to the wing, so the offense finishes balanced and ready for its next action.',
-  start:{1:[0,31],2:[19,20],3:[-19,20],4:[-21,4],5:[21,4]},ball:1,phases:[
-  {note:'Wing entry: 1 passes to 2 on the right wing. 4 and 5 hold the corners to keep the lane open.',pass:[1,2]},
-  {note:'1 basket cuts right after the pass, looking for a return pass. 2 holds the ball and reads the cut. 3 fills the top behind the cut.',moves:[{p:1,t:'cut',path:[[2,25],[3,15],[1.5,7.5]]},{p:3,t:'cut',path:[[-12,27],[-2,31]]}]},
-  {note:'No return pass: 1 clears through the lane to the left corner as 4 lifts to the left wing. Balanced five-out, ready for the next action.',moves:[{p:1,t:'cut',path:[[-5,5],[-13,4],[-21,4]]},{p:4,t:'cut',path:[[-21,12],[-19,20]]}]}]},
+  court:'hs',start:null,ball:1,phases:[] /* Phase 3A: filled from the court registry after AOTG_COURT is defined (see "Phase 3A: Wing Entry & Cut Through"). The old NBA-court coordinates and their courtMap conversion are retired: they put the corners 18.9 ft from the rim, inside the arc. */},
  {id:'pg-02',coachVisible:true,court:'hs',group:G_ACT,library:OA,name:'02 — Dribble Handoff (DHO)',tags:[OA],defense:'man',showDefense:true,
   desc:'1 dribbles at the right wing and hands off to 2, who turns the corner toward the middle. 1 screens, holds, then refills the wing. First pick how the defense reacts, then make the offensive read.',
   start:{1:TOP.slice(),2:RW.slice(),3:LW.slice(),4:LC.slice(),5:RC.slice()},ball:1,phases:[
@@ -3826,14 +3823,30 @@ const AOTG_COURT=(()=>{
   /* defensive positioning principles: the versioned positioning engine (AOTGPositioning) stays the authority */
   const defense={engine:AOTG_POS,version:AOTG_POS.VERSION,help:AOTG_POS.HELP,place:AOTG_POS.place,pos:AOTG_POS.pos,team:AOTG_POS.team,minDefenderSpacing:3.4};
   /* shared scenario and animation data, by reference only (read when asked, so later definitions are fine) */
-  const scenarios={zoom:()=>ZOOM,pistol:()=>PISTOL,highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
+  const scenarios={wingEntry:()=>BUILTIN.find(p=>p.id==='pg-01'),zoom:()=>ZOOM,pistol:()=>PISTOL,highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
   /* known divergences from this registry, kept as authored until each one's dependencies are reviewed (migration phases 2-5) */
   const legacy=[{name:'NAIL',at:[0,19.6],registry:'nail',note:'Help Defender Reads drives finish here; the registry nail is the middle of the free-throw line (0, 19)'},
     {name:'R3 starting spots',note:'Help Defender Reads alignment, authored per scene: 1 (17.4, 26.8), 2 (20.3, 10.6), 3 (-18.7, 21.5), 4 (-20.9, 4.4), 5 (6.6, 4.3)'},
-    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out: top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19)'},
+    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out (OA_START, the combined entry): top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19). Wing Entry (pg-01) itself reads the registry since Phase 3A; the rest migrate with the remaining entries'},
     {name:'Play starting spots',note:'each play (Zoom, Pistol, High Entry, Snap, the Movement & Execution drills, the Basketball IQ lessons) authors its own; reviewed phase by phase'}];
   return Object.freeze({version:'1.0.0-phase1',geometry,positions:P,byId,pos,spots,templates,align,movement,defense,scenarios,legacy})})();
 /* ===================== AOTG COURT REGISTRY — END ===================== */
+/* ---------- Phase 3A: Wing Entry & Cut Through (pg-01) reads the registry (migration pilot, 2026-12-20, coach review) ----------
+   Start: the five-out template. Destinations: registry spots (3 fills the top, 1 clears to the left corner, 4 lifts to the left wing),
+   so the offense finishes in the same approved five-out it started from. Perimeter relocations travel outside the arc with perim().
+   The basket cut and the clear-through are authored waypoints (basketball-specific paths, not registry spots); 1 clears through the
+   left short corner. Sequence and notes unchanged. Defenders are placed live by the man-to-man positioning engine, as before.
+   Dependency: inside the combined Offensive Activation entry (oa-1), pg-01 still starts from OA_START (the legacy FIVE_OUT); that
+   alignment migrates with the remaining entries. */
+(()=>{const p=BUILTIN.find(q=>q.id==='pg-01');if(!p)return;const C=AOTG_COURT,S=C.align('five-out'),TOPs=C.pos('top'),LWs=C.pos('wing','L'),LCs=C.pos('corner','L');
+  p.start=S;
+  p.phases=[
+  {note:'Wing entry: 1 passes to 2 on the right wing. 4 and 5 hold the corners to keep the lane open.',pass:[1,2]},
+  {note:'1 basket cuts right after the pass, looking for a return pass. 2 holds the ball and reads the cut. 3 fills the top behind the cut.',
+   moves:[{p:1,t:'cut',path:[[2,24.5],[3,15],[1.5,7.5]]},{p:3,t:'cut',delay:.2,path:perim(S[3],TOPs)}]},
+  {note:'No return pass: 1 clears through the lane to the left corner as 4 lifts to the left wing. Balanced five-out, ready for the next action.',
+   moves:[{p:1,t:'cut',path:[[-5,4.6],C.pos('short-corner','L'),LCs]},{p:4,t:'cut',path:perim(S[4],LWs)}]}];
+})();
 
 /* ---------- drawing ---------- */
 /* Shared visual system: every court (playbook, Offensive Reads, play creator, fullscreen, exports) draws with these. */

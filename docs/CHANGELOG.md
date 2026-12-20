@@ -4,6 +4,28 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 3A pilot: Wing Entry & Cut Through migrated to the court registry (coach review)
+
+- **Problem found:** `pg-01` was authored on the old NBA-sized court and converted at load time by `courtMap`. The conversion put both corners at (±18.9, 4.1), 18.9 ft from the rim and inside the 19.75 ft arc. The wings were at 20.0 ft, barely outside, and the top at (0, 26.5).
+- **Now:** `pg-01` is a high-school-court play (`court:'hs'`, no conversion, so nothing is scaled twice). Its start is `AOTG_COURT.align('five-out')`: top (0, 31), wings (±19.5, 19), corners (±21.5, 3).
+  - Entry pass 1 to 2 is unchanged.
+  - 1's basket cut keeps its authored ball-side path to the rim.
+  - 3 fills the top (registry top), along the arc with `perim`, with a short delay so 3 fills behind the cut.
+  - 1 clears along the baseline through the left short corner (registry) to the left corner (registry) as 4 lifts along the arc to the left wing (registry).
+  - The offense finishes in the same approved five-out it started from. Notes, sequence and instructional purpose are unchanged.
+- **Defense:** placed live by the man-to-man positioning engine, as before; no authored defender spots to migrate.
+- **Wiring:** `BUILTIN` is defined before the registry, so pg-01's start and phases are filled immediately after `AOTG_COURT` (block "Phase 3A: Wing Entry & Cut Through"). The registry's `scenarios` gains `wingEntry`. The FIVE_OUT legacy note records that pg-01 has migrated.
+- **Intentional exceptions:** the basket cut and clear-through are authored basketball paths, not registry spots.
+- **Dependency kept:** the combined Offensive Activation entry (`oa-1`) still starts from `OA_START` (legacy FIVE_OUT), shared by all entries. Its Wing Entry branch now ends with 2 at (17.5, 17.5) and 4 at (19.5, 19) until the remaining entries migrate. Before, it ended with 1 inside the arc.
+- **Validated:**
+  - a 12-frame strip of the whole animation with defense, from start to finish;
+  - a full playback on the Activation page to the final note;
+  - the built-in spacing check (`__pbCheck`) on `pg-01` and `oa-1`, with no flags;
+  - all relocations stay at least 21.6 ft from the rim;
+  - no console errors.
+
+  Saved personal edits of pg-01 (if any) are not affected.
+
 ## 2026-12-20 — Phase 2 cleanup
 
 - **Defensive Positioning, Ball on the Wing (`dpWing`):** every defender's movement now runs from its faded starting spot (`DF_TOPD`) to its new spot (`DF_WING.def`). X3's move previously started at (-14.1, 18.9) instead of its faded spot (-10.5, 21.9). X2, which moved without a drawn path, now has one. The five moves are generated from the two shared definitions, so they cannot drift apart again.
