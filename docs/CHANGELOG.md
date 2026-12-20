@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Court registry: high wide slot added
+
+- **New variation in `AOTG_COURT`:** high wide slot, at (14, 35) and (-14, 35). It is wider than the high slot at the same depth toward half court.
+- **Purpose:** a reference for offensive initiation, lateral dribble entries, passing angles and creating separation.
+- **Diagrams:** shown in Perimeter Positions and the Complete Court Reference with the variation styling (open ring). Its label sits beside the spot so it clears the high slot's. The caption names it.
+- **Animations:** none changed. Applying it to Snap and High Entry (1 dribbles from the high slot toward the high wide slot as 5 lifts to the top) is on the roadmap for Phase 3.
+- **Validated:** checked at 1440 px and 390 px, with no console errors.
+
 ## 2026-12-20 — Court registry: top, slot and wing refined (Phase 2 adjustment)
 
 - **Refined in `AOTG_COURT`, with the left side mirrored:**

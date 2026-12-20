@@ -209,7 +209,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 
 1. **Phase 1, done and approved 2026-12-18:** the registry, and the three Court Positioning & Terminology diagrams in Floor Spacing.
 2. **Phase 2, Foundations (paused 2026-12-20 for the top, slot and wing refinement; resumes after visual approval):** review each Foundations figure's spots against the registry. Move the ones that should match and record the intentional offsets.
-3. **Phase 3, Offensive Activation and Basketball IQ:** review the R3 alignment, NAIL (0, 19.6 against the registry nail at 0, 19) and the lesson starting spots.
+3. **Phase 3, Offensive Activation and Basketball IQ** (also: where appropriate, apply the high wide slot, e.g. in Snap and High Entry 1 dribbles from the high slot toward the high wide slot as 5 lifts to the top, keeping depth and opening the entry passing angle): review the R3 alignment, NAIL (0, 19.6 against the registry nail at 0, 19) and the lesson starting spots.
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
 5. **Phase 5, dynamic positioning engine:** let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
 
