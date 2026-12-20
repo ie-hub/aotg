@@ -4,6 +4,29 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: page restructured around playing without the ball (coach review)
+
+Presentation only, 7th West only.
+
+- **New order:**
+  1. the three principles (descriptions unchanged);
+  2. Playing Without the Ball, directly beneath them, unchanged: its content, the four diagrams and the takeaway band;
+  3. Take It to the Court, unchanged: the warm background, courts, animations, controls and both groups;
+  4. Additional Learning Resources.
+- **Additional Learning Resources** replaces the Understand the Game lesson cards and the dark Coaching Resources card. It is a compact, two-column section at the bottom of the page:
+  - **Foundations:** links to Floor Spacing, Perception & Awareness, Gap Creation & Recognition and Timing.
+  - **Coaching Resources:** a link to Help Defender Reads.
+  - It has quieter type and a thin top rule, so the teaching sections stay primary. The columns stack on phones.
+  - The same lessons are linked as before, with the same curriculum filtering.
+- The unused 7th West styles for the old lesson cards (`.nbU*`, `.nbR*`) were removed.
+- **Unchanged:** the diagrams, movement paths, animations and shared basketball logic.
+- **Validated:**
+  - the section order;
+  - all five links, with a Foundations link and Help Defender Reads checked by opening them;
+  - the four diagrams still draw;
+  - desktop (1440 px) and phone (390 px) screenshots;
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: purposeful off-ball movement refinement (coach review)
 
 Changes the 7th West page only.
