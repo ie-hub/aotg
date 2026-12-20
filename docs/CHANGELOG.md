@@ -4,6 +4,19 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Court registry: top, slot and wing refined (Phase 2 adjustment)
+
+- **Refined in `AOTG_COURT`, with the left side mirrored:**
+  - Top (0, 31). New variation: high top (0, 35).
+  - Slot (8.7, 31.2), which is player 1's starting spot in Pistol. New variations: high slot (8.7, 35) and wide slot (14, 31.2).
+  - Wing (19.5, 19).
+- **High wing** moved from (15, 22) to (17.6, 25.2), between the wing and the wide slot: about 6.5 ft from the wing and 7 ft from the wide slot, so the locations stay distinct.
+- **Labels:** the deep corner labels now sit above the baseline, clear of the sideline. Labels for the top and slot row sit above their spots, and labels for the high row below.
+- **Diagrams:** all three Court Positioning & Terminology diagrams redraw from the registry. The Perimeter Positions caption names the new variations.
+- **Foundations:** no Foundations diagram reads the registry yet (Phase 2 was paused before any migration), so no spacing, movement path or defensive relationship changed. `FIVE_OUT` (Offensive Activation) now differs from the five-out template; it is recorded in `AOTG_COURT.legacy` for Phase 3.
+- **Validated:** every perimeter spot is outside the arc (top 25.8 ft from the basket, slot 27.4, wing 23.9). The closest pairs are the intended variations (top and high top 4 ft, slot and high slot 3.8 ft). Checked at 1440 px and 390 px, with no console errors.
+- These are AOTG reference positions, not universal rules or mandatory spots in live play. They await visual approval before Phase 2 resumes.
+
 ## 2026-12-18 — Court positions approved
 
 - The coach approved the position names and spots in the court registry (`AOTG_COURT`) and the three Court Positioning & Terminology diagrams. The "Provisional illustration · coach review" label is removed, and the registry comment and the roadmap record the approval. Phase 1 of the migration is complete; Phases 2 to 5 remain on the roadmap.

@@ -3769,13 +3769,18 @@ const AOTG_COURT=(()=>{
   /* zone: perimeter (outside the arc) or interior (inside it). of: the base position a variation belongs to. side: true = a left and a right spot.
      lab: where the diagram label sits relative to the spot, in feet ([dx,dy] on the right side; mirrored on the left). */
   const P=[
-    {id:'top',name:'Top',zone:'perimeter',at:[0,27.5],lab:[0,2.2],def:'Beyond the arc in the middle of the floor, at the top of the key.'},
-    {id:'slot',name:'Slot',zone:'perimeter',side:true,at:[10.5,25],lab:[1.4,2.2],def:'Beyond the arc between the top and the wing.'},
-    {id:'wing',name:'Wing',zone:'perimeter',side:true,at:[17.5,17.5],lab:[3.4,0],def:'Beyond the arc, roughly level with the free-throw line extended.'},
+    /* top, slot and wing refined by the coach 2026-12-20: the slot is player 1's starting spot in Pistol (8.7, 31.2), well off the arc */
+    {id:'top',name:'Top',zone:'perimeter',at:[0,31],lab:[0,-1.9],def:'Well beyond the arc in the middle of the floor.'},
+    {id:'high-top',name:'High top',of:'top',zone:'perimeter',at:[0,35],lab:[0,1.9],def:'The top, a step higher toward half court.'},
+    {id:'slot',name:'Slot',zone:'perimeter',side:true,at:[8.7,31.2],lab:[0,-1.9],def:'Well beyond the arc between the top and the wing.'},
+    {id:'high-slot',name:'High slot',of:'slot',zone:'perimeter',side:true,at:[8.7,35],lab:[0,1.9],def:'The slot, a step higher toward half court.'},
+    {id:'wide-slot',name:'Wide slot',of:'slot',zone:'perimeter',side:true,at:[14,31.2],lab:[0,-1.9],def:'The slot, wider toward the sideline.'},
+    {id:'wing',name:'Wing',zone:'perimeter',side:true,at:[19.5,19],lab:[3.6,0],def:'Beyond the arc, roughly level with the free-throw line extended.'},
     {id:'corner',name:'Corner',zone:'perimeter',side:true,at:[21.5,3],lab:[0,2.3],def:'Beyond the arc along the baseline, near the sideline.'},
-    {id:'high-wing',name:'High wing',of:'wing',zone:'perimeter',side:true,at:[15,22],lab:[3.6,1.2],def:'A wing spot lifted toward the slot.'},
+    /* high wing sits between the wing and the wide slot, about 6.5 ft from the wing and 7 ft from the wide slot, so the three stay distinct */
+    {id:'high-wing',name:'High wing',of:'wing',zone:'perimeter',side:true,at:[17.6,25.2],lab:[3.8,0],def:'A wing spot lifted toward the wide slot.'},
     {id:'low-wing',name:'Low wing',of:'wing',zone:'perimeter',side:true,at:[20.6,10.2],lab:[0,-1.5],def:'A wing spot dropped toward the corner.'},
-    {id:'deep-corner',name:'Deep corner',of:'corner',zone:'perimeter',side:true,at:[23,1.4],lab:[-1.8,-1.6],def:'The corner as deep and wide as the court allows.'},
+    {id:'deep-corner',name:'Deep corner',of:'corner',zone:'perimeter',side:true,at:[23,1.4],lab:[-1.4,-2.7],def:'The corner as deep and wide as the court allows.'},
     {id:'block',name:'Block',zone:'interior',side:true,at:[7.3,7.5],lab:[3,0],def:'The low post: just outside the lane at the block mark.'},
     {id:'mid-post',name:'Mid-post',zone:'interior',side:true,at:[7.3,12.6],lab:[3.4,0],def:'Just outside the lane, halfway between the block and the elbow.'},
     {id:'elbow',name:'Elbow',zone:'interior',side:true,at:[6.4,19.4],lab:[2.6,1.4],def:'Where the free-throw line meets the lane line.'},
@@ -3803,7 +3808,7 @@ const AOTG_COURT=(()=>{
   /* known divergences from this registry, kept as authored until each one's dependencies are reviewed (migration phases 2-5) */
   const legacy=[{name:'NAIL',at:[0,19.6],registry:'nail',note:'Help Defender Reads drives finish here; the registry nail is the middle of the free-throw line (0, 19)'},
     {name:'R3 starting spots',note:'Help Defender Reads alignment, authored per scene: 1 (17.4, 26.8), 2 (20.3, 10.6), 3 (-18.7, 21.5), 4 (-20.9, 4.4), 5 (6.6, 4.3)'},
-    {name:'FIVE_OUT',registry:'five-out',note:'matches the five-out template'},
+    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out: top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19)'},
     {name:'Play starting spots',note:'each play (Zoom, Pistol, High Entry, Snap, the Movement & Execution drills, the Basketball IQ lessons) authors its own; reviewed phase by phase'}];
   return Object.freeze({version:'1.0.0-phase1',geometry,positions:P,byId,pos,spots,templates,align,movement,defense,scenarios,legacy})})();
 /* ===================== AOTG COURT REGISTRY — END ===================== */
@@ -7283,7 +7288,7 @@ function fdn2Render(){const L=FDN_02,el=$('#fdnDoc2');if(!el||el.dataset.built)r
   el.innerHTML=`<header><span class="fDev fInt">In development · coach review</span><h1 tabindex="-1">${L.title}</h1><p class="fLede">${L.lede}</p></header>`+
   `<section class="fS fOpen"><p class="fState">${L.state}</p></section>`+
   /* Court Positioning & Terminology (coach brief 2026-12-18; names and spots approved by the coach 2026-12-18): three diagrams drawn from the AOTG_COURT registry */
-  sec('P','Court Positioning &amp; Terminology',`<p>A shared language for where players stand. Each position has one name and one spot, used the same way across Art of the Game.</p><div class="f2Pair">${figR('posPerim','Perimeter Positions','Outside the three-point arc: the top, slots, wings and corners, with the high wing, low wing and deep corner as variations.')}${figR('posInt','Interior Positions','Inside the arc: the blocks, mid-posts, elbows, high post, nail and short corners, with the dunker spot as a variation of the block.')}</div>${figR('posAll','Complete Court Reference','Every perimeter and interior position and variation together. Filled: base positions. Open rings: variations. Vermilion: interior positions.','f2Full')}`)+
+  sec('P','Court Positioning &amp; Terminology',`<p>A shared language for where players stand. Each position has one name and one spot, used the same way across Art of the Game.</p><div class="f2Pair">${figR('posPerim','Perimeter Positions','Outside the three-point arc: the top, slots, wings and corners, with the high top, high slot, wide slot, high wing, low wing and deep corner as variations.')}${figR('posInt','Interior Positions','Inside the arc: the blocks, mid-posts, elbows, high post, nail and short corners, with the dunker spot as a variation of the block.')}</div>${figR('posAll','Complete Court Reference','Every perimeter and interior position and variation together. Filled: base positions. Open rings: variations. Vermilion: interior positions.','f2Full')}`)+
   sec('A','The Purpose of Spacing',`<p>${L.purpose.intro}</p>${ul(L.purpose.list)}${P(L.purpose.body)}<p class="fNote">${L.purpose.note}</p><div class="viQ"><span class="fEye">Primary coaching question</span><p class="f2Q">${L.purpose.q}</p></div>`)+
   sec('B','Distance vs. Effective Spacing',`${P(D.body)}<p>${D.intro}</p>${ul(D.list)}<div class="f2Pair">${fig('congested',D.congested.h,`<ul>${D.congested.list.map(t=>`<li>${t}</li>`).join('')}</ul>`)}${fig('improved',D.improved.h,`<p>${D.improved.p}</p>`)}</div>${D.key?`<p class="f2Key"><i></i>${D.key}<span class="fInt"> Provisional illustration · coach review.</span></p>`:''}<span class="f2Cue">${D.cue}</span>`)+
   sec('C','Elements of Effective Spacing','<div class="viEls">'+L.elements.map((e,i)=>`<div class="f2El"><div><h3>${e.k}</h3></div><div>${P(e.body)}${e.choose?`<p>Players must keep recognizing whether to:</p>${ul(e.choose)}`:''}${e.after?P(e.after):''}${e.figs?`<div class="f2Pair sm">${fig(e.figs[0],'Limited depth','<p>The offense has width but lacks depth, allowing defenders to remain compact and limit driving and passing windows.</p>')}${fig(e.figs[1],'Varied depth','<p>Width and depth stretch defensive responsibilities.</p>')}</div><p class="f2Key fInt">Provisional illustrations · coach review.</p>`:''}<span class="fQ">${e.q}</span>${e.cue?`<span class="f2Cue">${E(e.cue)}</span>`:''}${e.later?`<span class="f2Later fInt">Later: ${E(e.later)}</span>`:''}</div></div>`).join('')+'</div>')+
