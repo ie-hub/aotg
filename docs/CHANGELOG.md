@@ -4,6 +4,48 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 3A: High Entry and Snap migrated; combined entry starts from the registry (coach review)
+
+**Shared references (`OA_REF`, new, right after the registry)**
+- One source for every Offensive Activation entry:
+  - the registry five-out;
+  - the High Entry/Snap alignment (`align('five-out', {1: high slot R, 2: low wing R, 5: block L})`);
+  - 5's lift to the top;
+  - the weak-side down screens (`sdL` for the corner player, `sdR` for the low-wing player, each a spot plus an orientation authored at 27.5 degrees to the baseline);
+  - the handoff meeting spots (5 and the cutter about 3 ft apart, 25 ft or more from the rim).
+- Dribble Handoff's down screen now reads `OA_REF.sdL` (same values).
+
+**High Entry (`pg-03`)**
+- Was on the old NBA court and converted at load (1 started at 0, 26.5, only 21.3 ft from the rim; 2 at 20.8 ft). Now high-school court with no conversion.
+- 1 starts on the high slot (8.7, 35) and dribbles toward the high wide slot (14, 35), keeping depth and opening the entry angle. The dribble is delayed so it arrives as 5 reaches the top (0, 31) on the lift up the lane. 2 starts on the low wing (20.6, 10.2), 3 on the left wing, 4 in the left corner, 5 on the left block.
+- Both down screens: direct approach, authored orientation. 2 and 4 step down to set up their defenders, then come off tight. The handoffs meet at (±8.4, 30)/(±11.4, 30.2). Relocations end on registry spots (right corner, both wings).
+- Defenders: still placed live by the man-to-man engine. The kick-out from 4 to 2 now has a clearer window: before, X2 sat on the passing line.
+
+**Snap (`SNAP_SRC`)**
+- Reads `OA_REF`: the same alignment, the same lateral entry and lift, the shared left down screen (was at -17.6, 10.4 with a 25-degree back) and the shared handoff spots.
+- 2 lifts along the arc from the low wing to the right wing. All five reads (straight cut, handoff, backdoor with pass or not open, then space or come to 5) are kept, with paths ending on registry spots.
+- Consumers follow automatically: Offensive Activation (`SNAP_FULL`), 4-on-4 Live (`SNAP_4`) and the 3-on-0 Snap drill (`SNAP`, whose 5 now starts at the registry top, matching the lift).
+
+**Combined entry (`oa-1`)**
+- Starts from the registry five-out, so Wing Entry and Dribble Handoff play exactly as they do on their own (Wing Entry now finishes in a balanced five-out).
+- High Entry's setup now also brings 1 up to the high slot and drops 2 to the low wing, so High Entry plays from its own alignment.
+- `OA_START`, the Entry 02 spot constants and their last consumer are retired. The Defensive Denial lab scene, which read two of them, keeps its exact values, now written inline.
+
+**Copy changed with the animation (for coach approval)**
+- High Entry, phase 1: "dribbles from the high slot toward the high wide slot … to the top".
+- Both High Entry down-screen phases: "goes straight down … steps down to set up the defender".
+- Snap, phases 1 and 3: the same wording.
+- The combined entry's High Entry setup note now mentions 1 and the low wing.
+
+**Not changed**
+- The 7th West High Entry card (`TOP_ENTRY`, Phase 4).
+- The Help Defender Reads screen angle (Phase 3C).
+
+**Validation**
+- `__pbCheck` on pg-01, pg-02, pg-03 and oa-1: no flags. Every Snap version compiles on all five outcomes.
+- Frame sheets of every High Entry outcome, both High Entry branches of the combined entry, and every Snap outcome; a before/after comparison of the kick-out.
+- All four Activation cards played to their first decision on the page; no console errors.
+
 ## 2026-12-20 — Movement and screening principles; Phase 3A: Dribble Handoff migrated (coach review)
 
 **Standards (coach principles recorded)**

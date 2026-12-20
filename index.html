@@ -3017,8 +3017,7 @@ function toHSPlay(p){
   const start={};for(const k in p.start)start[k]=m(p.start[k]);
   return {...p,court:'hs',start,phases:ph(p.phases),...(p.decision?{decision:dec(p.decision)}:{})};
 }
-/* ---------- Entry 02 spots and shared sequences (high school court) ---------- */
-const TOP=[0,27.5],RS=[9.5,24.8],LS=[-9.5,24.8],RW=[17.5,17.5],LW=[-17.5,17.5],RC=[21.5,3],LC=[-21.5,3];
+/* ---------- Offensive Activation shared text (spots: OA_REF, after the court registry) ---------- */
 const RESET_NOTE='No shot yet, and that\'s fine: the offense keeps the ball and re-balances. Everyone fills an open spot at the top, the wings and the corners, ready for the next action.';
 const OA='Offensive Activation',G_INT='Interactive Offense',G_ACT='Individual Offensive Actions';
 const BUILTIN=([
@@ -3028,21 +3027,9 @@ const BUILTIN=([
  {id:'pg-02',coachVisible:true,court:'hs',group:G_ACT,library:OA,name:'02 — Dribble Handoff (DHO)',tags:[OA],defense:'man',showDefense:true,
   desc:'1 dribbles at the right wing and hands off to 2, who turns the corner toward the middle. 1 screens, holds, then refills the wing. First pick how the defense reacts, then make the offensive read.',
   start:null,ball:1,phases:[] /* Phase 3A: start, phases and decisions are filled from the court registry after AOTG_COURT is defined (see "Phase 3A: Dribble Handoff") */},
- {id:'pg-03',coachVisible:true,group:G_ACT,library:OA,name:'03 — High Entry',tags:[OA],defense:'man',showDefense:true,
+ {id:'pg-03',coachVisible:true,group:G_ACT,court:'hs',library:OA,name:'03 — High Entry',tags:[OA],defense:'man',showDefense:true,
   desc:'1 dribbles to the right slot to clear the top, and 5 lifts straight up the lane for the entry pass. 1 down screens for 2, then 5 reads it: hand off to 2 coming off the screen, or turn to the 3 side, where 3 down screens for 4 and 5 hands off to 4. 5 rolls after either handoff.',
-  start:{1:[0,31],2:[23.3,8],3:[-20.5,23],4:[-23.3,4],5:[-4,8]},ball:1,phases:[
-  {note:'1 dribbles over to the right slot, staying high above 2, clearing the top. At the same time, 5 lifts straight up the lane toward the top of the arc.',moves:[{p:1,t:'dribble',path:[[6,31],[14.5,29.5]]},{p:5,t:'cut',path:[[-3,15],[-1,23],[0,28.5]]}]},
-  {note:'5 presents a target at the top. 1 delivers the entry pass to 5, and 5 squares up to read both sides.',pass:[1,5]}],
-  decision:{who:5,prompt:'Player 5 — Which side?',note:'Go to 2 off 1\'s down screen, or turn to the 3 side for the handoff to 4.',options:[
-   {label:'Handoff to 2',desc:'2 comes off 1\'s screen; 5 hands off to 2, then rolls.',phases:[
-    {note:'1 sets a down screen for 2.',moves:[{p:1,t:'screen',path:[[19,21],[21.5,12.5]]}]},
-    {note:'2 comes off 1\'s down screen toward the right wing as 5 dribbles toward 2 for the handoff. After the screen, 1 fills the right corner.',moves:[{p:2,t:'cut',path:[[24,12],[23.6,17.5],[20.5,23.5],[15.5,27.8],[11.8,29.3]]},{p:5,t:'dribble',path:[[4.5,28],[9,26.5]]},{p:1,t:'cut',delay:.35,path:[[23.3,5.5]]}]},
-    {note:'Handoff: 5 hands the ball to 2, who wraps tightly around 5 and attacks the middle. 5 rolls to the rim.',handoff:[5,2],moves:[{p:2,t:'dribble',path:[[9.5,30.4],[6.5,29.6],[4,26.5],[1,22]]},{p:5,t:'cut',delay:.4,path:[[7.5,19],[3,9]]}]}]},
-   {label:'Turn to 3 side',desc:'3 down screens for 4; 5 hands off to 4, then rolls, and 3 lifts.',phases:[
-    {note:'5 turns to the 3 side. 3 sets a down screen for 4.',moves:[{p:3,t:'screen',path:[[-21.5,16],[-21.5,9.5]]}]},
-    {note:'4 comes off 3\'s down screen toward the left wing as 5 dribbles toward 4 for the handoff. 3 holds after the screen. Late in 4\'s cut, 1 starts down to screen for 2.',moves:[{p:4,t:'cut',path:[[-24,9],[-24,14],[-22.5,20],[-18.5,25.5],[-14.5,28.5],[-11.8,29.3]]},{p:5,t:'dribble',path:[[-4.5,28],[-9,26.5]]},{p:1,t:'screen',delay:.45,path:[[19,21],[21.5,12.5]]}]},
-    {note:'Handoff: 5 hands the ball to 4, who wraps tightly around 5 and attacks the middle. 5 rolls to the rim. Once 4 is dribbling, 3 lifts back to the left wing. As 4 drives, 2 comes off 1\'s down screen to the right wing, outside the 3-point line, ready for the kick-out. 1 fills the right corner behind 2.',handoff:[5,4],moves:[{p:4,t:'dribble',path:[[-9.5,30.4],[-6.5,29.6],[-4,26.5],[-1,22]]},{p:5,t:'cut',delay:.4,path:[[-7.5,19],[-3,9]]},{p:3,t:'cut',delay:.4,path:[[-22.5,15],[-22,21]]},{p:2,t:'cut',delay:.3,path:[[24,12],[24,16.5],[22.8,21]]},{p:1,t:'cut',delay:.65,path:[[23.3,5.5]]}]},
-    {note:'Kick-out: 4 draws the defense on the drive and kicks it out to 2 on the right wing.',pass:[4,2]}]}]}},
+  start:null,ball:1,phases:[] /* Phase 3A: filled from the court registry after AOTG_COURT is defined (see "Phase 3A: High Entry"). The old NBA-court coordinates and their courtMap conversion are retired. */},
  {id:'pnr',name:'High pick and roll',tags:['Ball screen','Man offense'],defense:'man',desc:'The most common action in basketball. The big sets a ball screen at the top, the guard turns the corner and the big rolls to the rim.',
   start:{1:[0,31],2:[-22,4],3:[22,4],4:[-18,22],5:[7,19]},ball:1,phases:[
   {note:'5 sprints up and sets a ball screen for 1.',moves:[{p:5,t:'screen',path:[[4,27.5]]}]},
@@ -3092,16 +3079,14 @@ const BUILTIN=([
    The combined entry holds no copies of the actions: each option names an existing play with ref, and flatten()
    pulls that play's current phases and decisions (including your saved edits) at run time. setup phases move players
    from the shared 5-out alignment into the formation an action needs. To add an action later, add one option here. */
-const OA_START={1:TOP.slice(),2:RW.slice(),3:LW.slice(),4:LC.slice(),5:RC.slice()};
 BUILTIN.unshift({id:'oa-1',court:'hs',composite:true,library:OA,group:G_INT,name:'Offensive Activation — Initiate the Offense',tags:[OA],defense:'man',showDefense:true,
   desc:'All five players start in a balanced 5-out alignment with 1 holding the ball at the top. 1 chooses how to activate the offense, and the team moves together into that action, its reads and its continuation.',
-  start:OA_START,ball:1,phases:[],
+  start:null,ball:1,phases:[], /* Phase 3A: the registry five-out, set after AOTG_COURT is defined (see "Phase 3A: combined entry") */
   decision:{who:1,prompt:'Player 1 — How do you want to activate the offense?',note:'Every option starts from this same 5-out alignment.',options:[
    {ref:'pg-01',label:'Wing Entry & Cut Through',desc:'Enter the ball to the wing, basket cut and establish balanced offensive spacing.'},
    {ref:'pg-02',label:'Dribble Handoff (DHO)',desc:'Initiate a dribble handoff with the wing and create an opportunity to attack the middle.'},
    {ref:'pg-03',label:'High Entry',desc:'Create space for Player 5 to receive the ball at the top and initiate offense through the high entry.',
-    setup:[{dur:1.7,note:'Set up the High Entry: 5 cuts along the baseline from the right corner to the left block, so 5 can lift straight up the lane. Once 5 has gone, 2 drops from the wing toward the corner 5 left, opening the right side for 1. 3 and 4 hold their spacing on the left.',
-     moves:[{p:5,t:'cut',path:[[14,3.6],[5,5.6],[-4,8]]},{p:2,t:'cut',delay:.35,path:perim(RW,courtMap([23.3,8],true))}]}]}]}});
+    setup:null /* Phase 3A: set after AOTG_COURT is defined */}]}});
 /* ---------- Rule scenes: interactive situations for the Offensive Reads section ----------
    A scene is an ordinary play (same engine, same decisions) that is not listed in the library. Its rule record in
    OA_RULES points to it with scene:'<id>'. Phase vis flags draw teaching indicators from live positions:
@@ -3761,21 +3746,35 @@ const AOTG_COURT=(()=>{
   /* defensive positioning principles: the versioned positioning engine (AOTGPositioning) stays the authority */
   const defense={engine:AOTG_POS,version:AOTG_POS.VERSION,help:AOTG_POS.HELP,place:AOTG_POS.place,pos:AOTG_POS.pos,team:AOTG_POS.team,minDefenderSpacing:3.4};
   /* shared scenario and animation data, by reference only (read when asked, so later definitions are fine) */
-  const scenarios={wingEntry:()=>BUILTIN.find(p=>p.id==='pg-01'),dho:()=>BUILTIN.find(p=>p.id==='pg-02'),zoom:()=>ZOOM,pistol:()=>PISTOL,highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
+  const scenarios={wingEntry:()=>BUILTIN.find(p=>p.id==='pg-01'),dho:()=>BUILTIN.find(p=>p.id==='pg-02'),zoom:()=>ZOOM,pistol:()=>PISTOL,highEntryOA:()=>BUILTIN.find(p=>p.id==='pg-03'),highEntry:()=>TOP_ENTRY,snap:()=>SNAP_FULL};
   /* known divergences from this registry, kept as authored until each one's dependencies are reviewed (migration phases 2-5) */
   const legacy=[{name:'NAIL',at:[0,19.6],registry:'nail',note:'Help Defender Reads drives finish here; the registry nail is the middle of the free-throw line (0, 19)'},
     {name:'R3 starting spots',note:'Help Defender Reads alignment, authored per scene: 1 (17.4, 26.8), 2 (20.3, 10.6), 3 (-18.7, 21.5), 4 (-20.9, 4.4), 5 (6.6, 4.3)'},
-    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Offensive Activation five-out (OA_START, the combined entry): top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19). Wing Entry (pg-01) and Dribble Handoff (pg-02) read the registry since Phase 3A; OA_START migrates once every entry has been reviewed'},
+    {name:'FIVE_OUT',at:[[0,27.5],[-17.5,17.5],[17.5,17.5],[-21.5,3],[21.5,3]],registry:'five-out',note:'Legacy five-out: top and wings sit closer to the arc than the refined registry spots (top 0, 31; wing 19.5, 19). Offensive Activation no longer uses it (Phase 3A: OA_REF). It remains only as the reset default for plays without their own reset spots (custom plays)'},
     {name:'Play starting spots',note:'each play (Zoom, Pistol, High Entry, Snap, the Movement & Execution drills, the Basketball IQ lessons) authors its own; reviewed phase by phase'}];
   return Object.freeze({version:'1.0.0-phase1',geometry,positions:P,byId,pos,spots,templates,align,movement,defense,scenarios,legacy})})();
 /* ===================== AOTG COURT REGISTRY — END ===================== */
+/* ---------- Phase 3A: Offensive Activation shared references (2026-12-20) ----------
+   One source for the Offensive Activation entries (pg-01 to pg-03, Snap and the combined entry oa-1). Spots come from the registry.
+   high: the High Entry and Snap alignment: 1 on the right high slot for a lateral dribble toward the high wide slot (depth kept,
+   entry angle opened), 2 on the right low wing so a down screen has room, 5 on the left block to lift straight up the lane to the top.
+   sdL / sdR: the weak-side down screen for the corner (left) and low-wing (right) player. A direct approach to the spot; the orientation
+   is authored at 27.5 degrees to the baseline (the provisional 25-30 degree reference, BASKETBALL-CURRICULUM-STANDARD §10), not taken
+   from the approach. hoL / hoR: where 5 (dribbling from the top) and the cutter meet for a handoff, about 3 ft apart, 25 ft or more
+   from the rim. These are authored basketball spots for the action, not registry positions. */
+const OA_REF=(()=>{const C=AOTG_COURT,q=C.pos,o={TOP:q('top'),HS:q('high-slot','R'),HWS:q('high-wide-slot','R'),RS:q('slot','R'),RW:q('wing','R'),LW:q('wing','L'),
+    RC:q('corner','R'),LC:q('corner','L'),LOW:q('low-wing','R'),BLK:q('block','L')};
+  return Object.freeze({...o,five:C.align('five-out'),high:C.align('five-out',{1:['high-slot','R'],2:['low-wing','R'],5:['block','L']}),
+    fiveSpots:[o.TOP,o.LW,o.RW,o.LC,o.RC],
+    lift5:[[-6.2,12.6],[-4,19],[-1.6,25.2],o.TOP], /* 5 lifts straight up the lane to the top */
+    sdL:{spot:[-18.6,7],back:[0.462,0.887]},sdR:{spot:[18.4,14.6],back:[-0.462,0.887]},
+    hoL:{five:[-8.4,30],user:[-11.4,30.2]},hoR:{five:[8.4,30],user:[11.4,30.2]}})})();
 /* ---------- Phase 3A: Wing Entry & Cut Through (pg-01) reads the registry (migration pilot, approved by the coach 2026-12-20) ----------
    Start: the five-out template. Destinations: registry spots (3 fills the top, 1 clears to the left corner, 4 lifts to the left wing),
    so the offense finishes in the same approved five-out it started from. Perimeter relocations travel outside the arc with perim().
    The basket cut and the clear-through are authored waypoints (basketball-specific paths, not registry spots); 1 clears through the
    left short corner. Sequence and notes unchanged. Defenders are placed live by the man-to-man positioning engine, as before.
-   Dependency: inside the combined Offensive Activation entry (oa-1), pg-01 still starts from OA_START (the legacy FIVE_OUT); that
-   alignment migrates with the remaining entries. */
+   The combined entry (oa-1) starts from the same registry five-out (see "Phase 3A: combined entry"). */
 (()=>{const p=BUILTIN.find(q=>q.id==='pg-01');if(!p)return;const C=AOTG_COURT,S=C.align('five-out'),TOPs=C.pos('top'),LWs=C.pos('wing','L'),LCs=C.pos('corner','L');
   p.start=S;
   p.phases=[
@@ -3792,10 +3791,10 @@ const AOTG_COURT=(()=>{
    Wing, slot and corner relocations use registry spots; the reset re-balances to the registry five-out.
    Down screen: direct approach, orientation authored at 27.5 degrees to the baseline (the provisional 25-30 degree reference,
    BASKETBALL-CURRICULUM-STANDARD §10). Closeout and trailing defender spots on the wing are re-placed for the registry wing.
-   Dependency: inside the combined entry (oa-1) pg-02 still starts from OA_START (legacy FIVE_OUT). */
+   The combined entry (oa-1) starts from the same registry five-out. */
 (()=>{const p=BUILTIN.find(q=>q.id==='pg-02');if(!p)return;const C=AOTG_COURT,S=C.align('five-out'),
   Q={TOP:C.pos('top'),RS:C.pos('slot','R'),RW:C.pos('wing','R'),LW:C.pos('wing','L'),RC:C.pos('corner','R'),LC:C.pos('corner','L')},
-  FIVE=[Q.TOP,Q.LW,Q.RW,Q.LC,Q.RC],HO=[10.5,28.6],HO2=[13,26.6],SD_BACK=[0.462,0.887];
+  FIVE=OA_REF.fiveSpots,HO=[10.5,28.6],HO2=[13,26.6],SD_BACK=OA_REF.sdL.back;
   /* 2 passes out of the drive, then the offense re-spaces in order (1 vacates the wing, 5 fills it, 2 clears to the corner 5 left), then resets. */
   const PO=(to,note,defs)=>[
   {dur:1.1,note,pass:[2,to],...(defs?{defs}:{})},
@@ -3854,12 +3853,41 @@ const AOTG_COURT=(()=>{
             {dur:1.5,note:'4 plants on the outside foot and changes direction, cutting back door along the baseline behind X4. 2 delivers the pass as 4 turns the corner to the rim.',pass:[2,4],moves:[{p:4,t:'cut',path:[[-20,4.2],[-14,2.8],[-7.5,3],[-2.6,4.8]]}],defs:{4:[-13,8]}},
             {dur:1.4,note:'4 finishes at the rim. Behind the play, 2 clears out of the lane to the right corner as 5 lifts to the wing and 1 slides up to the slot.',shot:true,moves:[{p:1,t:'cut',path:perim(Q.RW,Q.RS)},{p:5,t:'cut',delay:.15,path:perim(Q.RC,Q.RW)},{p:2,t:'cut',delay:.2,path:[[4.5,9.5],[10,5.2],[16,3.4],[21.5,3]]}],defs:{2:null}}]}]}}]}}]}},
      {label:'Screen down',desc:'3 sets a down screen for 4. 4 uses it tight and lifts to the wing.',phases:[
-      {dur:1.4,note:'3 sprints down toward 4 and gets to the screening spot: just above X4, on the line X4 needs to take to follow 4.',moves:[{p:3,t:'screen',path:[[-18.6,7]],back:SD_BACK}] /* direct approach; orientation authored, not taken from the approach */},
+      {dur:1.4,note:'3 sprints down toward 4 and gets to the screening spot: just above X4, on the line X4 needs to take to follow 4.',moves:[{p:3,t:'screen',path:[OA_REF.sdL.spot],back:SD_BACK}] /* direct approach; orientation authored, not taken from the approach */},
       {dur:.8,note:'3 is set: feet wide, stationary, angled so X4 can\'t go over the top. 4 waits for the screen and sets up X4 with a step toward the baseline.',moves:[{p:4,t:'cut',path:[[-20.6,1.7]]}]},
       {dur:1.7,note:'4 comes off the screen tight, shoulder to shoulder with 3, and lifts to the wing outside the arc. X4 is caught behind the screen. Only after 4 clears does 3 release and fill the corner 4 left.',moves:[{p:4,t:'cut',path:[[-21.1,5],[-21.2,9.5],[-20.6,14],Q.LW]},{p:3,t:'cut',delay:.55,path:[[-20,5],[-21.5,3]]}],defs:{4:[-17.2,9.5]}}],
       decision:{who:2,prompt:'Player 2 — 4 is coming off the screen. Hit 4?',options:[
        {label:'Pass to 4 on the wing',desc:'Hit 4 while X4 trails the screen.',phases:PO(4,'2 hits 4 on the wing while X4 is still trailing the screen.',{4:[-17.5,15.5],2:null})},
        {label:'Keep it and reset',desc:'No pass. The offense re-balances and keeps the ball.',phases:[{reset:true,spots:FIVE,note:RESET_NOTE}]}]}}]}}]};
+})();
+/* ---------- Phase 3A: High Entry (pg-03) reads the registry (2026-12-20, coach review) ----------
+   Start: OA_REF.high. 1 dribbles from the high slot toward the high wide slot (lateral entry with depth) as 5 lifts to the top; the dribble is
+   timed to arrive as 5 does, and the entry pass goes from the high wide slot to the top. Both down screens use OA_REF (direct approach,
+   authored orientation); the cutters step down to set up their defenders first; the handoffs use OA_REF.hoL / hoR. The approved sequence
+   and options are unchanged. Defenders are placed live by the man-to-man engine. */
+(()=>{const p=BUILTIN.find(q=>q.id==='pg-03');if(!p)return;const R=OA_REF;
+  p.start=R.high;
+  p.phases=[
+  {dur:1.8,note:'1 dribbles from the high slot toward the high wide slot, staying high above 2 and opening the entry angle. At the same time, 5 lifts straight up the lane to the top.',moves:[{p:1,t:'dribble',delay:.3,path:[[11.4,35.3],R.HWS]},{p:5,t:'cut',path:R.lift5}]},
+  {note:'5 presents a target at the top. 1 delivers the entry pass to 5, and 5 squares up to read both sides.',pass:[1,5]}];
+  p.decision={who:5,prompt:'Player 5 — Which side?',note:'Go to 2 off 1\'s down screen, or turn to the 3 side for the handoff to 4.',options:[
+   {label:'Handoff to 2',desc:'2 comes off 1\'s screen; 5 hands off to 2, then rolls.',phases:[
+    {note:'1 goes straight down and sets a down screen for 2. 2 steps down to set up the defender.',moves:[{p:1,t:'screen',path:[R.sdR.spot],back:R.sdR.back},{p:2,t:'cut',sharp:true,delay:.5,path:[[19.6,7.4]]}]},
+    {note:'2 comes off 1\'s down screen toward the right wing as 5 dribbles toward 2 for the handoff. After the screen, 1 fills the right corner.',moves:[{p:2,t:'cut',sharp:true,path:[[21.2,12.6],[21,17.6],[18.4,23.6],[14.8,28],R.hoR.user]},{p:5,t:'dribble',delay:.3,path:[[4.4,30.8],R.hoR.five]},{p:1,t:'cut',delay:.35,path:[R.RC]}]},
+    {note:'Handoff: 5 hands the ball to 2, who wraps tightly around 5 and attacks the middle. 5 rolls to the rim.',handoff:[5,2],moves:[{p:2,t:'dribble',path:[[9.4,32],[6.8,31.6],[4.4,28.6],[2.4,24.4],[1,20]]},{p:5,t:'cut',delay:.4,path:[[6.6,22.6],[3,9]]}]}]},
+   {label:'Turn to 3 side',desc:'3 down screens for 4; 5 hands off to 4, then rolls, and 3 lifts.',phases:[
+    {note:'5 turns to the 3 side. 3 goes straight down and sets a down screen for 4. 4 steps down to set up the defender.',moves:[{p:3,t:'screen',path:[R.sdL.spot],back:R.sdL.back},{p:4,t:'cut',sharp:true,delay:.5,path:[[-20.4,1.8]]}]},
+    {note:'4 comes off 3\'s down screen toward the left wing as 5 dribbles toward 4 for the handoff. 3 holds after the screen. Late in 4\'s cut, 1 starts down to screen for 2.',moves:[{p:4,t:'cut',sharp:true,path:[[-21.2,6.2],[-21.2,10.4],[-20.4,15],[-18.2,21],[-14.8,27.4],R.hoL.user]},{p:5,t:'dribble',delay:.3,path:[[-4.4,30.8],R.hoL.five]},{p:1,t:'screen',delay:.45,path:[R.sdR.spot],back:R.sdR.back}]},
+    {note:'Handoff: 5 hands the ball to 4, who wraps tightly around 5 and attacks the middle. 5 rolls to the rim. Once 4 is dribbling, 3 lifts back to the left wing. As 4 drives, 2 comes off 1\'s down screen to the right wing, outside the 3-point line, ready for the kick-out. 1 fills the right corner behind 2.',handoff:[5,4],moves:[{p:4,t:'dribble',path:[[-9.4,32],[-6.8,31.6],[-4.4,28.6],[-2.4,24.4],[-1,20]]},{p:5,t:'cut',delay:.4,path:[[-6.6,22.6],[-3,9]]},{p:3,t:'cut',delay:.4,path:[[-20.4,13],R.LW]},{p:2,t:'cut',delay:.3,path:[[21.2,13],R.RW]},{p:1,t:'cut',delay:.65,path:[R.RC]}]},
+    {note:'Kick-out: 4 draws the defense on the drive and kicks it out to 2 on the right wing.',pass:[4,2]}]}]};
+})();
+/* ---------- Phase 3A: combined entry (oa-1) starts from the registry five-out (2026-12-20, coach review) ----------
+   Resolves the legacy OA_START (FIVE_OUT) dependency. Wing Entry and Dribble Handoff start from exactly this alignment, so they play as they
+   do on their own. High Entry needs its own alignment: the setup moves 5 from the right corner to the left block, 2 down to the right low
+   wing and 1 up to the high slot, so High Entry then plays from OA_REF.high exactly as it does on its own. */
+(()=>{const p=BUILTIN.find(q=>q.id==='oa-1');if(!p)return;const R=OA_REF;p.start=R.five;
+  const o=p.decision.options.find(x=>x.ref==='pg-03');if(o)o.setup=[{dur:1.7,note:'Set up the High Entry: 5 cuts along the baseline from the right corner to the left block, so 5 can lift straight up the lane. Once 5 has gone, 2 drops from the wing to the low wing, opening the right side for 1, and 1 dribbles up to the high slot. 3 and 4 hold their spacing on the left.',
+     moves:[{p:5,t:'cut',path:[[14,3.6],[5,5.6],R.BLK]},{p:2,t:'cut',delay:.35,path:perim(R.RW,R.LOW)},{p:1,t:'dribble',delay:.2,path:[[4.6,33.8],R.HS]}]}];
 })();
 
 
@@ -6369,7 +6397,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#labView').hidden&&LAB_X
    Right side cleared for 2 on the wing; 3 (left wing), 4 (left corner) and 5 (left low block) on the weak side. 1 dribbles at 2;
    2 steps toward 1 to receive; X2 jumps high into the passing lane; 2 plants and cuts behind X2; 1 hits 2 on the cut; 2 finishes. */
 const X3_PLAY={id:'lab-x3-dribble-at-backdoor',court:'hs',defense:'man',showDefense:true,focus:2,ball:1,
- start:{1:[0,28.4],2:[19.2,13.6],3:LW.slice(),4:LC.slice(),5:[-6.6,4.3]}, /* 2 starts lower on the right wing */
+ start:{1:[0,28.4],2:[19.2,13.6],3:[-17.5,17.5],4:[-21.5,3],5:[-6.6,4.3]}, /* 2 starts lower on the right wing. 3 and 4: the former Entry 02 left wing and corner, values kept unchanged when those constants were retired (Phase 3A); this lesson is reviewed in its own migration phase */
  phases:[
   {dur:1.4,note:'1 dribbles at 2. At the same time, 2 takes two convincing steps toward 1, and X2 moves with 2, slightly higher toward the ball, to deny the pass. The weak-side defenders sink toward the lane.',
    moves:[{p:1,t:'dribble',path:[[3.8,28],[7.8,25.4]]},{p:2,t:'cut',delay:.2,path:[[17.4,17]]}],
@@ -6602,42 +6630,45 @@ XA[15]={key:'xa15',copy:['DHO — Penetration & Continuity',A5_DHO],purpose:'One
   points:['Hand off and get out of the way: 1 spaces so 3 has room to attack.','2 moves up to give 3 a clear passing window.','Pass and clear: 3 empties the lane for the next attack.','2 attacks again: the second attack builds on the first.','1 reads the defender: a short step away sets up the backdoor cut.','No set ending: the action creates the opportunity, and the players read it.'],refs:[]};
 xdDef('xa15',{build:()=>({c:compile(A5_DHO)}),focus:()=>3,opt:d=>({def:false,extra:labSetBar(d.c),marks:A5_DHO.marks})});
 /* the Pistol drill demonstrates with the lesson's own PISTOL play, like Zoom */
-/* Snap (coach brief 2026-12-18): a high-post activation from the High Entry alignment (pg-03, converted to the high school court), which is unchanged.
+/* Snap (coach brief 2026-12-18): a high-post activation from the High Entry alignment (pg-03); since Phase 3A both read OA_REF.
    1 dribbles to the right slot and enters to 5 at the top of the arc (coach 2026-12-18: was the high post); 5 turns away from the entry and dribbles a step toward the action as 3 down screens for 4, and 4 reads the screen and the
    defense: straight cut, handoff or backdoor. If the backdoor is not open, 4 clears and 3 turns back toward 5 as the next option, spacing for a pass
    or coming to 5 for a handoff. Offense only; the reads are possibilities, not a sequence. One record: snapPlay() derives the five-player
    demonstration (Offensive Activation), the 3-on-0 action (5, 3 and 4, as in Actions & Live Play) and 4-on-4 Live (adds 1, the entry passer).
    Phase notes: n1 / n2 are added only when 1 / 2 are on the floor. */
 const SN_ID='aotg_snap';
-const SNAP_SRC={start:{1:[0,26.5],2:[20.7,7.7],3:[-16.8,19.8],4:[-20.8,4.1],5:[-4,8]},
- phases:[{dur:1.7,note:'5 lifts up the lane to the top of the arc.',n1:'1 dribbles to the right slot, opening the top.',moves:[{p:1,t:'dribble',path:[[4.5,26.4],[8.6,25.9],[11.9,25.1]]},{p:5,t:'cut',delay:.1,path:[[-3.2,12.6],[-1.6,18.4],[-.4,22.8],[0,25.4]]}]},
+/* Phase 3A (2026-12-20, coach review): Snap reads OA_REF, like High Entry: the same registry alignment, 1's lateral entry from the high slot toward the
+   high wide slot, 5's lift to the top, the shared weak-side down screen (direct approach, authored orientation) and the shared handoff spots.
+   Consumers: SNAP_FULL (Offensive Activation), SNAP_4 (4-on-4 Live) and SNAP (the 3-on-0 drill), which all follow automatically. */
+const SNAP_SRC={start:OA_REF.high,
+ phases:[{dur:1.8,note:'5 lifts straight up the lane to the top.',n1:'1 dribbles from the high slot toward the high wide slot, opening the top and the entry angle.',moves:[{p:1,t:'dribble',delay:.3,path:[[11.4,35.3],OA_REF.HWS]},{p:5,t:'cut',delay:.1,path:OA_REF.lift5}]},
   {dur:1.1,pass:[1,5],note:'1 enters the ball to 5 at the top. 5 turns to face the side away from the entry.'},
-  {dur:1.6,note:'3 sets a down screen for 4, angled so 4 can come up toward the ball. 4 steps in to set up the defender and reads the screen. As the screen develops, 5 dribbles a step or two toward the action.',n2:'2 lifts to the right wing to keep the floor spaced.',
-   moves:[{p:3,t:'screen',path:[[-17.3,15.4],[-17.6,10.4]],back:[.42,.91]},{p:5,t:'dribble',delay:.3,path:[[-2.4,25.2],[-4.6,24.8]]},{p:4,t:'cut',delay:.35,path:[[-19.6,4.6],[-18.2,5.4]]},{p:2,t:'cut',delay:.2,path:[[21,10.4],[21,13.4]]}]}],
+  {dur:1.6,note:'3 goes straight down and sets a down screen for 4, angled so 4 can come up toward the ball. 4 steps down to set up the defender and reads the screen. As the screen develops, 5 dribbles a step or two toward the action.',n2:'2 lifts to the right wing to keep the floor spaced.',
+   moves:[{p:3,t:'screen',path:[OA_REF.sdL.spot],back:OA_REF.sdL.back},{p:5,t:'dribble',delay:.3,path:[[-2.4,30.8],[-4.6,30.4]]},{p:4,t:'cut',sharp:true,delay:.35,path:[[-20.4,1.8]]},{p:2,t:'cut',delay:.2,path:perim(OA_REF.LOW,OA_REF.RW)}]}],
  decision:{who:4,prompt:'Player 4 — How do you use the screen?',note:'Read the screen and your defender.',options:[
   {label:'Straight cut',desc:'Come straight off the screen to the wing for the pass from 5.',phases:[
-   {dur:1.6,note:'4 comes straight up off the screen, tight to 3, into the open window on the wing. 3 steps down to the corner 4 left.',moves:[{p:4,t:'cut',path:[[-19.4,7.6],[-20.4,10.4],[-20.2,13.2],[-19.2,16],[-18,18.6]]},{p:3,t:'cut',delay:.55,path:[[-19.4,7.4],[-20.8,4.4]]}]},
+   {dur:1.6,note:'4 comes straight up off the screen, tight to 3, into the open window on the wing. 3 steps down to the corner 4 left.',moves:[{p:4,t:'cut',sharp:true,path:[[-21.2,6.2],[-21.2,10.4],[-20.6,14.6],OA_REF.LW]},{p:3,t:'cut',delay:.55,path:[[-19.8,5.2],OA_REF.LC]}]},
    {dur:1.1,pass:[5,4],note:'5 passes to 4 on the catch. 4 is ready to shoot, attack or move the ball.'}]},
   {label:'Handoff',desc:'Use the screen and keep going into a handoff with 5, then attack.',phases:[
-   {dur:1.8,note:'4 uses the screen and keeps going toward the slot as 5 dribbles to meet 4: they arrive together.',moves:[{p:4,t:'cut',path:[[-19.4,7.6],[-20.4,10.4],[-20.2,13.4],[-19,17.4],[-16.6,21.4],[-13.4,24],[-10.8,25.4]]},{p:5,t:'dribble',delay:.3,path:[[-6.2,24.6],[-8.2,24.2]]}]},
+   {dur:1.8,note:'4 uses the screen and keeps going toward the slot as 5 dribbles to meet 4: they arrive together.',moves:[{p:4,t:'cut',sharp:true,path:[[-21.2,6.2],[-21.2,10.4],[-20.4,15],[-18.2,21],[-14.8,27.4],OA_REF.hoL.user]},{p:5,t:'dribble',delay:.3,path:[[-6.4,30.2],OA_REF.hoL.five]}]},
    {dur:2,handoff:[5,4],note:'5 hands the ball to 4, who turns the corner tight and penetrates toward the middle. 5 rolls to the basket, and 3 lifts to the wing behind the drive.',n1:'1 stays spaced at the slot for the kick-out.',n2:'2 holds the right wing.',
-    moves:[{p:4,t:'dribble',path:[[-9,26.6],[-6.4,25.4],[-4,22.6],[-1.8,19.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-8.8,19.8],[-6.8,14.2],[-3.8,9.4]]},{p:3,t:'cut',delay:.45,path:[[-18.8,13.6],[-18.4,17.8]]}]}]},
+    moves:[{p:4,t:'dribble',path:[[-9.4,32],[-6.8,31.6],[-4.4,28.6],[-2.2,22.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-6.6,22.6],[-5.6,14.2],[-3.8,9.4]]},{p:3,t:'cut',delay:.45,path:[[-20.4,13],OA_REF.LW]}]}]},
   {label:'Backdoor',desc:'X4 overplays the screen or jumps the catch: plant and cut backdoor to the basket.',phases:[
-   {dur:1,note:'4 starts up toward the screen. The defender overplays it, beating 4 to the spot.',moves:[{p:4,t:'cut',path:[[-19.4,7.4],[-20.2,9.4]]}]},
-   {dur:1.4,note:'4 plants and cuts backdoor, under the screen toward the basket. 5 looks for the window.',moves:[{p:4,t:'cut',path:[[-19.2,7.8],[-16.2,5.6],[-12,4.8],[-7.4,5.2],[-3.6,6.4]]}]}],
+   {dur:1,note:'4 starts up toward the screen. The defender overplays it, beating 4 to the spot.',moves:[{p:4,t:'cut',path:[[-21.2,6.2],[-21,8.8]]}]},
+   {dur:1.4,note:'4 plants and cuts backdoor, under the screen toward the basket. 5 looks for the window.',moves:[{p:4,t:'cut',sharp:true,path:[[-19.8,5.4],[-16.4,3.8],[-12,3.8],[-7.4,4.6],[-3.6,6.2]]}]}],
    decision:{who:5,prompt:'Player 5 — Is the backdoor open?',note:'Pass only if the window is there.',options:[
     {label:'Pass to 4',desc:'The window is open: a bounce pass to 4 on the cut.',phases:[
      {dur:1,pass:[5,4],note:'5 delivers a bounce pass ahead of 4.'},{dur:1,shot:true,note:'4 finishes at the rim.'}]},
     {label:'Not open',desc:'4 clears through; 3 turns back toward 5 as the next option.',phases:[
-     {dur:1.6,note:'No pass, and that is fine: 5 keeps the ball. 4 clears through to the far corner, and 3 reads it and turns back toward 5.',moves:[{p:4,t:'cut',path:[[0,5.6],[6,5],[12,4.4],[17,3.8],[20.8,3.6]]},{p:3,t:'cut',delay:.4,path:[[-17.4,11.2]]}]}],
+     {dur:1.6,note:'No pass, and that is fine: 5 keeps the ball. 4 clears through to the far corner, and 3 reads it and turns back toward 5.',moves:[{p:4,t:'cut',path:[[0,5.4],[6,4.8],[12,4.2],[17,3.4],OA_REF.RC]},{p:3,t:'cut',delay:.4,path:[[-17.4,11.2]]}]}],
      decision:{who:3,prompt:'Player 3 — How do you get open?',note:'5 still has the ball.',options:[
       {label:'Space for the pass',desc:'Pop out to the wing for a direct pass.',phases:[
-       {dur:1.4,note:'3 pops out to the wing, outside the arc, opening a window from 5.',moves:[{p:3,t:'cut',path:[[-18.6,13.6],[-18.8,16.4],[-18.2,18.8]]}]},
+       {dur:1.4,note:'3 pops out to the wing, outside the arc, opening a window from 5.',moves:[{p:3,t:'cut',path:[[-19.8,13.8],[-20,16.4],OA_REF.LW]}]},
        {dur:1.1,pass:[5,3],note:'5 passes to 3, who catches ready to play.'}]},
       {label:'Come to 5',desc:'Move toward 5 for the handoff.',phases:[
-       {dur:1.8,note:'3 comes up toward 5 as 5 dribbles to meet 3.',moves:[{p:3,t:'cut',path:[[-16.4,13.8],[-14.6,18.4],[-12.8,22.4],[-10.8,25.4]]},{p:5,t:'dribble',delay:.3,path:[[-6.2,24.6],[-8.2,24.2]]}]},
+       {dur:1.8,note:'3 comes up toward 5 as 5 dribbles to meet 3.',moves:[{p:3,t:'cut',path:[[-16.4,14.4],[-15,20],[-13.6,26],OA_REF.hoL.user]},{p:5,t:'dribble',delay:.3,path:[[-6.4,30.2],OA_REF.hoL.five]}]},
        {dur:2,handoff:[5,3],note:'5 hands the ball to 3, who turns the corner and penetrates toward the middle. 5 rolls to the basket.',
-        moves:[{p:3,t:'dribble',path:[[-9,26.6],[-6.4,25.4],[-4,22.6],[-1.8,19.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-8.8,19.8],[-6.8,14.2],[-3.8,9.4]]}]}]}]}}]}}]}};
+        moves:[{p:3,t:'dribble',path:[[-9.4,32],[-6.8,31.6],[-4.4,28.6],[-2.2,22.4],[0,16.2]]},{p:5,t:'cut',delay:.4,path:[[-6.6,22.6],[-5.6,14.2],[-3.8,9.4]]}]}]}]}}]}}]}};
 /* keep: the players on the floor; from: the first phase; live: add the live 4-on-4 note at the end of every read */
 function snapPlay(keep,from,o={}){const off=[-30,40],ph=f=>{const g={...f,moves:(f.moves||[]).filter(m=>keep.includes(m.p))};g.note=[f.note,keep.includes(1)&&f.n1,keep.includes(2)&&f.n2].filter(Boolean).join(' ');delete g.n1;delete g.n2;if(!g.moves.length)delete g.moves;return g},
     LIVE={dur:1.6,note:'Live 4-on-4 from here: read the defense and respond. Nothing after this is scripted.'},
@@ -6646,7 +6677,7 @@ function snapPlay(keep,from,o={}){const off=[-30,40],ph=f=>{const g={...f,moves:
   return {id:o.id,name:'Snap',court:'hs',showDefense:false,bar:true,ball:o.ball||1,start,marks,phases:SNAP_SRC.phases.slice(from).map(ph),decision:dec(SNAP_SRC.decision),...(o.live4?{live4:o.live4}:{})}}
 const SNAP_FULL=snapPlay([1,2,3,4,5],0,{id:'lab-snap-5'}); /* Offensive Activation: the initial demonstration with all five */
 const SNAP_4=snapPlay([1,3,4,5],0,{id:'lab-snap-4on4',live:true}); /* 4-on-4 Live: the entry passer joins */
-const SNAP=snapPlay([3,4,5],2,{id:'lab-snap',ball:5,start:{5:[0,25.4]},live4:()=>SNAP_4}); /* 3-on-0: 5 holds the ball at the top (kept for the Snap drill record; 7th West now shows High Entry) */
+const SNAP=snapPlay([3,4,5],2,{id:'lab-snap',ball:5,start:{5:OA_REF.TOP},live4:()=>SNAP_4}); /* 3-on-0: 5 holds the ball at the top (kept for the Snap drill record; 7th West now shows High Entry) */
 /* High Entry practice card (coach briefs 2026-12-18; ids kept from its first name, Top Entry). A single 4-on-4 initiating action with 1, 2, 3 and 5 (4 is not on
    the floor). 1 starts high, just right of the middle, with the ball; 5 on the left lane line halfway up; 3 on the left wing; 2 in the left corner.
    1 dribbles toward the right wing as 5 lifts to the top; 1 passes to 5 and clears to the right wing (coach, same day: the wing, not the corner). 1 sets no screen: 3 is the only screener.

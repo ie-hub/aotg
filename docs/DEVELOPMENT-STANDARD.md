@@ -125,6 +125,7 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - New work takes spots from it: `AOTG_COURT.pos('wing','L')`, or `AOTG_COURT.align('five-out',{5:['corner','R',[-1,1.5]]})` for an intentional offset or a custom alignment. Record the reason for an offset in a comment.
   - Existing plays and legacy constants keep their authored coordinates until their phase of the migration (Product Backlog) reviews their dependencies. Do not replace them globally.
   - Position names and spots change only with coach approval.
+  - Offensive Activation takes its spots from `OA_REF` (built from the registry, Phase 3A): the five-out, the High Entry/Snap alignment, the shared weak-side down screens (spot and authored orientation) and the handoff meeting spots. Change them there, not in a play.
   - Foundations takes its spots from `FPOS` (built from the registry). When an offensive spot moves, re-place the defenders relationally: an on-ball defender keeps the same offset toward the basket; an off-ball defender keeps the same help share and depth relative to assignment and ball. Never move the offense and leave the defense behind.
 - **Defenders react to every action.** Do not manufacture outcomes with inactive defenders. A defender within about 3.6 ft of the passer never blocks a pass.
 - **No overlaps or teleports.** Players and defenders keep at least 2 ft apart, apart from screens and handoffs.
