@@ -224,6 +224,18 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - Take It to the Court reframed as developing and applying the principles;
   - Help Defender Reads moved after it under Coaching Resources.
 - **Phase 4, retained:** the larger Team Development architecture improvements (connecting the page's principles, lessons and practice activities more deeply; no new Motion category until a brief).
+- **Four-diagram comparison (refined 2026-12-20):** Stationary offense, Screen down, Potential backdoor, Corner-to-wing flare. The diagrams are conceptually approved; **their movement paths are not coach-approved.** They are drawn from existing data (Help Defender Reads and the Corner-to-Wing Flare drill), with no local corrections.
+- **Unresolved movement and screening work (future shared development, GDE-compatible; not to be fixed locally on this page):**
+  - direct, purposeful approaches to screening locations;
+  - effective screen angles relative to the defender, cutter and ball;
+  - convincing V-cuts with distinct plants and changes of direction;
+  - tight paths coming off screens;
+  - effective flare-cut paths and destinations;
+  - backdoor cuts that exploit defensive positioning;
+  - appropriate screener relocation and subsequent lifts;
+  - coordination of off-ball movement with penetration;
+  - consistency between static diagrams and animated movement.
+  When these are resolved in the shared movement utilities and scenario data, the comparison follows automatically.
 - **Phase 3C dependency:** the comparison draws Help Defender Reads' shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`, currently 35 degrees) and 4's cut (`LAB_SD_CUT`). It follows automatically when Phase 3C reviews that screen angle.
 
 ## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)

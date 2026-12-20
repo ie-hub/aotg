@@ -2533,12 +2533,18 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbWItem p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 #noblesvilleView .nbQ{margin:clamp(22px,2.6cqi,34px) 0;padding:2px 0 2px 18px;border-left:5px solid var(--accent)}
 #noblesvilleView .nbQ p{margin:4px 0 0;font:clamp(26px,2.6cqi,36px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
-#noblesvilleView .nbWPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2cqi,28px)}
+#noblesvilleView .nbWPair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6cqi,24px)} /* four diagrams across; two, then one, on narrower screens */
+@media (max-width:1180px){#noblesvilleView .nbWPair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#noblesvilleView .nbWPair{grid-template-columns:1fr}}
 #noblesvilleView .nbWFig{margin:0;min-width:0}
 #noblesvilleView .nbWFig canvas{display:block;width:100%;border-radius:5px}
 #noblesvilleView .nbWFig h3{font-size:16px;margin:10px 0 4px}
 #noblesvilleView .nbWFig p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
 #noblesvilleView .nbSrc{margin:12px 0 0;font-size:13px;color:var(--mute)}
+#noblesvilleView .nbTake{margin-top:clamp(22px,2.6cqi,34px);padding:clamp(22px,2.6cqi,36px) clamp(20px,2.8cqi,40px);background:#C53D25;color:#F5F3EE;border-radius:5px} /* significant teaching takeaway: reserved treatment, not for general use */
+#noblesvilleView .nbTake h3{margin:0 0 10px;font:clamp(30px,3.2cqi,46px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
+#noblesvilleView .nbTake p{margin:0;max-width:72ch;font-size:16px;line-height:1.55;color:#F5F3EE}
+#noblesvilleView .nbTakeK{margin-top:12px!important;font-weight:700}
 #noblesvilleView .nbR{background:#252525;color:#F5F3EE}
 #noblesvilleView .nbR .nbHead p{color:#AAA79F}
 #noblesvilleView .nbRGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(14px,1.6cqi,22px)}
@@ -4924,19 +4930,31 @@ const NB7W={
     items:[['Move with the action.','Time your movement to complement penetration, screens and ball movement.'],['Make the defense work.','Create situations where defenders must account for multiple offensive threats at the same time.'],
       ['Create opportunities for others.','A screen, cut or relocation can create an advantage even when you never receive the ball.'],['Preserve spacing.','Movement should improve opportunities rather than take away space or bring additional defenders into the action.']],
     q:'How can I help create an advantage without the ball?',
-    compare:[['alone','Penetration alone','1 drives to the middle while the weak side stands still. X3 and X4 can sink toward the drive with nothing else to guard.'],
-      ['action','Penetration with weak-side action','As 1 drives, 3 screens down and 4 cuts off the screen into the wing 3 left. X3 and X4 now have to defend the drive, the screen and the cut at the same time.']],
-    src:'Same alignment, same drive: Help Defender Reads, middle penetration with X3 sinking into help. Dashed: the screen down and the cut as the drive develops.'},
+    compare:[['still','Stationary offense','1 drives and the weak side holds its spacing. X3 can help, stunt and recover; X4 can sink deeper or rotate. With no screens or cuts to handle, the defense can give the ball more attention.'],
+      ['screen','Screen down','As 1 drives, 3 screens down for 4. X3 has to choose between the drive and 3; X4 has to get through the screen while the ball comes at the lane.'],
+      ['backdoor','Potential backdoor','If X3 turns toward the drive, 3 can cut behind X3 to the rim. If 3 goes, 4 reads it and can lift into the space 3 leaves.'],
+      ['flare','Corner-to-wing flare','As 1 drives, 4 comes up from the corner and sets a flare screen on X3. 3 sets up the defender and flares toward the corner, while the weak side is also needed on the drive.']],
+    src:'Same alignment and drive in all four (Help Defender Reads, middle penetration). Dashed paths are possibilities, not a sequence. The flare is the Corner-to-Wing Flare drill, mirrored to this side. Movement paths are not yet coach-approved.',
+    takeaway:{h:'Make the defense do more.',p:'When the ball moves or penetration develops, purposeful off-ball movement forces defenders to divide their attention. They must contain the ball, navigate screens, recognize cuts, communicate and adjust their responsibilities — often at the same time.',k:'The goal isn\'t more movement. It\'s more effective movement.'}},
   read:{title:'Coaching Resources',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'}]}, /* Baseline Penetration off this page for now (coach 2026-12-18); the lesson stays in Basketball IQ. Return it here once it is refined to Help Defender Reads' standard (roadmap). Entry: {lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'} */
   court:{title:'Take It to the Court',note:'Develop and apply these principles in practice.',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
-/* Playing Without the Ball comparison (7th West, coach brief 2026-12-20). No new basketball data: both frames are the approved Help Defender Reads read
-   "Sinking into help: middle drive" (the same alignment, drive and defense Purposeful Movement uses). 'action' adds that lesson's shared screen down
-   (LAB_SD_SCREEN, LAB_SD_BACK) and 4's cut off it (LAB_SD_CUT) as dashed potential paths. The read lives in the original lesson (LAB_X 1), so LAB_X is
-   pinned to it only while the frame is read, then restored. */
+/* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). No new basketball data. Every frame is the approved Help Defender
+   Reads read "Sinking into help: middle drive" (alignment, drive and defense); 1's remaining drive is the shared R3_DRV. The dashed paths come from existing data:
+   screen: that lesson's screen down (LAB_SD_SCREEN, LAB_SD_BACK) and 4's cut (LAB_SD_CUT); backdoor: its backdoor potential (R3_POT.backdoor) and 4's lift
+   to the wing 3 vacates (the standard perim() relocation between R3 spots), shown as a read; flare: the Corner-to-Wing Flare drill (MPW_PLAY), whose 3 and 4
+   start at the mirror image of R3's, mirrored to this side. still: shading only, at X3 (LAB_X3_GAP) and X4 (derived from the shared screen-spot offset).
+   Movement paths are not coach-approved (roadmap). The read lives in the original lesson (LAB_X 1), so LAB_X is pinned to it only while the frame is read. */
 function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const keep=LAB_X;let R=null;try{LAB_X=1;const j=labLooks().findIndex(l=>l.label==='Sinking into help: middle drive');if(j>=0)R=labRead(j)}finally{LAB_X=keep}if(!R)return;
-  const pv=kind==='action'?[{p:3,kind:'screen',path:LAB_SD_SCREEN,back:LAB_SD_BACK,label:'Screen down',dx:5.4,dy:1.4},{p:4,kind:'cut',path:LAB_SD_CUT.path,label:'Cut',dx:-4.2,dy:-7.6}]:[];
-  fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,focus:1,preview:pv}))}
+  const M=p=>[-p[0],p[1]],X3=LAB_X3_GAP,X4=[LAB_SD_SPOT[0]-LAB_SD_OFF[0],LAB_SD_SPOT[1]-LAB_SD_OFF[1]],drive={p:1,kind:'cut',path:R3_DRV.slice(-3)},pv=[drive],notes=[];
+  if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4;notes.push(['X3: help · stunt · recover',X3[0]-1,X3[1]+5.4],['X4: deeper help · rotate',X4[0]+6.4,X4[1]-4.6])}
+  else if(kind==='screen'){pv.push({p:3,kind:'screen',path:LAB_SD_SCREEN,back:LAB_SD_BACK,label:'Screen down',dx:5.4,dy:1.4},{p:4,kind:'cut',path:LAB_SD_CUT.path,label:'Cut',dx:-4.2,dy:-7.6});notes.push(['X3: ball or 3?',X3[0]+.6,X3[1]+4.4],['X4: through the screen',X4[0]+4.2,X4[1]-4.4])}
+  else if(kind==='backdoor'){pv.push({...R3_POT.backdoor,label:'Backdoor',dx:-1.4,dy:2.6},{p:4,kind:'cut',path:perim(R3[4],R3[3]),label:'Lift (read)',dx:4.8,dy:-9});notes.push(['X3 turns to the ball',X3[0]+.4,X3[1]+4.4])}
+  else if(kind==='flare'){const F=MPW_PLAY.phases,mv=(i,n)=>(F[i].moves||[]).find(m=>m.p===n),sc=mv(0,4),cut=[0,1,2,3].flatMap(i=>(mv(i,3)||{path:[]}).path).map(M);
+    pv.push({p:4,kind:'screen',path:sc.path.map(M),back:M(sc.back),label:'Flare screen',dx:5.8,dy:-1},{p:3,kind:'cut',sharp:true,path:cut,label:'Flare',dx:3.4,dy:1.2});notes.push(['X3 caught inside',X3[0]-.6,X3[1]+4.4])}
+  const under=kind==='still'?x=>{const zone=(c,rx,ry,rot)=>{x.save();x.translate(c[0],c[1]);x.rotate(rot);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(229,154,128,.30)');g.addColorStop(1,'rgba(229,154,128,0)');x.scale(rx,ry);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()};
+    zone([(X3[0]+R3[3][0])/2+3,X3[1]+.8],10,4.2,-.08);zone([X4[0]+5,X4[1]+.6],7.6,4.6,.1)}:null;
+  fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,paths:false,focus:1,preview:pv,...(under?{under}:{}),extra:x=>notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))}))}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');
   {const pr=cel('div','nbPri');NB7W.priorities.forEach(([t,d])=>{const a=cel('div','nbPriItem'),h=cel('h2');h.append(t.slice(0,-1),cel('span',null,'.'));a.append(h,cel('p',null,d));pr.append(a)});pg.append(pr)}
@@ -4950,7 +4968,8 @@ RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k
     W.items.forEach(([t,d])=>{const a=cel('div','nbWItem');a.append(cel('h3',null,t),cel('p',null,d));g.append(a)});
     const q=cel('div','nbQ');q.append(cel('span','mono','Primary coaching question'),cel('p',null,W.q));
     const pr=cel('div','nbWPair');W.compare.forEach(([k,h,d])=>{const f=cel('figure','nbWFig'),cv=cel('canvas',null,null,{'data-nbw':k,role:'img','aria-label':h+'. '+d}),fc=cel('figcaption');fc.append(cel('h3',null,h),cel('p',null,d));f.append(cv,fc);pr.append(f)});
-    s.append(g,q,pr,cel('p','nbSrc',W.src))}
+    const tk=cel('div','nbTake');tk.append(cel('h3',null,W.takeaway.h),cel('p',null,W.takeaway.p),cel('p','nbTakeK',W.takeaway.k));
+    s.append(g,q,pr,cel('p','nbSrc',W.src),tk)}
   /* 3. Take It to the Court: Help Defender Reads' court cards, from the same list (hdrCourt) */
   {const s=sec('nbC','03',NB7W.court),{plays,groups}=hdrCourt();let n=0;
     groups.forEach(([gn,ds])=>{const gp=cel('div','nbGrp'),gh=cel('div','nbGrpH'),g=cel('div','oaGrid');gh.append(cel('h3',null,(NB7W.court.titles||{})[gn]||gn),cel('p',null,NB7W.court.groups[gn]||''));gp.append(gh,g);s.append(gp);

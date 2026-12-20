@@ -4,6 +4,26 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: purposeful off-ball movement refinement (coach review)
+
+Changes the 7th West page only.
+
+- **Four-diagram comparison.** The page had two diagrams; the coach confirmed building all four. They share one alignment and drive (Help Defender Reads, "Sinking into help: middle drive"; 1's drive from the shared `R3_DRV`). They sit four across on wide screens, two across below 1180 px, and one across below 600 px.
+  - **A, Stationary offense:** 1's drive path, soft shaded coverage areas at X3 and X4, and two labels: "X3: help · stunt · recover" and "X4: deeper help · rotate". The caption presents held spacing neutrally: the defense can give the ball more attention.
+  - **B, Screen down:** the lesson's shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`) and 4's cut (`LAB_SD_CUT`), labelled "X3: ball or 3?" and "X4: through the screen".
+  - **C, Potential backdoor:** the lesson's backdoor potential (`R3_POT.backdoor`) and 4's lift into the wing 3 vacates (the standard `perim()` relocation), labelled "Lift (read)" and described as a read.
+  - **D, Corner-to-wing flare:** the Corner-to-Wing Flare drill's flare screen and cut (`MPW_PLAY`), mirrored to this side. That drill's 3 and 4 start at the exact mirror of the lesson's, so the mirror is exact. Labelled "X3 caught inside".
+- **Movement paths are not coach-approved.** The source line says so. The nine movement and screening issues from the brief are recorded in the roadmap for future shared development. Nothing was corrected locally.
+- **Teaching takeaway band:** "Make the defense do more." It sits directly beneath the comparison, full width, in the AOTG red (`#C53D25`, the light-mode accent) with off-white text, a 5 px radius and comfortable padding. It is reserved for significant teaching takeaways, and the CSS says so.
+- **New copy for coach approval:** the four captions, the on-court labels and the source line.
+- **Unchanged:** the registry, the positioning engine, the shared scenario data, other lessons, and the drill animations and controls.
+- **Validated:**
+  - all four diagrams draw at 1440, 900 and 390 px;
+  - the band renders at desktop and phone;
+  - the figures draw correctly after a visit to Help Defender Reads V2, and `LAB_X` is restored;
+  - a Take It to the Court card still plays;
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: Team Development pilot (coach review)
 
 A content and presentation update to the 7th West page only; separate from the court registry migration.
