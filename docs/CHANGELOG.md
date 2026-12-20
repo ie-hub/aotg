@@ -4,7 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
-## 2026-12-20 — Phase 3A pilot: Wing Entry & Cut Through migrated to the court registry (coach review)
+## 2026-12-20 — Phase 3A: Wing Entry & Cut Through approved
+
+- The coach approved the registry-based Wing Entry & Cut Through (a05c309). The remaining Offensive Activation entries and `OA_START` are not yet migrated.
+
+## 2026-12-20 — Phase 3A pilot: Wing Entry & Cut Through migrated to the court registry (approved)
 
 - **Problem found:** `pg-01` was authored on the old NBA-sized court and converted at load time by `courtMap`. The conversion put both corners at (±18.9, 4.1), 18.9 ft from the rim and inside the 19.75 ft arc. The wings were at 20.0 ft, barely outside, and the top at (0, 26.5).
 - **Now:** `pg-01` is a high-school-court play (`court:'hs'`, no conversion, so nothing is scaled twice). Its start is `AOTG_COURT.align('five-out')`: top (0, 31), wings (±19.5, 19), corners (±21.5, 3).
