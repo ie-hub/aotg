@@ -4628,6 +4628,9 @@ $('#bDup').onclick=()=>{const c=JSON.parse(JSON.stringify(strip(cur)));c.name=(c
    Routes, theme, navigation, library, bookmarks, resources and player view. Everything here reads the existing data
    (window.OA_RULES, BUILTIN, custom plays) and calls the existing engine functions; it adds no basketball content and
    does not change compile/flatten, choices, T, playing or stopAt semantics. */
+/* Pages temporarily hidden from the public site (coach brief 2026-12-20). Their content, styles, routes and code stay. A hidden page's nav item
+   is not shown and any route to it opens HOME_ROUTE instead. To restore a page, remove it from this set. */
+const PAGE_OFF=new Set(['philosophy','overview']),HOME_ROUTE='foundations',pageTo=r=>PAGE_OFF.has(r)?HOME_ROUTE:r;
 const CIQ={route:'overview',autoRail:false,before:null,libQ:'',libCat:'All',libSt:'All'};
 const ENGINE_ROUTES=['lesson','studio']; /* Offensive Activation is a page of its own since 2026-12-17 (the collection); the play view is Play Studio's and lessons' */
 const ciqStore={get(k,d){let raw=null;try{raw=localStorage.getItem(k)}catch(e){return d}if(raw==null)return d;
@@ -4705,14 +4708,14 @@ $('#navScrim').onclick=()=>closeDrawer(true);
     try{await navigator.clipboard.writeText(info);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=info;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
     b.textContent=ok?'Copied':'Copy failed';clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=label,1400)}})();
 mqMobile.addEventListener('change',()=>{document.body.classList.remove('drawer');syncNavBtn();requestAnimationFrame(size)});
-document.querySelectorAll('#appnav [data-route]').forEach(b=>b.onclick=()=>{const r=b.dataset.route;ciqGo(r==='studio'?'studio':r)});
+document.querySelectorAll('#appnav [data-route]').forEach(b=>{if(PAGE_OFF.has(b.dataset.route))b.hidden=true;b.onclick=()=>{const r=b.dataset.route;ciqGo(r==='studio'?'studio':r)}});
 $('#rBack').onclick=()=>ciqGo('library');
 function setNavCurrent(){const m={lesson:'library',activation:'library',lab:'library'};const c=m[CIQ.route]||CIQ.route;
   document.querySelectorAll('#appnav [data-route]').forEach(b=>{if(b.dataset.route===c)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function hidePages(){document.querySelectorAll('#content>.page').forEach(x=>x.hidden=true)}
 /* lesson-specific notifications do not follow the coach to another page */
 function clearLessonToast(){const e=document.getElementById('ciqToast');if(e&&e.dataset.scope==='lesson')e.hidden=true}
-function ciqGo(r,o={}){clearLessonToast();
+function ciqGo(r,o={}){r=pageTo(r);clearLessonToast();
   if(CIQ.route==='library'&&r!=='library')CIQ.libScroll=mqMobile.matches?window.scrollY:$('#content').scrollTop;
   if(edit&&r!=='studio'&&ENGINE_ROUTES.includes(r)){if(!confirm('You have an unsaved play open in Play Studio. Discard it and continue?'))return;$('#eCancel').click()}
   closeDrawer(false);CIQ.route=r;document.body.dataset.route=r;const eng=ENGINE_ROUTES.includes(r);

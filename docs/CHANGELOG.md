@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Approach and Overview temporarily hidden
+
+- **Flag:** `PAGE_OFF` (beside the router, like `FDN_OFF` and `LAB_OFF`) hides Approach (`philosophy`) and Overview (`overview`).
+- **Effect:** their nav items are not shown. Any route to them, including the site's blank address that used to open Approach and the old Overview fallbacks, opens Foundations (`HOME_ROUTE`) instead.
+- **Kept:** content, styles, markup, routes and render code are unchanged.
+- **Restore:** remove a page from `PAGE_OFF`. If Approach returns as the landing page, also set `HOME_ROUTE` back.
+- **Validated:** `#/`, `#/philosophy`, `#/overview` and unknown addresses open Foundations; other routes are unaffected; both nav items are hidden; no console errors.
+
 ## 2026-12-20 — Phase 2: Foundations migrated to the court registry (for coach review)
 
 - **Single source:** a new `FPOS` (top, slots, wings, corners) is read from `AOTG_COURT`. Foundations no longer uses the legacy `TOP`/`RS`/`LS`/`RW`/`LW` constants, which stay untouched for Offensive Activation and Basketball IQ (Phase 3).

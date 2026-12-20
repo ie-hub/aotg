@@ -213,6 +213,10 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
 5. **Phase 5, dynamic positioning engine:** let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
 
+## Hidden pages (recorded 2026-12-20)
+
+- **Approach and Overview** are temporarily hidden from the public site with `PAGE_OFF` in `index.html`. All content and code are kept. Restore either by removing it from the set (and resetting `HOME_ROUTE` if Approach becomes the landing page again).
+
 ## Next
 - **Initial Practice Analytics** (Phase 1): built and approved 2026-12-16. Time follows each activity's one primary category; secondary tags never add minutes.
 - **Curriculum (Phase 2; the main effort after analytics, and after coach approval of the baseline):**
