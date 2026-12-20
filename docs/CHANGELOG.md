@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 2 cleanup
+
+- **Defensive Positioning, Ball on the Wing (`dpWing`):** every defender's movement now runs from its faded starting spot (`DF_TOPD`) to its new spot (`DF_WING.def`). X3's move previously started at (-14.1, 18.9) instead of its faded spot (-10.5, 21.9). X2, which moved without a drawn path, now has one. The five moves are generated from the two shared definitions, so they cannot drift apart again.
+- **Court Positioning & Terminology:** the introductory statement now reads "A shared language for describing locations on the floor. These reference positions provide a starting point for understanding spacing and movement."
+- **Phase 3C dependency recorded:** the Help Defender Reads values still copied in Foundations (`FDN4_CD`, `FDN6_D`, `FDN4_C[1]`, and the Timing frames' 2 and 1 positions and drive points) are kept deliberately. They are marked in code and listed under the registry migration's Phase 3C in the backlog, to be consolidated when the interactive lessons migrate. No values changed.
+- **Validated:** the rendered Ball on the Wing diagram (all five paths start on the faded spot and end on the defender), and the new statement on the page. No console errors. Phase 3 not started.
+
 ## 2026-12-20 — Development governance: CLAUDE.md and GDE readiness
 
 - **New `CLAUDE.md`** (project root, loaded at the start of every Claude Code session in this folder):
