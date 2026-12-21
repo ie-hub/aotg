@@ -131,6 +131,8 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
     - From the plant to the screener's shoulder is one direct or slightly concave movement, shoulder to shoulder. No extra bends, weaving or artificial waypoints.
     - Reads off the same screen share the setup, screen, approach and timing. They part where the cutter reads the screen.
     - The exit carries the cutter's momentum into available space.
+    - **A cut into open space is one movement that bends around the screener (approved by the coach 2026-12-21, from Screen Down's straight cut).** From the plant to the catch, use a single even, slight bow: the cutter pushes out of the plant, curves around the screener and finishes back toward the ball. Never run in close to the screener and then bend away.
+    - **The path comes first and the screen meets it.** Keep the screener at contact distance from the defender, and place the screen where the cutter's path comes off shoulder to shoulder. Do not move the path to fit the screen.
     - Judge screen spot, orientation, plant, approach, contact and exit together. Do not force an angle or a waypoint that hurts the execution.
     - The screener is stationary before the cutter arrives, holds until the cutter clears, then relocates.
   - Existing local movement code stays as it is until its migration phase (`PRODUCT-BACKLOG.md`, local movement definitions).

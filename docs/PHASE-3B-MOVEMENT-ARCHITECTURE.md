@@ -375,9 +375,9 @@ The like-for-like screen and catch land within 0.25 ft of the approved Screen Do
 - The checks flag two Help Defender Reads situations. X4 denying above 4 (dribble toward 3): 4 passes 2.3 ft from X4, and the look calls for a backdoor. X4 fully committed to the lane (-9, 7.8): the turn at the plant is only 70° and the cut ends high. The definition does not choose another action.
 - Integration needs `part` support in `compile()`/`stateAt()`, and a check in AOTG's own renderer.
 
-## 10. Screen Down: straight cut with the curve reversed (2026-12-21; Basketball Lab only, for coach review)
+## 10. Screen Down: straight cut with the curve reversed (approved by the coach 2026-12-21; Basketball Lab only, not integrated)
 
-`screen-down` 0.3.0 with module `AOTGMovement` 0.4.0. The coach did not approve 0.2.0's straight cut, and noted that its shape after the plant, mirrored, would be much closer. The Lab shows the current (`straight`) and proposed (`straight-proposed`) cuts side by side. Starting spots, V-cut, plant, the curl and `ball-screen.high` are unchanged.
+`screen-down` 0.3.0 with module `AOTGMovement` 0.4.0. The coach did not approve 0.2.0's straight cut, and noted that its shape after the plant, mirrored, would be much closer. The Lab showed the earlier and proposed cuts side by side; "current" below is the 0.2.0 cut. Starting spots, V-cut, plant, the curl and `ball-screen.high` are unchanged.
 
 ### Proposed
 
@@ -393,14 +393,25 @@ The like-for-like screen and catch land within 0.25 ft of the approved Screen Do
 
 Validated: no weaving; static, playback, phase and mirrored paths agree (0.00 ft); the curl, the current straight cut and `ball-screen.high` resolve exactly as before, both sides.
 
-### For the coach to decide
+### Approval and status
 
-1. **One screen for both reads.** The curl was left unchanged, so its screen is still at the current spot, 0.4 to 1.5 ft from the proposed one. Both reads should share one screen (Development Standard §4): move the curl's screen the same step, or accept a slightly wider straight cut.
-2. **Screen angle.** It is flatter than before (4 to 17°), and nearly parallel to the baseline with the ball at the nail. The provisional reference is 25-30°.
+- The straight cut is approved as shown, screen spot included. In `screen-down` 0.4.0 it is the definition's `straight` read, with the same geometry. The earlier cut is removed (kept in the Lab's backups).
+- The principle is in Development Standard §4.
+- The approval covers the Lab definition only. Integration needs its own brief.
 
-### On approval
+### Open: the curl's screen
 
-`straight-proposed` replaces `straight`, and the principle goes into Development Standard §4: a cut off a screen is one movement from the plant that bends around the screener into space, and the screen is set where that path comes off the shoulder. It is not recorded there yet.
+The curl is unchanged, so its screen is 0.4 to 1.5 ft from the approved straight cut's. 3 cannot know which way 4 will go, so both reads should share one screen. `curl-matched` (module 0.5.0, `screenFrom`) shows the same curl off the approved screen, beside the current one, for the coach to decide:
+
+| Situation | Screen moves | Angle | Turn at the plant | Matched curl: 4 to 3 / X4 |
+|---|---|---|---|---|
+| Ball at the nail | 1.53 ft | 11.7° → 3.8° | 92° → 109° | 2.50 / 4.51 ft |
+| Ball on the wing | 0.77 ft | 18.1° → 10.6° | 96° → 105° | 2.50 / 3.78 ft |
+| End of the drive | 0.36 ft | 20.6° → 17.2° | 94° → 99° | 2.50 / 3.29 ft |
+
+The catch in the lane and 3's relocation are the same. No weaving; static, playback, phase and mirrored paths agree (0.00 ft).
+
+The 25-30° angle stays a provisional reference. The approved straight cut's screen is flatter (4 to 17°).
 
 ### Limits
 

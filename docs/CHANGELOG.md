@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down straight cut approved (Basketball Lab; docs only)
+
+- **Approved:** the straight cut that bends around 3 to the wing. It is now the `straight` read of `screen-down` 0.4.0 in the Lab. Not integrated; `index.html` is unchanged.
+- **Development Standard §4:** a cut into open space is one movement that bends around the screener, and the screen is set where that path comes off the shoulder.
+- **For coach review:** the curl off the same screen (`curl-matched`, movement module 0.5.0), beside the unchanged curl.
+
 ## 2026-12-21 — Phase 3B.2: Screen Down straight cut with the curve reversed (Basketball Lab; docs only)
 
 - **Basketball Lab:** `screen-down` 0.3.0 on movement module 0.4.0 adds a proposed straight cut beside the current one: one movement from the plant, bending around 3 to the wing, with the screen set where that path comes off the shoulder. For coach review.
