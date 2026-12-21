@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Action Engine: Continuous Motion prototype (Basketball Lab only)
+
+- **Experimental, for coach review:** a third Lab mode, Actions, generates a continuous five-player offense from the approved High Ball Screen start. Not in AOTG; the application is unchanged.
+- **Documented:** the three-layer design in Product Architecture; what is built, what is not and the known problems in the backlog; the authorized exception in Development Standard §15.
+- The roadmap is unchanged. Phase 3B.3 has not started.
+
 ## 2026-12-21 — Phase 3B.2 closed: one screen for Screen Down and Curl
 
 - **Approved and integrated:** the straight cut and the curl come off one screen, angled about 15° toward the ball (`screen-down` 1.1.0, movement module 0.7.0). The straight cut's movement is unchanged.

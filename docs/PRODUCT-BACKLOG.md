@@ -315,7 +315,24 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 ## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)
 
 - A future engine that reasons about court geometry, positions, player relationships, movement, timing, screening, passing, defensive states and decision points. Requirements and readiness rules: Development Standard §15.
+- **Authorized exception (coach 2026-12-21):** the experimental Action Engine prototype below, in the private Lab only. It does not authorize the rest.
 - **Not to be built or integrated until it is explicitly authorized.** Until then, development keeps the data reusable, and coach-approved scenarios stay intact as reference and validation cases.
+
+## Action Engine: Continuous Motion prototype (2026-12-21, experimental, for coach review)
+
+A temporary branch from the roadmap, in the private Basketball Lab only. Design: `PRODUCT-ARCHITECTURE.md`, last section. The phased plan is unchanged; Phase 3B.3 still needs authorization.
+
+- **Built:** passes (through cut, screen away, relocate), kick-outs, reversals, perimeter dribble, dribble at a teammate (handoff, backdoor), middle penetration, high and wing ball screens (roll, pop), screen down (straight, curl), screen away, basket cut, spacing moves, 5 following the ball.
+- **Not built:** designed return pass, flare (3B.3), High Entry, Snap, Zoom, post entry, baseline penetration, slip and re-screen, defense, reads and shots.
+- **Extended runs (60 sequences, 3 minutes each):** 58 different openings; players 1 to 4 each start 22 to 25% of ball actions, 5 starts 6%; no unplanned contact; no perimeter move through the three-point area; two or more off-ball players in the lane 0.2% of the time.
+- **Known problems, for the coach's review:**
+  - Most movement is provisional or adapted: about 1% of actions are exactly an approved definition with its own players and spot.
+  - A ball action starts about every 1.6 s. This may be too quick for a teaching picture.
+  - A handler can wait up to 3 s when every outlet is still moving.
+  - From the approved start nobody is one pass away on the wing, so a wing entry comes after a short dribble or a fill.
+  - 5 is the only screener for the ball and never posts up for a pass.
+  - With no defense, cuts and backdoors are chosen from spacing, not from how a defender plays. The screens use the module's assumed defender position.
+- **Next, only if approved:** coach review of the provisional movements; more of the brief's action list; then defense, decisions and scoring under Phase 5.
 
 ## Hidden pages (recorded 2026-12-20)
 
