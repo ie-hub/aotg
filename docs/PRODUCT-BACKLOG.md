@@ -275,7 +275,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - potential dribbles need labels;
   - the roll and pop legs;
   - defensive movement;
-  - the off-ball recipes (screen down, flare, backdoor, lift);
+  - the off-ball recipes (flare, backdoor, lift). Screen down: piloted in the Lab 2026-12-21 (`screen-down` 0.1.0, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §9), for coach review; integration needs its own brief and `part` support in `compile()`;
   - the Lab's Actions and Dynamics modes, when authorized.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
   - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;

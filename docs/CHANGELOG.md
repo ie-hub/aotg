@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down pilot in the Basketball Lab (docs only, for coach review)
+
+- **Basketball Lab:** a `screen-down` 0.1.0 definition (one screen; straight cut or curl) on movement module 0.2.0, compared with the Screen Down and Curl drills and Help Defender Reads. `index.html` is unchanged.
+- **`sync.py`:** computes the Screen Down references from AOTG's own code, and allows the Lab's movement module to be ahead of AOTG only with a higher version.
+- **Docs:** `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §9 (rules, results, differences for the coach, limits), Development Standard §4, roadmap.
+
 ## 2026-12-21 — High Ball Screen: the drive runs to the attack target (`ball-screen.high` 0.2.0, approved)
 
 - **Shared definition, changed in the Basketball Lab and integrated by copying the block:** live play begins at the attack target shown in Creating Advantages With Ball Screens (was 35% of the way from the corner turn). The drive takes 1.8 s (was 1.2) for 21.4 ft (was 14.6), so the speeds stay about the same. 4-on-4 and 5-on-5, native and mirrored, all read it.
