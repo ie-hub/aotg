@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down rebuilt after coach review (Basketball Lab; docs only)
+
+- **Not approved:** `screen-down` 0.1.0. Its straight cut followed the tightest clear route instead of sound basketball movement.
+- **Basketball Lab:** `screen-down` 0.2.0 on movement module 0.3.0: V-cut at the defender, plant, burst, one direct run at the screener's shoulder, then the read. Clearance is only a check. Straight cut and curl are shown side by side. For coach review; `index.html` is unchanged, and `ball-screen.high` resolves as before.
+- **Development Standard §4:** principles for movement off a screen, for every future screening action.
+- **Docs:** `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §9 rewritten, roadmap status.
+
 ## 2026-12-21 — Phase 3B.2: Screen Down pilot in the Basketball Lab (docs only, for coach review)
 
 - **Basketball Lab:** a `screen-down` 0.1.0 definition (one screen; straight cut or curl) on movement module 0.2.0, compared with the Screen Down and Curl drills and Help Defender Reads. `index.html` is unchanged.

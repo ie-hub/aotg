@@ -320,57 +320,57 @@ The coach approved the integrated geometry and asked for 1's scripted drive in H
 
 **Note:** 1 arrives at speed and is then held at the live point, because nothing after it is scripted.
 
-## 9. Phase 3B.2: Screen Down pilot (2026-12-21; Basketball Lab only, for coach review)
+## 9. Phase 3B.2: Screen Down pilot (2026-12-21; Basketball Lab only, not integrated)
 
-`screen-down` 0.1.0 with module `AOTGMovement` 0.2.0. Nothing is integrated: AOTG still runs module 0.1.0 and its own drills. `ball-screen.high` resolves exactly as before under 0.2.0.
+**First version not approved.** `screen-down` 0.1.0 (module 0.2.0) drew the straight cut as the tightest collision-free route around a screen set toward the inside. The coach did not approve it: it put clearance and short distance ahead of basketball movement, and 4 bent in toward 3 and back out.
 
-**References:** the Screen Down and Curl drills (`MPS_PLAY`, `MPC_PLAY`), Help Defender Reads' calculated screen (`v2SdGeo`), 7th West's alignment and drive. `sync.py` computes them by running AOTG's own code.
+**Second version, for coach review:** `screen-down` 0.2.0 with module `AOTGMovement` 0.3.0. AOTG still runs module 0.1.0 and its own drills. `ball-screen.high` resolves exactly as before.
 
-### The rules
+### How the movement is built, in basketball order
 
-- **Placement:** 3 ft from X4 (contact), mostly on X4's route out to the wing and 30% of the way toward the route inside to the curl.
-- **Orientation:** halfway between square to X4 and back to the ball (Help Defender Reads' approved rule), independent of 3's approach. The 25–30° reference is checked, never forced.
-- **Approach:** direct, with a 1 ft bow toward the middle.
-- **V-cut:** 4.2 ft toward the basket and one plant; shorter only when X4 leaves less than 3.5 ft of room.
-- **Use:** as tight as possible, 2.5 ft from 3, without running through X4 (also 2.5 ft).
-- **Reads:** one screen, two reads. Straight cut to the registry wing; curl around 3 to the approved catch in the lane.
-- **Relocation:** 3 leaves when 4 is past and 3.5 ft away. Straight cut: 3 fills the corner. Curl: 3 pops to the wing.
-- **Timing:** the V-cut ends as the screen is set (1.4 s); 4 bursts from the plant and gathers for the catch.
+1. **V-cut.** 4 steps in at X4, toward the basket, until about 4 ft away, then plants. A deeper X4 needs a longer step (3 to 5.5 ft).
+2. **Screen.** 3 ft from X4 (contact), on X4's way out to the wing 3 just left. Turned halfway between square to X4 and back to the ball (Help Defender Reads' approved rule). Direct approach with a 1 ft bow. The angle is a result; 25-30° is only a reference.
+3. **Plant and burst.** 3 is set at 1.4 s, as 4 plants. After 0.2 s on the plant foot, 4 accelerates.
+4. **Run at the shoulder.** One straight line from the plant past 3's outside shoulder (2.5 ft center to center). Same path and timing for both reads.
+5. **The read, at the shoulder.** Straight: 4 keeps going, drifting 12° away from X4, out to shooting range (23.3 ft from the rim, as in the drill). Curl: 4 turns over 3's back into the lane, to the approved catch.
+6. **Relocation.** 3 holds until 4 is past and 3.5 ft away. Straight: to the corner. Curl: to the wing.
+
+Clearance from 3 and X4 and the turn at the plant are checks reported with the result. They never move the path.
 
 ### Module additions, and why
 
 | Addition | Reason |
 |---|---|
-| `down-screen` recipe with `read` | one screen with alternative reads |
+| `down-screen` recipe with `read` | one setup and screen, with reads that part at the shoulder |
 | `facing()` | 0.1.0 screens were always square to the defender |
-| `clearAround()` | the tightest route that runs through neither the screener nor the screened defender |
-| `burst` profile | `accelerate` ends at top speed: right for a drive, wrong for a catch |
+| `gather` profile, `speed`, `after`, `carry` | burst from the plant, keep that speed off the shoulder, slow onto the catch |
 | `marks` (mid-leg events) | the screener leaves on the cutter, not on a clock |
-| `start` and `defense` options | the same definition for another ball position or an authored defender |
+| `start`, `defense`, `valid` | other situations, with checks reported |
 | `part` in `toPhases` | a movement that crosses a phase boundary keeps its speed |
+
+Removed: 0.2.0's `clearAround()` route solver and `burst` profile.
 
 ### Results
 
-| Situation | X4 | Screen | From the approved screen | Angle | 4 to 3 (straight / curl) |
-|---|---|---|---|---|---|
-| Ball at the nail (Help Defender Reads, like for like) | (-11.60, 7.40) | (-12.15, 10.35) | 1.04 ft | 23.2° | 2.50 / 2.50 ft |
-| Ball on the wing (7th West start) | (-13.11, 7.02) | (-13.37, 10.01) | 0.23 ft | 29.5° | 2.50 / 2.50 ft |
-| End of 7th West's drive | (-14.91, 6.33) | (-14.81, 9.33) | 1.81 ft | 31.0° | 2.50 / 2.50 ft |
+| Situation | Screen | From the approved screen | Angle | V-cut: step / turn | 4 to 3 | 4 to X4 | Straight cut ends |
+|---|---|---|---|---|---|---|---|
+| Ball at the nail (like for like with the drills) | (-13.29, 9.88) | 0.21 ft | 11.7° | 5.55 ft / 92° | 2.50 ft | 3.97 ft | (-18.66, 19.20) |
+| Ball on the wing (7th West start) | (-14.53, 9.67) | 1.43 ft | 18.1° | 4.60 ft / 96° | 2.50 ft | 3.51 ft | (-19.96, 17.27) |
+| End of 7th West's drive | (-15.94, 9.15) | 2.93 ft | 20.6° | 3.00 ft / 94° | 2.50 ft | 3.18 ft | (-20.78, 15.79) |
 
-No weaving or overshoot; mirrored versions exact; static, animated and phase paths identical (0.00 ft), in all three situations.
+The like-for-like screen and catch land within 0.25 ft of the approved Screen Down drill without being aimed at them. No weaving. Static, playback, phase and mirrored paths agree (0.00 ft); both reads are identical up to the shoulder (0.00 ft).
 
-### Differences for the coach
+### Differences from the approved drills
 
-1. **One angle for both reads.** The drills use 13° (Screen Down) and 27° (Curl) at the same spot. Other approved down screens: 35° (Help Defender Reads, authored) and 27.5° (Offensive Activation).
-2. **Screen spot** leans inside the approved one (1.04 ft like for like).
-3. **4 passes 3 at 2.5 ft on the straight cut** (drill: 5.0 ft), with more bend.
-4. **One plant and a burst as the screen is set** (drill: an extra small step, leaving 0.6 s later). With the ball at the nail, the straight cut turns 62° at the plant (drill: 105°).
-5. **Catch:** straight cut at the registry wing (about 1 ft from the drill's). Curl: the approved spot, in one movement.
-6. **Relocation starts when 4 clears** (drills: after the catch). Straight cut: 3 to the corner (drill: a short step inside to open to the ball). Curl: 3 to the registry wing (drill: about 2 ft lower).
+1. One screen angle for both reads (drills: 13° and 27° at the same spot).
+2. 4 passes 3 at 2.5 ft on the straight cut (drill: 5 ft).
+3. The V-cut follows X4 (drill: always 4.2 ft, with a small extra step at the plant).
+4. The curl is one continuous movement (drill: stops partway).
+5. 3 relocates as 4 clears (drills: after the catch). Straight cut: to the corner (drill: a short step inside, open to the ball). Curl: to the registry wing (drill: about 2 ft lower).
 
 ### Limits and dependencies
 
-- Defenders do not react. X4 is placed where it is when the screen is set.
-- When X4 denies above 4 (Help Defender Reads, dribble toward 3: X4 at -16.6, 8), the rules give a wide route around X4. That look calls for a backdoor, not this screen; the definition does not detect it.
-- With the ball high on the weak side of the top (perimeter dribble, X4 at -12.6, 7.6) the angle is 11°, below the reference.
+- The angles came out at 12-21°, flatter than the provisional 25-30° reference. The coach should judge whether that is right.
+- Defenders do not react.
+- The checks flag two Help Defender Reads situations. X4 denying above 4 (dribble toward 3): 4 passes 2.3 ft from X4, and the look calls for a backdoor. X4 fully committed to the lane (-9, 7.8): the turn at the plant is only 70° and the cut ends high. The definition does not choose another action.
 - Integration needs `part` support in `compile()`/`stateAt()`, and a check in AOTG's own renderer.

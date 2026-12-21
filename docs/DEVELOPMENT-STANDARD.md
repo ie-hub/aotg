@@ -124,6 +124,15 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
     - screens: the spot and orientation come from the defender, never from the approach.
   - Timing: each leg starts at a time or an event (such as "screen-set") and has a speed profile (`ease`, `accelerate`).
   - Static diagrams (`toPreview`) and animations (`at`, `toPhases`) read the same resolved points.
+  - **Principles for movement off a screen (recorded 2026-12-21, from the coach's review of the first Screen Down pilot; for every future screening action):**
+    - Build the path from the basketball actions, in order: set up the defender, plant, accelerate, use the screen, exit into space. Never from the shortest collision-free route.
+    - Clearance is a check after the movement is built. A failed check means the basketball needs another look (screen spot, plant or read), not a detour in the path.
+    - The setup is purposeful: the cutter moves at the defender, then plants with a distinct change of direction and accelerates.
+    - From the plant to the screener's shoulder is one direct or slightly concave movement, shoulder to shoulder. No extra bends, weaving or artificial waypoints.
+    - Reads off the same screen share the setup, screen, approach and timing. They part where the cutter reads the screen.
+    - The exit carries the cutter's momentum into available space.
+    - Judge screen spot, orientation, plant, approach, contact and exit together. Do not force an angle or a waypoint that hurts the execution.
+    - The screener is stationary before the cutter arrives, holds until the cutter clears, then relocates.
   - Existing local movement code stays as it is until its migration phase (`PRODUCT-BACKLOG.md`, local movement definitions).
 - **Off-ball offensive destinations are relational (Dynamic Offensive Positioning Standard, recorded 2026-12-18; engine not built).** A lift, drift, fill or flare is an adjustment relative to the developing possession, not a move to a fixed court coordinate. Choose and justify each destination from:
   - the ball handler's location and movement;
