@@ -4,6 +4,21 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: shared alignment for the four off-ball diagrams
+
+7th West's four Playing Without the Ball diagrams only. The ball-screen subsection and the registry are unchanged.
+
+- **One shared starting alignment, `NB_OFFBALL_START`:**
+  - 1 at the registry right high wing;
+  - 2 at the registry right low wing (more separation from 1, room for the lift and the pitch-back);
+  - 3, 4 and 5 at the Help Defender Reads alignment (R3);
+  - no offsets.
+- **Defense recalculated:** the positioning engine (man), with the ball at 1, for all four diagrams. The diagrams no longer read the Help Defender Reads frame, so the temporary `LAB_X` pin is gone.
+- **1's drive (`NB_OFFBALL_DRIVE`):** leaves the high wing past X1's top side to just right of the nail.
+- **Weak-side actions preserved:** the screen down (curl or perimeter cut), the backdoor and lift, and the flare. The flare screen still sits on X3's recovery line; with X3 closer to 3 it is set at under half the gap, and 3's setup step is now toward the basket.
+- **Unchanged:** descriptions and layout.
+- **Validated:** all four diagrams at 1100 px, with no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: ball-screen basketball accuracy (coach review)
 
 7th West's Creating Advantages With Ball Screens diagrams only. The layout, sizing, captions and typography are unchanged.
