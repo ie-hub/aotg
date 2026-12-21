@@ -224,18 +224,22 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - Take It to the Court reframed as developing and applying the principles;
   - Help Defender Reads moved after it under Coaching Resources.
 - **Phase 4, retained:** the larger Team Development architecture improvements (connecting the page's principles, lessons and practice activities more deeply; no new Motion category until a brief).
-- **Four-diagram comparison (refined 2026-12-20):** Stationary offense, Screen down, Potential backdoor, Corner-to-wing flare. The diagrams are conceptually approved; **their movement paths are not coach-approved.** They are drawn from existing data (Help Defender Reads and the Corner-to-Wing Flare drill), with no local corrections.
+- **Four-diagram comparison (refined 2026-12-20, then again for defensive responsibilities):** Stationary offense, Screen down, Potential backdoor, Corner-to-wing flare. The concepts and presentation are approved; the basketball representation is still under coach review.
+  - **Colour language:** blue for offensive movement and opportunities; rust dashed arrows for defensive potential movement and responsibilities. The rust arrows use the shared `drawDefPot`, the same style as the Foundations `dpot` arrows.
+  - **Defense:** every frame keeps the defense from the Help Defender Reads read; no defender is moved to suit an action. X4's over-the-screen path in Screen down is the lesson's `LAB_SD_OVER`.
+  - **Intentional exception, the flare screen:** the screen is placed on X3's recovery line to 3, about 3.4 ft from X3, with the bar across that path. This is authored in `nbOffBallDraw`, as the coach asked for it now. The **Corner-to-Wing Flare drill (`MPW_PLAY`) has the same problem**: its screen sits far from a defender in help. It is unchanged, and it should be reviewed with the shared screen and flare work.
+  - **Internal notes:** the source line ("same alignment… not yet coach-approved") was removed from the page. Technical references live here and in the code comments.
 - **Unresolved movement and screening work (future shared development, GDE-compatible; not to be fixed locally on this page):**
   - direct, purposeful approaches to screening locations;
-  - effective screen angles relative to the defender, cutter and ball;
-  - convincing V-cuts with distinct plants and changes of direction;
+  - screen locations and angles relative to actual defender positioning and anticipated movement;
+  - convincing V-cuts, plants and changes of direction;
   - tight paths coming off screens;
-  - effective flare-cut paths and destinations;
-  - backdoor cuts that exploit defensive positioning;
+  - flare paths that create meaningful separation and allow variable destinations (the diagram shows one representative destination, the low wing);
+  - backdoor cuts supported by credible defensive positioning and awareness;
   - appropriate screener relocation and subsequent lifts;
-  - coordination of off-ball movement with penetration;
-  - consistency between static diagrams and animated movement.
-  When these are resolved in the shared movement utilities and scenario data, the comparison follows automatically.
+  - coordination of offensive movement and defensive reactions;
+  - consistency between static teaching diagrams and animations.
+  When these are resolved in the shared movement utilities and scenario data, the comparison follows automatically (except the flare exception above, which should then be retired).
 - **Phase 3C dependency:** the comparison draws Help Defender Reads' shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`, currently 35 degrees) and 4's cut (`LAB_SD_CUT`). It follows automatically when Phase 3C reviews that screen angle.
 
 ## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)

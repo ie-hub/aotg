@@ -4,6 +4,33 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: offensive movement and defensive responsibilities (coach review)
+
+7th West's four-diagram comparison only. The layout, alignment, captions A–C, the takeaway band and the rest of the page are unchanged.
+
+- **Colour language across all four:**
+  - blue for offensive movement and opportunities;
+  - rust dashed arrows for defensive potential movement, using the new shared `drawDefPot`. It was extracted, behaviour-identical, from the Foundations `dpot` drawing (Help & Recovery's "Full Commitment" checked).
+- **A, Stationary offense:** the shaded areas are replaced by arrows. X3 helps toward the drive and recovers to 3 (the stunt-and-recover relationship), and X4 rotates toward the rim. Labels: "X3: Available to help and recover", "X4: Available to rotate".
+- **B, Screen down:** X4 fights over the screen on Help Defender Reads' own `LAB_SD_OVER` path, and X3 has help and switch options. Labels: "X3: Help, recover or switch?", "X4: Navigate the screen".
+- **C, Potential backdoor:** a dotted sight line from X3 to the ball shows why the backdoor opens, and X4 has a help arrow toward the cutter. Labels: "Backdoor (read)", "Lift (read)", "X3: Ball awareness vs. cutter awareness", "X4: Potential help on the cutter".
+- **D, Corner-to-wing flare, geometry corrected (intentional exception, documented in the code and roadmap):**
+  - 4's screen is set on X3's own recovery line to 3, about 3.4 ft from X3. The screener's back is toward the flare space and the bar is across X3's path.
+  - X3 is not moved.
+  - 3 sets up toward the screen, plants and flares to the low wing. The caption says the destination depends on the defense and the passing window.
+  - X3 recovers over the screen, and X4 can stay with 4 or switch.
+  - "X3 caught inside" is removed. Labels: "X3: Help or recover through the screen?", "X4: Stay connected or switch?". The caption is updated.
+  - The Corner-to-Wing Flare drill is unchanged. Its screen has the same problem, which is recorded in the roadmap.
+- **Removed from the page:** the internal source line. Its content stays in the roadmap and the code comments.
+- **Roadmap:** the movement-development list is updated to the coach's wording.
+- **New copy for coach approval:** the flare caption.
+- **Validated:**
+  - all four diagrams at 1440 and 1100 px;
+  - after a visit to Help Defender Reads V2 (`LAB_X` restored);
+  - the source line gone;
+  - the Foundations Help & Recovery scenes still drawing their defender arrows;
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: page restructured around playing without the ball (coach review)
 
 Presentation only, 7th West only.

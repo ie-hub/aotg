@@ -2531,7 +2531,6 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbWFig canvas{display:block;width:100%;border-radius:5px}
 #noblesvilleView .nbWFig h3{font-size:16px;margin:10px 0 4px}
 #noblesvilleView .nbWFig p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
-#noblesvilleView .nbSrc{margin:12px 0 0;font-size:13px;color:var(--mute)}
 #noblesvilleView .nbTake{margin-top:clamp(22px,2.6cqi,34px);padding:clamp(22px,2.6cqi,36px) clamp(20px,2.8cqi,40px);background:#C53D25;color:#F5F3EE;border-radius:5px} /* significant teaching takeaway: reserved treatment, not for general use */
 #noblesvilleView .nbTake h3{margin:0 0 10px;font:clamp(30px,3.2cqi,46px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
 #noblesvilleView .nbTake p{margin:0;max-width:72ch;font-size:16px;line-height:1.55;color:#F5F3EE}
@@ -3987,6 +3986,8 @@ function drawPotBall(x,st,v){const P=VIS.potential,a=v.from||st.pos[v.p],toP=typ
       d?x.lineTo(p[0]-Math.sin(g)*amp,p[1]+Math.cos(g)*amp):x.moveTo(p[0],p[1])}}
   else{x.setLineDash([.08,.42]);x.lineWidth=P.lw*1.2;q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))}
   x.stroke();x.setLineDash([]);arrowHead(x,q[Math.max(0,q.length-3)],q[q.length-1]);x.restore();if(v.label&&v.at)noteText(x,v.label,v.at[0],v.at[1],'off')}
+/* A defender's potential movement: dashed rust with an arrowhead. Shared by the Foundations scenes (dpot) and the 7th West comparison. */
+function drawDefPot(x,pts){const e=trimEnd(sample(pts),.3),q=trimEnd(e.slice().reverse(),1.5).reverse();x.save();x.strokeStyle=x.fillStyle=VIS.note.def;x.lineWidth=.2;x.lineCap=x.lineJoin='round';x.setLineDash([.6,.45]);x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);arrowHead(x,q[Math.max(0,q.length-3)],q[q.length-1]);x.restore()}
 function drawPotential(x,st,pv){for(const v of [].concat(pv)){if(v.kind==='pass'||v.kind==='dribble'){drawPotBall(x,st,v);continue}const from=st.pos[v.p];if(!from)continue;const kind=v.kind||'move',P=VIS.potential;
   if(kind==='hold'||!v.path){if(v.label)noteText(x,v.label,from[0]+(v.dx||0),from[1]+(v.dy!=null?v.dy:VIS.player.r+1.1),'off');continue}
   const s=v.sharp?densify([from,...v.path]):sample([from,...v.path]),q=s[s.length-1];x.save();x.strokeStyle=P.color;x.fillStyle=P.color;x.lineWidth=P.lw;x.lineCap='round';x.lineJoin='round';
@@ -4919,28 +4920,42 @@ const NB7W={
     compare:[['still','Stationary offense','1 drives and the weak side holds its spacing. X3 can help, stunt and recover; X4 can sink deeper or rotate. With no screens or cuts to handle, the defense can give the ball more attention.'],
       ['screen','Screen down','As 1 drives, 3 screens down for 4. X3 has to choose between the drive and 3; X4 has to get through the screen while the ball comes at the lane.'],
       ['backdoor','Potential backdoor','If X3 turns toward the drive, 3 can cut behind X3 to the rim. If 3 goes, 4 reads it and can lift into the space 3 leaves.'],
-      ['flare','Corner-to-wing flare','As 1 drives, 4 comes up from the corner and sets a flare screen on X3. 3 sets up the defender and flares toward the corner, while the weak side is also needed on the drive.']],
-    src:'Same alignment and drive in all four (Help Defender Reads, middle penetration). Dashed paths are possibilities, not a sequence. The flare is the Corner-to-Wing Flare drill, mirrored to this side. Movement paths are not yet coach-approved.',
+      ['flare','Corner-to-wing flare','As 1 drives, 4 comes up from the corner and sets a flare screen on X3\'s way back to 3. 3 sets up the defender, plants and flares to whatever perimeter space the defense and the passing window allow. X4 has to stay with 4 or switch.']],
     takeaway:{h:'Make the defense do more.',p:'When the ball moves or penetration develops, purposeful off-ball movement forces defenders to divide their attention. They must contain the ball, navigate screens, recognize cuts, communicate and adjust their responsibilities — often at the same time.',k:'The goal isn\'t more movement. It\'s more effective movement.'}},
   read:{title:'Coaching Resources',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'}]}, /* Baseline Penetration off this page for now (coach 2026-12-18); the lesson stays in Basketball IQ. Return it here once it is refined to Help Defender Reads' standard (roadmap). Entry: {lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'} */
   court:{title:'Take It to the Court',note:'Develop and apply these principles in practice.',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
-/* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). No new basketball data. Every frame is the approved Help Defender
-   Reads read "Sinking into help: middle drive" (alignment, drive and defense); 1's remaining drive is the shared R3_DRV. The dashed paths come from existing data:
-   screen: that lesson's screen down (LAB_SD_SCREEN, LAB_SD_BACK) and 4's cut (LAB_SD_CUT); backdoor: its backdoor potential (R3_POT.backdoor) and 4's lift
-   to the wing 3 vacates (the standard perim() relocation between R3 spots), shown as a read; flare: the Corner-to-Wing Flare drill (MPW_PLAY), whose 3 and 4
-   start at the mirror image of R3's, mirrored to this side. still: shading only, at X3 (LAB_X3_GAP) and X4 (derived from the shared screen-spot offset).
-   Movement paths are not coach-approved (roadmap). The read lives in the original lesson (LAB_X 1), so LAB_X is pinned to it only while the frame is read. */
+/* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). Blue: offensive movement and opportunities (drawPotential);
+   rust: defensive potential movement and responsibilities (drawDefPot, as in the Foundations scenes). Every frame is the approved Help Defender Reads read
+   "Sinking into help: middle drive": its alignment, its drive (R3_DRV) and its defense, read from the frame itself (D), never moved to suit an action.
+   still: X3 helps toward the drive and recovers to 3 (the stunt-and-recover relationship of hrStunt); X4 rotates toward the rim.
+   screen: the lesson's screen down (LAB_SD_SCREEN, LAB_SD_BACK), 4's cut (LAB_SD_CUT) and X4 fighting over it (LAB_SD_OVER); X3 can help or switch to 4.
+   backdoor: R3_POT.backdoor behind X3 while X3 watches the ball (sight line), 4's lift into the wing 3 vacates (perim()), X4 helping on the cutter.
+   flare: INTENTIONAL EXCEPTION (coach brief 2026-12-20, "correct the flare screen geometry now"). The Corner-to-Wing Flare drill's screen (MPW_PLAY)
+   is set far from a defender who has sunk into help, so here the screen is placed on X3's own recovery line to 3, about 3.4 ft from X3, with the
+   screener's back toward the flare space (bar across X3's path). 3 sets up toward the screen, plants and flares to a registry spot (low wing), one
+   representative destination: the caption says the destination is read. The drill is unchanged; the shared flare and screen generation is roadmap work. The read lives in the original lesson (LAB_X 1). */
 function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const keep=LAB_X;let R=null;try{LAB_X=1;const j=labLooks().findIndex(l=>l.label==='Sinking into help: middle drive');if(j>=0)R=labRead(j)}finally{LAB_X=keep}if(!R)return;
-  const M=p=>[-p[0],p[1]],X3=LAB_X3_GAP,X4=[LAB_SD_SPOT[0]-LAB_SD_OFF[0],LAB_SD_SPOT[1]-LAB_SD_OFF[1]],drive={p:1,kind:'cut',path:R3_DRV.slice(-3)},pv=[drive],notes=[];
-  if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4;notes.push(['X3: help · stunt · recover',X3[0]-1,X3[1]+5.4],['X4: deeper help · rotate',X4[0]+6.4,X4[1]-4.6])}
-  else if(kind==='screen'){pv.push({p:3,kind:'screen',path:LAB_SD_SCREEN,back:LAB_SD_BACK,label:'Screen down',dx:5.4,dy:1.4},{p:4,kind:'cut',path:LAB_SD_CUT.path,label:'Cut',dx:-4.2,dy:-7.6});notes.push(['X3: ball or 3?',X3[0]+.6,X3[1]+4.4],['X4: through the screen',X4[0]+4.2,X4[1]-4.4])}
-  else if(kind==='backdoor'){pv.push({...R3_POT.backdoor,label:'Backdoor',dx:-1.4,dy:2.6},{p:4,kind:'cut',path:perim(R3[4],R3[3]),label:'Lift (read)',dx:4.8,dy:-9});notes.push(['X3 turns to the ball',X3[0]+.4,X3[1]+4.4])}
-  else if(kind==='flare'){const F=MPW_PLAY.phases,mv=(i,n)=>(F[i].moves||[]).find(m=>m.p===n),sc=mv(0,4),cut=[0,1,2,3].flatMap(i=>(mv(i,3)||{path:[]}).path).map(M);
-    pv.push({p:4,kind:'screen',path:sc.path.map(M),back:M(sc.back),label:'Flare screen',dx:5.8,dy:-1},{p:3,kind:'cut',sharp:true,path:cut,label:'Flare',dx:3.4,dy:1.2});notes.push(['X3 caught inside',X3[0]-.6,X3[1]+4.4])}
-  const under=kind==='still'?x=>{const zone=(c,rx,ry,rot)=>{x.save();x.translate(c[0],c[1]);x.rotate(rot);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(229,154,128,.30)');g.addColorStop(1,'rgba(229,154,128,0)');x.scale(rx,ry);x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()};
-    zone([(X3[0]+R3[3][0])/2+3,X3[1]+.8],10,4.2,-.08);zone([X4[0]+5,X4[1]+.6],7.6,4.6,.1)}:null;
-  fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,paths:false,focus:1,preview:pv,...(under?{under}:{}),extra:x=>notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))}))}
+  const st=stateAt(R.c,R.T),D=defense(st.pos,st.ball,R.c.play.defense);if(st.ph)for(let n=1;n<=5;n++){const f=st.ph.defFrom[n],t=st.ph.defTo[n];if(f||t)D[n]=lerp(f||D[n],t||D[n],st.e)}
+  const O=st.pos,X3=D[3],X4=D[4],q=AOTG_COURT.pos,drive={p:1,kind:'cut',path:R3_DRV.slice(-3)},pv=[drive],dp=[],notes=[];let sight=null;
+  if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4;
+    dp.push([X3,[-3.9,18.6]],[X3,[-11.4,20.7],[-16,21.4]],[X4,[-9.4,8.4],[-4.6,8.8]]);
+    notes.push(['X3: Available to\nhelp and recover',X3[0]-1.4,X3[1]+6.2],['X4: Available to rotate',X4[0]+4.2,X4[1]-4.6])}
+  else if(kind==='screen'){pv.push({p:3,kind:'screen',path:LAB_SD_SCREEN,back:LAB_SD_BACK,label:'Screen down',dx:8.2,dy:.6},{p:4,kind:'cut',path:LAB_SD_CUT.path,label:'Cut',dx:-4.2,dy:-7.6});
+    dp.push([X4,...LAB_SD_OVER],[X3,[-3.9,18.6]],[X3,[-12.6,18.4]]);
+    notes.push(['X3: Help, recover\nor switch?',X3[0]-.8,X3[1]+5.6],['X4: Navigate the screen',X4[0]+4.6,X4[1]-4.6])}
+  else if(kind==='backdoor'){pv.push({...R3_POT.backdoor,label:'Backdoor (read)',dx:3.4,dy:3},{p:4,kind:'cut',path:perim(R3[4],R3[3]),label:'Lift (read)',dx:4.8,dy:-9});
+    sight=[X3,O[1]];dp.push([X4,[-9.6,8.2],[-6.6,8.8]]);
+    notes.push(['X3: Ball awareness vs.\ncutter awareness',X3[0]-.4,X3[1]+10.6],['X4: Potential help\non the cutter',X4[0]+5.4,X4[1]-5.2])}
+  else if(kind==='flare'){const u=[O[3][0]-X3[0],O[3][1]-X3[1]],L=Math.hypot(...u),k=[u[0]/L,u[1]/L],S=[X3[0]+k[0]*3.4,X3[1]+k[1]*3.4],set=[O[3][0]+2.5,O[3][1]-.6];
+    pv.push({p:4,kind:'screen',path:[[O[4][0]+3.2,O[4][1]+4.8],[(O[4][0]+3.2+S[0])/2,(O[4][1]+4.8+S[1])/2],S],back:k,label:'Flare screen',dx:1.6,dy:-3.2},
+      {p:3,kind:'cut',sharp:true,path:[set,[-19.6,17.6],[-20.4,13.6],q('low-wing','L')],label:'Flare',dx:-2.4,dy:2}); /* one representative destination; the caption says the flare is read */
+    dp.push([X3,[X3[0]-1.4,X3[1]+3],[S[0]-2,S[1]+3.6],[-15.8,23.4]],[X4,[-18,11]],[X4,[-11.8,14.6]]);
+    notes.push(['X3: Help or recover\nthrough the screen?',X3[0]+2.4,X3[1]+6.8],['X4: Stay connected\nor switch?',X4[0]+5.4,X4[1]-5.2])}
+  const extra=x=>{if(sight){x.save();x.strokeStyle=VIS.note.def;x.globalAlpha=.7;x.lineWidth=.14;x.setLineDash([.25,.45]);x.lineCap='round';const a=sight[0],b=sight[1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=[(b[0]-a[0])/l,(b[1]-a[1])/l];
+      x.beginPath();x.moveTo(a[0]+e[0]*1.7,a[1]+e[1]*1.7);x.lineTo(b[0]-e[0]*2,b[1]-e[1]*2);x.stroke();x.restore()} /* X3's attention on the ball */
+    dp.forEach(p=>drawDefPot(x,p));notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))};
+  fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,paths:false,focus:1,preview:pv,extra}))}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');
   {const pr=cel('div','nbPri');NB7W.priorities.forEach(([t,d])=>{const a=cel('div','nbPriItem'),h=cel('h2');h.append(t.slice(0,-1),cel('span',null,'.'));a.append(h,cel('p',null,d));pr.append(a)});pg.append(pr)}
@@ -4951,7 +4966,7 @@ RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k
     const q=cel('div','nbQ');q.append(cel('span','mono','Primary coaching question'),cel('p',null,W.q));
     const pr=cel('div','nbWPair');W.compare.forEach(([k,h,d])=>{const f=cel('figure','nbWFig'),cv=cel('canvas',null,null,{'data-nbw':k,role:'img','aria-label':h+'. '+d}),fc=cel('figcaption');fc.append(cel('h3',null,h),cel('p',null,d));f.append(cv,fc);pr.append(f)});
     const tk=cel('div','nbTake');tk.append(cel('h3',null,W.takeaway.h),cel('p',null,W.takeaway.p),cel('p','nbTakeK',W.takeaway.k));
-    s.append(g,q,pr,cel('p','nbSrc',W.src),tk)}
+    s.append(g,q,pr,tk)}
   /* 3. Take It to the Court: Help Defender Reads' court cards, from the same list (hdrCourt) */
   {const s=sec('nbC','02',NB7W.court),{plays,groups}=hdrCourt();let n=0;
     groups.forEach(([gn,ds])=>{const gp=cel('div','nbGrp'),gh=cel('div','nbGrpH'),g=cel('div','oaGrid');gh.append(cel('h3',null,(NB7W.court.titles||{})[gn]||gn),cel('p',null,NB7W.court.groups[gn]||''));gp.append(gh,g);s.append(gp);
@@ -7494,7 +7509,7 @@ function fdn4Draw(cv,k){const r=cv.getBoundingClientRect();if(!r.width)return;co
   for(const n in S.ghost||{}){const p=S.ghost[n];x.save();x.globalAlpha=.32;x.fillStyle=P.fill;x.strokeStyle=P.stroke;x.lineWidth=P.lw;x.beginPath();x.arc(p[0],p[1],P.r,0,7);x.fill();x.stroke();label(x,n,p[0],p[1]-.02,P.num,COL.off,800);x.restore()}
   (S.gdef||[]).forEach(([n,p])=>{x.save();x.globalAlpha=.4;x.fillStyle=VIS.def.color;x.beginPath();x.arc(p[0],p[1],VIS.def.r,0,7);x.fill();label(x,'X'+n,p[0],p[1]-.02,VIS.def.size,VIS.def.text,700);x.restore()});
   (S.paths||[]).forEach(m=>drawPath(x,m.t,sample(m.pts),1));if(S.attn)fdnAttn(x,S);
-  (S.dpot||[]).forEach(m=>{const e=trimEnd(sample(m.pts),.3),q=trimEnd(e.slice().reverse(),1.5).reverse();x.save();x.strokeStyle=x.fillStyle=VIS.note.def;x.lineWidth=.2;x.lineCap=x.lineJoin='round';x.setLineDash([.6,.45]);x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);arrowHead(x,q[Math.max(0,q.length-3)],q[q.length-1]);x.restore()}); /* a defender's potential movement: dashed */
+  (S.dpot||[]).forEach(m=>drawDefPot(x,m.pts)); /* a defender's potential movement: dashed (drawDefPot) */
   (S.dmoves||[]).forEach(m=>{const e=trimEnd(m.smooth?sample(m.pts):densify(m.pts),m.b||1.65),s=trimEnd(e.slice().reverse(),1.5).reverse();x.save();x.strokeStyle=x.fillStyle=VIS.note.def;x.lineWidth=.26;x.lineCap=x.lineJoin='round';x.beginPath();s.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();arrowHead(x,s[Math.max(0,s.length-3)],s[s.length-1]);x.restore()});
   if(S.shot){const a=S.shot;x.save();x.strokeStyle=COL.ink;x.lineWidth=.22;x.setLineDash([.25,.45]);x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.quadraticCurveTo(a[0]/2,(a[1]+5.25)/2-2,0,6.2);x.stroke();x.restore()}
   if(S.pot||S.notes){const pos={...S.off,...S.turn};for(const n in S.def)pos['X'+n]=S.def[n];if(S.text)VIS.note.size=S.text; /* fdnCourt restores it */
