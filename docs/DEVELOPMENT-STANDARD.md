@@ -139,6 +139,16 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - Realistic movement and ball handling.
   - Concurrent teammate responsibilities.
   - Accuracy of the commentary and IF banner relative to the animation.
+- **Static diagram state convention (coach 2026-12-20).** Use this whenever a static diagram shows a teaching moment after movement:
+  - dashed or faded empty circle: the player's or defender's original position;
+  - solid marker: the current position at the teaching moment;
+  - blue movement indicators: offensive movement;
+  - rust movement indicators: defensive movement;
+  - dotted lines: potential passing windows.
+
+  First used on 7th West's Creating Advantages With Ball Screens (`nbGhost`, `nbMoveLine`). Review existing diagrams for adoption during their scheduled development phases; do not change them globally.
+- **Example defensive responses (coach 2026-12-20).** Where the man engine cannot represent a response (ball-screen coverage, tags, help on the roller), a teaching diagram may use explicitly identified, credible example defender positions, labelled as examples in the code. They are not a coverage standard. Never move a defender out of a passing lane just to open it.
+- **Simultaneous off-ball movement (coach 2026-12-20).** Off-ball actions (screen down, flare, backdoor, lifts) run at the same time as on-ball actions such as a ball screen, not after them.
 
 ---
 

@@ -251,6 +251,11 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - **Ball screen:** reuses the approved Pistol ball screen (`PISTOL`), mirrored to the left and anchored to X1 and the screen: the screen spot about 3.2 ft from X1 on its middle side, Pistol's screen angle, 1's tight path over the screen, 5's roll and the corner lift. The drive attacks the registry nail; the pop goes to the registry wide slot.
   - **No shared mirroring utility exists** apart from the registry's sides and the V2 canvas mirror. The mirror here is the same x-negation used for the flare. A shared play-mirroring function is roadmap work.
   - **Known limits (shared development, GDE):** the engine has no ball-screen coverage (drop, hedge, switch, ICE). In Pick & pop, X5 is placed in a man position on the popper, so the pop window looks contested. That is shown honestly, not opened.
+- **Ball-screen accuracy pass (2026-12-20, coach review):**
+  - **Primary diagram:** the screen is set about 3 ft from X1, facing X1, on the side 1 attacks (right of the middle, with the nail as the reference). 5 comes straight from the block, and 1 takes one setup step and comes off shoulder to shoulder with no loop.
+  - **Outcomes:** these are teaching moments with explicitly authored example defense (`NB_BS`): X1 trails, X5 steps up to contain, X4 helps on the roller, and X2 tags. They use the new original/current marker convention.
+  - **Replaced:** Pistol mirroring is no longer used for this action.
+  - **Not yet shared:** the convention helpers (`nbGhost`, `nbMoveLine`) are local to 7th West. Promote them to shared drawing when another diagram adopts the convention.
 - **Ball-screen requirements for shared movement development and GDE readiness:**
   - ball-screen coverages and how each changes the screener's and the helpers' responsibilities;
   - screen placement and angle relative to the on-ball defender and the intended attack;

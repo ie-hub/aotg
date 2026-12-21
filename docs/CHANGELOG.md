@@ -4,6 +4,28 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: ball-screen basketball accuracy (coach review)
+
+7th West's Creating Advantages With Ball Screens diagrams only. The layout, sizing, captions and typography are unchanged.
+
+- **Initiate the advantage:**
+  - the same registry alignment, with engine defense;
+  - the screen is set about 3 ft from X1, facing X1, on the side 1 attacks (right of the middle, with the nail as the reference);
+  - 5 comes straight from the right block and arrives square;
+  - 1 takes one visible setup step, then comes off shoulder to shoulder and attacks downhill;
+  - the looping path is gone.
+- **Outcomes are teaching moments with explicitly identified example defense** (`NB_BS`, labelled as examples in the code), because the man engine has no ball-screen coverage:
+  - **Pick & roll:** 1 is right of the middle; 5 has opened and rolls just outside the left lane line, then angles to the rim; X1 trails; X5 has stepped up to contain (dashed original spot, rust arrow); 2 is at the lifted spot (faded start, blue arrow); the pass window to 5 is clear.
+  - **Pick & pop:** 5 has popped to the registry high wing behind the drive (faded screen spot). X5 is committed to 1 and X1 trails directly behind, so neither sits in the window. 2 holds the corner.
+  - **Weak-side help:** X4's original spot is dashed, its solid marker is in front of the roller, and a restrained rust arrow joins them. X3 splits 3 and 4. The window goes to 4 in the right corner.
+  - **Strong-side help:** X2's original spot is dashed and its solid marker is tagging the roller. 2 is at the lifted spot with a faded start, and the pitch-back ends at 2.
+  - The rust on-court text is removed; captions carry the explanation.
+- **Development standard §4:** records the static diagram state convention, example defensive responses, and simultaneous off-ball movement.
+- **Roadmap:** records this pass and the local convention helpers.
+- **Validated:**
+  - all five diagrams at 1440 and 390 px, checked for 1–5 separation, the paths, five-player defense, the windows, the markers and the lift;
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: off-ball diagrams simplified, takeaway updated (coach review)
 
 7th West's four Playing Without the Ball diagrams and the red takeaway only.
