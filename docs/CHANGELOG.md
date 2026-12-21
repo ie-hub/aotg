@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.3 flare pilot in the Basketball Lab, for coach review; Action Engine principles recorded (docs only)
+
+- **Flares:** Screen Down–Flare and Corner-to-Wing Flare are defined in the private Lab, each shown with five players. The application is unchanged, and nothing is approved or integrated. Details, checks and open decisions: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §14.
+- **Action Engine:** recorded the coach's principles and answers in `PRODUCT-BACKLOG.md`. Development stays paused.
+- **Limits:** the defenders' routes around the screens are illustrative, and the pilot has not been drawn in AOTG's own renderer.
+
 ## 2026-12-21 — Continuous Motion prototype paused; assessment and revised plan (docs only)
 
 - The coach did not approve the prototype. It is paused and kept in the private Lab as a reference. The application is unchanged.

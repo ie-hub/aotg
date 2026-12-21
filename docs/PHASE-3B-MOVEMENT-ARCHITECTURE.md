@@ -480,7 +480,7 @@ Neither path works off the other's screen. **Recommended:** the straight cut's s
 | Principles scenario | the `OA_REF.sdL` phase | part of a longer sequence |
 | Plays: flex and the other set plays | `BUILTIN` | complete plays |
 | Foundations 05 frame | `FDN_05` | static teaching frame |
-| Flare drills and comparison | `MPF_BASE`, `MPF_PLAY`, `MPW_PLAY` | the Flare pilot, not started |
+| Flare drills and comparison | `MPF_BASE`, `MPF_PLAY`, `MPW_PLAY` | the Flare pilot, in the Lab for coach review (§14) |
 
 ## 12. Screen Down final refinements (2026-12-21; screen geometry approved the same day and integrated, §13)
 
@@ -556,4 +556,39 @@ How defenders get around screens is left to the Dynamic Offensive and Defensive 
 
 From the wide slot the pass is 29.2 ft, 1.9 ft shorter than from the top slot. But it passes 1.4 ft from 4, who is still on the wing after shooting, so the ball crosses the player's marker. This is an exception to the passer rule in Development Standard §4, kept because the coach chose the spot. From the top slot it stays 3.9 ft from 4.
 
-The migration inventory in §11 is unchanged. Phase 3B.3 has not started.
+The migration inventory in §11 is unchanged. Phase 3B.3: §14.
+
+## 14. Phase 3B.3 pilot: flare screens (2026-12-21; in the Lab, for coach review, not approved)
+
+Lab only: module 0.8.0, `screen-down` 1.2.0 (a `flare` read), `flare.corner-wing` 0.1.0. AOTG keeps module 0.7.0, and its two flare activities are unchanged.
+
+### Screen Down–Flare
+
+- Uses the approved screen, V-cut and plant ("one screen serves every read"). The approved activity (2026-12-18) turns the screen about 20° toward the sideline instead. The coach decides.
+- 4 comes up level with 3, 2.5 ft away, as if to use the screen, plants, and fades away from the ball. X4 has gone under.
+- The catch is relational: as far down the arc as the pass still clears 3 by 5.3 ft, the approved activity's clearance. That is (20.3, 12.5) on the right, 1.3 ft from the approved catch.
+
+### Corner-to-Wing Flare
+
+- The screen is 3 ft from X3, on X3's way out to the catch. X3's spot is the positioning engine's for the ball at the nail. The activity's screen is 4.3 ft from that spot.
+- 3 steps at X3, plants, and makes one gentle bend around 4 (2.5 ft).
+- The catch is the first spot down the arc where the pass clears 4 by 3 ft: (20.4, 11.8), at the low wing. The activity ends lower, near the corner (21.1, 7.2).
+
+### Five-player context (Lab page only, not definitions)
+
+- 1 drives from the right high wing to the nail (7th Grade West's drive). 2 fills behind as the drive starts; 5 slides to the baseline as the drive reaches the elbow. Their timing is new.
+- 1 passes on a cue: the ball can meet the cutter, and no other defender is within 2 ft of its flight. In the Corner-to-Wing Flare that depends on 4 leaving the screen: until then X4 stands in the passing lane.
+
+### Checks
+
+- The approved movements resolve identically, and the Lab's other pages render the same as before.
+- Mirrored and animated versions match the resolved movement (0.00 ft). Playback was viewed as image strips.
+- The screened defender's route is illustrative. On it, X4 is 3.7 ft and X3 5.2 ft from the catch when the ball arrives.
+
+### Open for the coach
+
+1. Screen Down–Flare: the shared screen, or the activity's screen turned toward the sideline.
+2. Corner-to-Wing Flare: low wing, or further down toward the corner.
+3. The screener afterward: open to the ball (as in the activities) or lift to the perimeter. The Lab shows both.
+
+Not built: the second destination in the 7th Grade West comparison (the high wing).

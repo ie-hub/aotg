@@ -274,7 +274,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 - **Movement development sequence (coach 2026-12-21).** These phase numbers belong to the Movement Engine; the product roadmap and the court registry migration above keep their own.
   1. Phase 3B.1, High Ball Screen: complete.
   2. Phase 3B.2, Screen Down and Curl: complete (2026-12-21).
-  3. Phase 3B.3, Flare Screens: Screen Down–Flare and Corner-to-Wing Flare. Not started; needs authorization.
+  3. Phase 3B.3, Flare Screens: Screen Down–Flare and Corner-to-Wing Flare. Authorized 2026-12-21; both are in the Basketball Lab for coach review, not integrated (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §14).
   4. Phase 3B.4, Backdoor and cutting.
   5. Phase 3B.5, Lift, drift and relocation.
   6. Phase 3B.6, Ball Screen Roll and Pop.
@@ -320,7 +320,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 
 ## Action Engine: Continuous Motion prototype (2026-12-21, experimental, for coach review)
 
-A temporary branch from the roadmap, in the private Basketball Lab only. Design: `PRODUCT-ARCHITECTURE.md`, last section. The phased plan is unchanged; Phase 3B.3 still needs authorization.
+A temporary branch from the roadmap, in the private Basketball Lab only. Design: `PRODUCT-ARCHITECTURE.md`, last section. The phased plan is unchanged.
 
 - **Built:** passes (through cut, screen away, relocate), kick-outs, reversals, perimeter dribble, dribble at a teammate (handoff, backdoor), middle penetration, high and wing ball screens (roll, pop), screen down (straight, curl), screen away, basket cut, spacing moves, 5 following the ball.
 - **Not built:** designed return pass, flare (3B.3), High Entry, Snap, Zoom, post entry, baseline penetration, slip and re-screen, defense, reads and shots.
@@ -334,7 +334,15 @@ A temporary branch from the roadmap, in the private Basketball Lab only. Design:
   - With no defense, cuts and backdoors are chosen from spacing, not from how a defender plays. The screens use the module's assumed defender position.
 - **Coach review 2026-12-21: not approved.** Movement paths, spacing, action selection and overall execution are fundamentally inaccurate. Development is paused; the prototype is kept in the Lab as a reference.
 - **Assessment:** 55% of moves were invented paths, 43% stretched an approved shape to a new use, 2% were as approved. Destinations came from a spacing score, off-ball movement was chosen separately from the ball, and approved five-player material (Thru, Away, Dribble Handoff, Middle Penetration) was not used. Full text: the Lab folder.
-- **Proposed plan, awaiting coach approval:** (A) four situations, one at a time, with a job for all five players: High Ball Screen, middle penetration, wing pass, dribble toward a teammate; (B) further responses for each; (C) two connected actions; (D) longer sequences from approved connections only. All start from the approved High Ball Screen alignment. Lab only.
+- **Plan, directionally approved 2026-12-21 (development paused; Phase 3B.3 resumed):** (A) four situations, one at a time, with a job for all five players: High Ball Screen, middle penetration, wing pass, dribble toward a teammate; (B) further responses for each; (C) two connected actions; (D) longer sequences from approved connections only. All start from the approved High Ball Screen alignment. Lab only.
+- **Principles for the future engine (coach 2026-12-21):**
+  - Five-player situations are for initial testing, not rigid scripts. Players eventually have contextual options within coordinated team movement.
+  - Approved connections are a temporary development constraint, not the final architecture.
+  - The Positioning Engine must eventually resolve relational destinations from the ball, teammates' movement, available space and the developing action.
+  - An action must not need exact predetermined coordinates to be eligible.
+  - Off-ball movement is triggered by the relevant basketball cue, not by the completion of another player's action. A lift responds to the developing penetration and passing window, not always to the screener's roll.
+  - Spacing and collision checks validate movement; they are not its objective.
+- **Coach's answers for when it resumes:** on the wing entry, 1 may dribble toward the high slot or top for an appropriate passing relationship with 3 (no fixed distance); 5 keeps the approved start and responds from the same-side block; the perimeter dribble is first 1 across the top toward 3; the Middle Penetration lesson is a reference, not an approved definition.
 
 ## Hidden pages (recorded 2026-12-20)
 
