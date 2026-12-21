@@ -1,6 +1,6 @@
 # Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
 
-Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21. It stays in the Basketball Lab until a brief authorizes integration.
+Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21 and integrated into AOTG the same day (§7); the integrated playback awaits coach review before publishing.
 
 Reviewed for this assessment:
 - `CLAUDE.md`;
@@ -257,3 +257,43 @@ Drawn through AOTG's own renderer in a scratch copy (never committed), the propo
 - The man defense does not react in the pilot.
 - `toPhases` timing in AOTG would need a speed-profile option in `compile()`.
 - The roll, the outcomes and the other actions are later work.
+
+## 7. Integration into AOTG (2026-12-21; integrated playback for coach review)
+
+### What changed
+
+- **Module:** `AOTGMovement` 0.1.0 and `AOTG_MOVES` (with `ball-screen.high` 0.1.0) copied whole from the Lab into `index.html`, after the court registry. `sync.py` now checks that they are identical in both files, and stops if not. AOTG's instance is `AOTG_MV`, built on the registry's spots and basket and the man defense (`defense()`).
+- **Thin reference:** `nbBallScreenGeom(side)` is now a thin reference to `ball-screen.high`. It returns the resolved start, X1, screen spot and orientation, the static paths (`screen5`, `drive`) and the module's phases (`toPhases`). The locally authored initiation geometry is gone.
+- **Consumers:** Creating Advantages With Ball Screens draws the static paths (`sharp:true`). High Ball Screen plays the same phases in 4-on-4 and 5-on-5, native or mirrored. The descriptions and the live phase are unchanged.
+- **Speed profiles in `compile()` and `stateAt()`:** backward-compatible. A move may carry `profile`; without one, the existing ease applies exactly as before.
+
+### Validation, done locally
+
+**Lab vs AOTG geometry.** The Lab's comparison, now synced from the integrated AOTG, is identical on every count: starting positions, screen spot, approach path, setup and drive paths, and live point. Every check gives the same value in both.
+
+**High Ball Screen playback.** The results were the same for 4-on-4 and 5-on-5, native and mirrored:
+
+| Check | Result |
+|---|---|
+| Animated positions vs the static paths | identical (largest gap 0) |
+| 5 reaches the screen spot | exactly, at 1.6 s |
+| 1 first comes within 4 ft of the screen | 1.94 s, after the screen is set |
+| 1's speed in the drive phase | about 6 ft/s out of the plant, 12 ft/s midway, 18 ft/s at the live point |
+| Players shown | 1, 2, 4, 5 in 4-on-4; all five in 5-on-5 |
+
+**Other actions unchanged.** Positions for Zoom, Pistol, High Entry and Snap, sampled through their whole playback, are identical before and after.
+
+**Diagrams.** The roll, pop and weak-side and strong-side help outcomes are pixel-identical before and after. The main diagram changed only along the approved paths.
+
+**No duplicates.** No high ball-screen initiation path is authored anywhere else: `nbBallScreenGeom` and `hbsPlay` read the module.
+
+### For coach review
+
+**The integrated playback timing:** 1 accelerates out of the turn into the live point. In AOTG's own playback, 1 now reaches about 18 ft/s (roughly 12 mph) at the live point, three times the starting speed.
+
+### Remaining dependencies
+
+- **Roll and outcome defense:** the roll and the outcome example defense are still scenario data (`NB_BS`), drawn from the module's screen spot. Roll and pop generation is later work.
+- **Defense model:** the man defense comes from `defense()`, not the positioning engine (roadmap finding).
+- **Other movement:** other actions, lessons and practice animations keep their own movement until their migration phases (roadmap inventory).
+- **Potential dribbles** still take no labels.

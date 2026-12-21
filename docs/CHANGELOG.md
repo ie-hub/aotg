@@ -4,6 +4,22 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.1: movement module integrated into AOTG (playback for coach review)
+
+- **Module:** `AOTGMovement` 0.1.0 and `AOTG_MOVES` (`ball-screen.high` 0.1.0) copied whole from the Basketball Lab into `index.html`, with the instance `AOTG_MV`. The Lab's `sync.py` now verifies that they are identical.
+- **High ball-screen initiation:** `nbBallScreenGeom` is now a thin reference to `ball-screen.high`. Creating Advantages With Ball Screens and both High Ball Screen versions (native and mirrored) use the same resolved paths. The locally authored initiation geometry is removed.
+- **Speed profiles in `compile()` and `stateAt()`:** backward-compatible. Only moves with a `profile` change; the High Ball Screen drive accelerates out of the turn.
+- **Validated locally:**
+  - the Lab and AOTG geometry are identical;
+  - animated and static paths match exactly;
+  - the screen is set at 1.6 s, before 1 arrives (1.94 s);
+  - 1 accelerates from about 6 to 18 ft/s;
+  - 4-on-4 and 5-on-5 play;
+  - Zoom, Pistol, High Entry and Snap timing are identical;
+  - the outcome diagrams are pixel-identical;
+  - no console errors.
+- **Docs:** Development Standard §4, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §7, roadmap.
+
 ## 2026-12-21 — Phase 3B.1 pilot approved
 
 - The coach approved the Basketball Lab movement pilot: `AOTGMovement` 0.1.0 and the definition `ball-screen.high` 0.1.0.

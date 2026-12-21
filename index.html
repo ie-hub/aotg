@@ -3579,7 +3579,7 @@ function compile(play){
     const startPos=clone(pos),h=holder,moves=[];
     for(const m of ph.reset?resetMoves(pos,holder,ph.spots):ph.moves||[]){
       const s=m.sharp?densify([pos[m.p],...m.path]):sample([pos[m.p],...m.path]),L=lens(s);
-      moves.push({p:m.p,t:m.t,s,L,total:L[L.length-1],delay:clamp(+m.delay||0,0,.9),perim:!!m.path.perim,back:m.back||null}); /* back: optional authored screener orientation */
+      moves.push({p:m.p,t:m.t,s,L,total:L[L.length-1],delay:clamp(+m.delay||0,0,.9),perim:!!m.path.perim,back:m.back||null,profile:m.profile||null}); /* back: optional authored screener orientation; profile: optional speed profile (movement module), else the usual ease */
     }
     for(const m of moves)pos[m.p]=m.s[m.s.length-1].slice();
     if(ph.pass&&ph.pass[0]===holder)holder=ph.pass[1];
@@ -3604,7 +3604,7 @@ function stateAt(c,T){
   if(!N)return {pos:clone(c.start),ball:ballNear(c.start[c.ball]||null),i:-1,u:0,holder:c.ball};
   T=clamp(T,0,N);const i=Math.min(Math.floor(T),N-1),u=T-i,e=ease(u),ph=c.phases[i];
   const pos=clone(ph.startPos);
-  const mv={};for(const m of ph.moves){pos[m.p]=pointAt(m,m.delay?ease(clamp((u-m.delay)/(1-m.delay),0,1)):e);mv[m.p]=m}
+  const mv={};for(const m of ph.moves){pos[m.p]=pointAt(m,m.profile?(AOTG_MV.profiles[m.profile]||ease)(clamp((u-m.delay)/(1-m.delay),0,1)):m.delay?ease(clamp((u-m.delay)/(1-m.delay),0,1)):e);mv[m.p]=m} /* a move with a speed profile (e.g. 'accelerate') follows it; every other move is unchanged */
   let ball;
   if(ph.handoff){
     const [f,t]=ph.handoff,k=ease(clamp(u/.22,0,1)),a=offs(pos[f]),b=offs(pos[t]);
@@ -3772,6 +3772,148 @@ const AOTG_COURT=(()=>{
     {name:'Play starting spots',note:'each play (Zoom, Pistol, High Entry, Snap, the Movement & Execution drills, the Basketball IQ lessons) authors its own; reviewed phase by phase'}];
   return Object.freeze({version:'1.0.0-phase1',geometry,positions:P,byId,pos,spots,templates,align,movement,defense,scenarios,legacy})})();
 /* ===================== AOTG COURT REGISTRY — END ===================== */
+/* ===================== AOTG MOVEMENT MODULE — BEGIN =====================
+   Shared movement geometry (Phase 3B.1, coach briefs 2026-12-20 and 2026-12-21). Word for word identical in AOTG (index.html) and the Basketball Lab.
+   Workflow: change it in the Lab only, raise VERSION, validate, get coach approval, then copy this whole block (and the DEFINITIONS block) into AOTG.
+   Self-contained: no DOM, no drawing, no globals. Court, registry lookups and the defense are passed in (env), so the same code runs in the Lab and in AOTG.
+   What it does: turns a movement definition (named spots, relational rules, timing) into resolved geometry: dense paths, screen spot and orientation,
+   event times. Static diagrams (toPreview) and animations (at, toPhases) read the SAME resolved paths, so they cannot disagree.
+   Path rules (Development Standard §4, natural movement paths):
+     direct(a,b,bow): straight, or one gentle bow (a single quadratic). Progress along the line from a to b only ever moves forward and the bend has one
+       direction, so it cannot weave or overshoot. bow = the largest distance from the straight line, in feet.
+     route(points,plants): through authored turn points. A plant is a sharp, deliberate change of direction. Every other turn is rounded between the
+       midpoints of its two segments (a quadratic B-spline): smooth, always inside the authored corners, so it never overshoots, and it bends only
+       where the authored turns bend. Few, meaningful points.
+   Sides are semantic ("away from the basket", "the screen's top shoulder"), never left/right normals, so mirroring is just the registry side swap
+   plus negated scenario offsets, and every rule mirrors correctly.
+   Timing: each leg has a start (seconds, or an event such as 'screen-set'), a duration and a speed profile: 'ease' (AOTG's ease-in-out) or
+   'accelerate' (starts at half the average speed and finishes at one and a half times it: a burst out of a plant).
+   Version history: 0.1.0 (2026-12-20) pilot: direct, route with plants, screen placement and orientation from a defender, mirroring, event timing,
+   ball-screen recipe, preview/phase adapters, checks. Approved by the coach 2026-12-21 and integrated into AOTG the same day. */
+function AOTGMovement(env){'use strict';
+  const VERSION='0.1.0';
+  const STEP=.1; /* feet between output points */
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l]},lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  const perp=a=>[-a[1],a[0]];
+  /* the normal of direction d at point p that points away from the basket (away=true) or toward it */
+  const sideNormal=(d,p,away)=>{const n=perp(unit(d)),o=sub(p,env.basket);return (dot(n,o)>=0)===away?n:mul(n,-1)};
+  const profiles={ease:u=>u<.5?2*u*u:1-((-2*u+2)**2)/2,accelerate:u=>(u+u*u)/2,steady:u=>u};
+
+  /* ---------- path primitives ---------- */
+  function line(a,b){const n=Math.max(1,Math.ceil(dist(a,b)/STEP)),o=[];for(let i=0;i<=n;i++)o.push(lerp(a,b,i/n));return o}
+  function quad(a,c,b){const n=Math.max(8,Math.ceil((dist(a,c)+dist(c,b))/STEP)),o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]])}return o}
+  const join=parts=>parts.reduce((o,p)=>o.length?o.concat(p.slice(1)):p.slice(),[]);
+  function direct(a,b,bow,n){if(!bow)return line(a,b);return quad(a,add(lerp(a,b,.5),mul(unit(n),2*bow)),b)}
+  function route(pts,plants){plants=new Set(plants||[]);const N=pts.length,parts=[];let at=pts[0];
+    for(let i=1;i<N-1;i++){if(plants.has(i)){parts.push(line(at,pts[i]));at=pts[i];continue}
+      const A=lerp(pts[i-1],pts[i],.5),B=lerp(pts[i],pts[i+1],.5);
+      parts.push(line(at,A),quad(A,pts[i],B));at=B}
+    parts.push(line(at,pts[N-1]));return join(parts.filter(p=>p.length>1))}
+  const lengths=s=>{const L=[0];for(let i=1;i<s.length;i++)L.push(L[i-1]+dist(s[i],s[i-1]));return L};
+  function pointAt(s,L,k){const t=k*L[L.length-1];let i=1;while(i<L.length-1&&L[i]<t)i++;const f=(t-L[i-1])/((L[i]-L[i-1])||1);return lerp(s[i-1],s[i],Math.max(0,Math.min(1,f)))}
+  const nearestIndex=(s,p)=>s.reduce((b,q,i)=>dist(q,p)<dist(s[b],p)?i:b,0);
+  const minDist=(s,p)=>Math.min(...s.map(q=>dist(q,p)));
+
+  /* ---------- screens: placement and orientation come from the defender, never from the approach ---------- */
+  /* spot: gap feet from the defender, in its path as it follows the attack (attack direction, angled by lift toward the side away from the basket).
+     back: the screener's back faces along that line, away from the defender (chest to the defender, square). */
+  function screenOn(defender,attack,o){const n=sideNormal(attack,defender,true),u=unit(add(unit(attack),mul(n,o.lift||0)));return {spot:add(defender,mul(u,o.gap)),back:u}}
+
+  /* ---------- resolving a definition ---------- */
+  const flip=s=>s==='L'?'R':s==='R'?'L':s;
+  function spot(ref,side){/* ref: ['id','R'] | {between:[ref,ref]} | {spot:ref,off:[dx,dy]}; side 'R' mirrors (mirrored = right side, as the coach reads it) */
+    const mir=side==='R';
+    if(Array.isArray(ref)){const [id,sd]=ref;return env.pos(id,mir?flip(sd||'R'):(sd||'R'))}
+    if(ref.between){const a=spot(ref.between[0],side),b=spot(ref.between[1],side);return lerp(a,b,ref.at==null?.5:ref.at)}
+    if(ref.spot){const p=spot(ref.spot,side),o=ref.off||[0,0];return add(p,[mir?-o[0]:o[0],o[1]])}
+    return null}
+  const off=(o,side)=>side==='R'?[-o[0],o[1]]:o.slice();
+
+  const recipes={
+    /* ball screen: the screener approaches directly (optional bow away from the basket), sets the screen on the handler's defender; the handler sets
+       up with one step and a plant, then comes off the screen's top shoulder at a set clearance, turns the corner and attacks the target. */
+    'ball-screen'(def,side,start,D){const P=def.params,S0=def.scenario,h=P.handler,s=P.screener,X=D[P.defender],H=start[h];
+      const target=spot(S0.target,side),attack=unit(sub(target,H));
+      const sc=screenOn(X,attack,P.screen);
+      const from=start[s],ch=sub(sc.spot,from),approach=direct(from,sc.spot,P.approach.bow,sideNormal(ch,lerp(from,sc.spot,.5),P.approach.side!=='toward'));
+      const setup=add(H,off(S0.setup,side));
+      /* the top shoulder: perpendicular to the screener's back, on the side away from the basket */
+      const shoulder=sideNormal(sc.back,sc.spot,true);
+      const build=c=>{const via=add(sc.spot,mul(shoulder,c)),nB=sideNormal(attack,via,false),K=add(add(via,mul(attack,P.turn.along)),mul(nB,P.turn.toBasket));
+        return {via,K,path:route([H,setup,via,K,target],[1])}};
+      let lo=.5,hi=6,r=build(P.use.clearance);for(let i=0;i<40;i++){const m=(lo+hi)/2;r=build(m);if(minDist(r.path.slice(nearestIndex(r.path,setup)),sc.spot)<P.use.clearance)lo=m;else hi=m}
+      const pi=nearestIndex(r.path,setup),Kl=lerp(r.K,target,P.live.share),li=nearestIndex(r.path,Kl);
+      return {screen:{...sc,by:s,on:P.defender},target,points:{setup,via:r.via,turn:r.K,live:r.path[li]},
+        legs:[{id:'approach',p:s,kind:'screen',path:approach,back:sc.back,event:'screen-set'},
+              {id:'setup',p:h,kind:'dribble',path:r.path.slice(0,pi+1)},
+              {id:'drive',p:h,kind:'dribble',path:r.path.slice(pi),live:li-pi,event:'live'}]}}};
+
+  function resolve(def,o){const side=(o&&o.side)||'L',start={};
+    for(const n in def.scenario.alignment)start[n]=spot(def.scenario.alignment[n],side);
+    const D=env.defense(start,def.params.handler);
+    const R=recipes[def.kind](def,side,start,D);
+    /* timing: events resolve in order; a leg starts at a time or an event, or ends at an event */
+    const ev={},T=def.timing;R.legs.forEach(l=>{const t=T[l.id];l.dur=t.dur;l.profile=t.profile||'ease'});
+    for(let pass=0;pass<3;pass++)R.legs.forEach(l=>{const t=T[l.id];
+      if(typeof t.start==='number')l.t0=t.start;else if(t.start&&ev[t.start]!=null)l.t0=ev[t.start];else if(t.end&&ev[t.end]!=null)l.t0=ev[t.end]-t.dur;
+      if(l.t0!=null){l.t1=l.t0+l.dur;if(l.event)ev[l.event]=l.t1}});
+    /* anim: the scripted part of a leg (to the live point, where there is one); its timing covers exactly that part. The static diagram may show the
+       whole path; the animation's points are the first part of it, point for point. */
+    R.legs.forEach(l=>{l.anim=l.live!=null?l.path.slice(0,l.live+1):l.path;l.L=lengths(l.anim)});
+    return {def:def.id,version:VERSION,side,start,defense:D,events:ev,...R}}
+
+  /* positions at time t (seconds): legs in their windows, players without a leg stay; the live point ends the scripted movement */
+  function at(res,t){const pos={};for(const n in res.start)pos[n]=res.start[n].slice();
+    for(const l of res.legs){if(l.t0==null||t<l.t0)continue;const k=profiles[l.profile](Math.min(1,(t-l.t0)/l.dur));pos[l.p]=pointAt(l.anim,l.L,k)}
+    return pos}
+  /* static diagram items (AOTG drawPotential shape), cut at the live point when asked: the same points the animation follows */
+  function toPreview(res,o){return res.legs.map(l=>{const path=o&&o.live&&l.live!=null?l.path.slice(0,l.live+1):l.path;
+    return {p:l.p,kind:l.kind,path:path.slice(1),sharp:true,back:l.back||null,leg:l.id}})} /* live: the animation's points (anim) */
+  /* AOTG phases: one phase per event window; paths passed with sharp:true so compile() keeps them point for point.
+     compile() eases every move the same way, so a speed profile other than 'ease' needs a compile option at integration (roadmap). */
+  function toPhases(res,o){const cuts=[0,...Object.values(res.events)].sort((a,b)=>a-b).filter((v,i,a)=>!i||v>a[i-1]+1e-9),out=[];
+    for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1],moves=[];
+      res.legs.forEach(l=>{if(l.t0>=a-1e-9&&l.t1<=b+1e-9){const path=l.anim.slice(1);
+        moves.push({p:l.p,t:l.kind,path,sharp:true,...(l.back?{back:l.back}:{}),...(l.t0>a+1e-9?{delay:+((l.t0-a)/(b-a)).toFixed(4)}:{}),profile:l.profile})}});
+      out.push({dur:+(b-a).toFixed(4),moves})}
+    return out}
+  /* mirror a resolved result across the middle of the court (for checking that the definition mirrors: resolve(side R) should equal this) */
+  function mirror(res){const m=p=>[-p[0],p[1]];return {...res,start:Object.fromEntries(Object.entries(res.start).map(([k,v])=>[k,m(v)])),
+    screen:{...res.screen,spot:m(res.screen.spot),back:m(res.screen.back)},legs:res.legs.map(l=>({...l,path:l.path.map(m),anim:l.anim.map(m),back:l.back&&m(l.back)}))}}
+
+  /* ---------- checks (support the coach's review; they do not replace it) ---------- */
+  /* bends: direction changes along a path; weaving = the bend switches direction. Turns under 0.2 degrees per 0.1 ft are treated as straight. */
+  function bends(s){let sw=0,last=0,maxTurn=0;for(let i=1;i<s.length-1;i++){const a=sub(s[i],s[i-1]),b=sub(s[i+1],s[i]);if(len(a)<1e-6||len(b)<1e-6)continue;
+      const t=Math.atan2(a[0]*b[1]-a[1]*b[0],dot(a,b))*180/Math.PI;maxTurn=Math.max(maxTurn,Math.abs(t));if(Math.abs(t)<.2)continue;const sg=Math.sign(t);if(last&&sg!==last)sw++;last=sg}
+    return {switches:sw,maxTurn}}
+  function bow(s){const a=s[0],b=s[s.length-1],u=unit(sub(b,a)),n=perp(u);let mx=0,over=0,back=0;const L=dist(a,b);
+    for(const p of s){const d=sub(p,a);mx=Math.max(mx,Math.abs(dot(d,n)));over=Math.max(over,dot(d,u)-L);back=Math.max(back,-dot(d,u))}return {bow:mx,overshoot:over,behind:back}}
+  return Object.freeze({VERSION,STEP,direct,route,screenOn,resolve,at,toPreview,toPhases,mirror,bends,bow,profiles,lengths,pointAt,minDist,sideNormal})}
+/* ===================== AOTG MOVEMENT MODULE — END ===================== */
+
+/* ===================== AOTG MOVEMENT DEFINITIONS — BEGIN =====================
+   The one library of movement definitions. Consumers refer to a definition by id; nobody re-authors its paths.
+   params: the reusable rules of the action (relational: to the defender, the screen, the attack), with the basketball reason beside each.
+   scenario: what is fixed for this use of it (registry names for the alignment, and any scenario-specific offsets), marked as such.
+   timing: per leg, start (seconds or an event) or end (an event), duration and speed profile.
+   status: what the coach has approved and what is provisional. */
+const AOTG_MOVES={
+  'ball-screen.high':{id:'ball-screen.high',kind:'ball-screen',name:'High ball screen: initiation',version:'0.1.0',
+    params:{handler:1,screener:5,defender:1,
+      screen:{gap:3,lift:.6,why:'3 ft off X1, in X1\'s path as X1 follows 1 toward the attack, angled a little toward the side away from the basket'},
+      approach:{bow:1,side:'away',why:'direct from the block with a 1 ft bow away from the basket, so 5 arrives a little squarer to X1'},
+      use:{clearance:2.5,why:'1 comes off the screen\'s top shoulder 2.5 ft from 5 (center to center): shoulder to shoulder (registry screen clearance 2.4–2.8 ft)'},
+      turn:{along:5.6,toBasket:.5,why:'the corner turn: 5.6 ft along the attack past the screen, 0.5 ft toward the basket, then downhill'},
+      live:{share:.35,why:'live play begins a third of the way from the corner turn to the target: 1 is past the screen and going downhill'}},
+    scenario:{source:'Noblesville 7th West: Creating Advantages With Ball Screens and High Ball Screen (coach briefs 2026-12-20)',
+      alignment:{1:{between:[['high-wing','L'],['wide-slot','L']]},2:['corner','L'],3:['wing','R'],4:['corner','R'],5:['block','R']},
+      target:{spot:['nail'],off:[1.8,1.2],why:'scenario: the approved attack spot right of the nail (AOTG NB_BS.end, 1.8, 20.2)'},
+      setup:[-1.1,-.8],setupWhy:'scenario: the approved setup step, away from the screen toward the baseline (AOTG nbBallScreenGeom)'},
+    timing:{approach:{start:0,dur:1.6,profile:'ease'},setup:{end:'screen-set',dur:.72,profile:'ease'},drive:{start:'screen-set',dur:1.2,profile:'accelerate',why:'from the screen to the live point; accelerating out of the turn (proposed: AOTG eases in and out)'}}}};
+/* ===================== AOTG MOVEMENT DEFINITIONS — END ===================== */
+/* AOTG's instance of the movement module: the registry's spots and basket, and the man defense diagrams use (defense()). */
+const AOTG_MV=AOTGMovement({pos:AOTG_COURT.pos,basket:AOTG_COURT.geometry.basket,defense:(off,h)=>defense(off,{x:off[h][0],y:off[h][1],h:1},'man')});
 /* ---------- Phase 3A: Offensive Activation shared references (2026-12-20) ----------
    One source for the Offensive Activation entries (pg-01 to pg-03, Snap and the combined entry oa-1). Spots come from the registry.
    high: the High Entry and Snap alignment: 1 on the right high slot for a lateral dribble toward the high wide slot (depth kept,
@@ -5000,25 +5142,18 @@ function nbGhost(x,p,def,num){x.save();x.setLineDash([.35,.3]);x.lineWidth=.14;i
 function nbMoveLine(x,a,b,def,via){const pts=[a,...(via||[]),b],n=pts.length,q=pts[n-2],l=Math.hypot(b[0]-q[0],b[1]-q[1]),r=(def?VIS.def.r:VIS.player.r)+.35,e=[b[0]-(b[0]-q[0])/l*r,b[1]-(b[1]-q[1])/l*r];
   if(def){drawDefPot(x,[...pts.slice(0,-1),e]);return}const sm=trimEnd(sample([...pts.slice(0,-1),e]),0).slice(),s0=trimEnd(sm.slice().reverse(),VIS.player.r+.2).reverse(),P=VIS.potential;
   x.save();x.strokeStyle=x.fillStyle=P.color;x.lineWidth=P.lw;x.lineCap=x.lineJoin='round';x.setLineDash(P.dash);x.beginPath();s0.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);arrowHead(x,s0[Math.max(0,s0.length-3)],s0[s0.length-1]);x.restore()}
-/* The one ball-screen initiation geometry (coach briefs 2026-12-20): Creating Advantages With Ball Screens (nbBallScreenDraw) and the High Ball Screen
-   activity (hbsPlay) both read it, so neither has its own copy. Built with 1 on the left; side 'R' mirrors every point and direction. */
-function nbBallScreenGeom(side){
-  const q=AOTG_COURT.pos,B=NB_BS,hw=q('high-wing','L'),ws=q('wide-slot','L'),P1=[(hw[0]+ws[0])/2,(hw[1]+ws[1])/2],
-    start={1:P1,2:q('corner','L'),3:q('wing','R'),4:q('corner','R'),5:q('block','R')},D0=defense(start,{x:P1[0],y:P1[1],h:1},'man'),X1=D0[1];
-  const dv=[B.end[0]-P1[0],B.end[1]-P1[1]],dl=Math.hypot(...dv),d=[dv[0]/dl,dv[1]/dl],n=[-d[1],d[0]],uv=[d[0]+n[0]*.6,d[1]+n[1]*.6],ul=Math.hypot(...uv),u=[uv[0]/ul,uv[1]/ul],S=[X1[0]+u[0]*3,X1[1]+u[1]*3], /* in X1's path as X1 follows 1 toward the middle: 3 ft off X1, lifted off the drive line toward 1's side */
-    setup=[P1[0]-1.1,P1[1]-.8],off=[S[0]-.3,S[1]+2.7],
-    drive=[setup,...sample([setup,off,[off[0]+d[0]*5.6-n[0]*.5,off[1]+d[1]*5.6-n[1]*.5],B.end]).slice(1)], /* one short setup step, then one continuous curve: shoulder to shoulder past 5 (2.7 ft off the screen, on the side away from X1), turning the corner downhill */
-    b5=q('block','R'),ch=[S[0]-b5[0],S[1]-b5[1]],cl=Math.hypot(...ch),screen5=[[(b5[0]+S[0])/2+ch[1]/cl,(b5[1]+S[1])/2-ch[0]/cl],S], /* direct from the block with a 1 ft bow, so 5 arrives a little squarer to X1; the screen's angle (back) is set from X1, not from the approach */
-    roll=[S,B.rollOpen,B.roll5,...B.rollOn]; /* one roll for every outcome: open toward the basket, down just outside the left lane line, then angle to the rim */
-  const K0=[off[0]+d[0]*5.6-n[0]*.5,off[1]+d[1]*5.6-n[1]*.5],K=[K0[0]+(B.end[0]-K0[0])*.35,K0[1]+(B.end[1]-K0[1])*.35],ki=drive.reduce((b,p,i)=>Math.hypot(p[0]-K[0],p[1]-K[1])<Math.hypot(drive[b][0]-K[0],drive[b][1]-K[1])?i:b,0),
-    turn=drive.slice(1,ki+1), /* the drive through the corner turn and the first downhill steps (where live play begins in High Ball Screen) */
-    g={P1,start,X1,d,u,S,setup,drive,turn,screen5,roll,hw};
-  if(side!=='R')return g;const m=v=>Array.isArray(v[0])?v.map(m):[-v[0],v[1]];
-  return {...g,P1:m(P1),start:Object.fromEntries(Object.entries(start).map(([k,v])=>[k,m(v)])),X1:m(X1),d:m(d),u:m(u),S:m(S),setup:m(setup),drive:m(drive),turn:m(turn),screen5:m(screen5),roll:m(roll),hw:m(hw)}}
+/* High ball-screen initiation (coach briefs 2026-12-20; Phase 3B.1 integration 2026-12-21): a thin reference to the shared movement definition
+   AOTG_MOVES['ball-screen.high'] (AOTGMovement, developed and approved in the Basketball Lab). Creating Advantages With Ball Screens (nbBallScreenDraw)
+   and High Ball Screen (hbsPlay, 4-on-4 and 5-on-5) read this one resolved result: the static diagram draws its paths, the animations play its phases
+   (toPhases). No initiation path is authored here. side 'R' resolves the mirrored definition. The roll and the outcome example defense (outcome
+   diagrams only) stay scenario data (NB_BS), drawn from the module's screen spot. */
+function nbBallScreenGeom(side){const mir=side==='R',r=AOTG_MV.resolve(AOTG_MOVES['ball-screen.high'],{side:mir?'R':'L'}),[ap,su,dr]=r.legs,S=r.screen.spot;
+  return {res:r,start:r.start,X1:r.defense[1],S,u:r.screen.back,setup:r.points.setup,screen5:ap.path.slice(1),drive:[...su.path.slice(1),...dr.path.slice(1)],
+    hw:AOTG_COURT.pos('high-wing',mir?'R':'L'),phases:AOTG_MV.toPhases(r)}}
 function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const B=NB_BS,{start,u,S,drive,screen5,hw}=nbBallScreenGeom('L');
   const pv=[],gh=[],mv=[];let pos=start,defs=null,focus=1;
-  if(kind==='main'){pv.push({p:5,kind:'screen',path:screen5,back:u,label:'Ball screen',dx:-1.6,dy:-3.4},{p:1,kind:'dribble',path:drive})}
+  if(kind==='main'){pv.push({p:5,kind:'screen',sharp:true,path:screen5,back:u,label:'Ball screen',dx:-1.6,dy:-3.4},{p:1,kind:'dribble',path:drive})}
   else{const base={1:B.end,2:start[2],3:start[3],4:start[4],5:B.roll5};defs={1:B.x1,2:B.x2c,3:B.x3,4:B.x4,5:B.x5};focus=5;
     gh.push([S,0,5]);mv.push([S,B.roll5,0,[B.rollOpen]]);gh.push([B.x5was,1]);mv.push([B.x5was,B.x5,1]);
     if(kind==='roll'){pos={...base,2:B.lift2};defs[2]=B.x2;pv.push({p:5,kind:'cut',path:B.rollOn,label:'Roll',dx:-3.4,dy:-.4},{kind:'pass',p:1,to:5});gh.push([start[2],0,2]);mv.push([start[2],B.lift2,0,[[-22.6,7.6],[-22.6,11.6]]])}
@@ -5034,11 +5169,10 @@ function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.widt
    middle with the right hand; live play starts as 1 turns the corner (the shared drive stops there). Nothing after that is scripted, not the roll or the
    pop. Offense only, like the other actions. side 'R' mirrors it. 7th West only: no Drill Library record yet (roadmap). */
 const HBS_ID='nb7w-high-ball-screen';
-function hbsPlay(n,side){const g=nbBallScreenGeom(side),five=n===5,st={...g.start};if(!five)st[3]=[-30,40];
+function hbsPlay(n,side){const g=nbBallScreenGeom(side),five=n===5,st={...g.start},[p1,p2]=g.phases;if(!five)st[3]=[-30,40];
   return {id:'nb-hbs-'+n,name:'High Ball Screen',showDefense:false,bar:true,ball:1,start:st,marks:five?{}:{3:{kind:'none'}},
-    phases:[{dur:1.6,note:'5 comes up from the right block and sets a high ball screen on 1’s defender. 1 sets up the defender with a step away.'+(five?' 3 and 4 can start weak-side movement now, as the screen develops, rather than waiting for it to finish.':''),
-        moves:[{p:5,t:'screen',path:g.screen5,back:g.u},{p:1,t:'dribble',delay:.55,path:[g.setup]}]},
-      {dur:1.2,note:'1 comes off the screen tight, shoulder to shoulder, and attacks the middle with the right hand.',moves:[{p:1,t:'dribble',path:g.turn}]},
+    phases:[{...p1,note:'5 comes up from the right block and sets a high ball screen on 1’s defender. 1 sets up the defender with a step away.'+(five?' 3 and 4 can start weak-side movement now, as the screen develops, rather than waiting for it to finish.':'')},
+      {...p2,note:'1 comes off the screen tight, shoulder to shoulder, and attacks the middle with the right hand.'},
       {dur:1.6,note:'Live '+n+'-on-'+n+' from here, as 1 turns the corner: read the defense and respond. Roll or pop, lift, screen away, cut, keep the floor spaced, pass or finish. Nothing after this is scripted.'}]}}
 function hbsCard(){const p4=hbsPlay(4),p5=hbsPlay(5);p4.opts=[['4-on-4 Live',p4],['5-on-5 Live',p5]];return p4}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
