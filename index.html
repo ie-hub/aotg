@@ -4980,8 +4980,8 @@ function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)r
 /* Creating Advantages With Ball Screens (7th West, coach briefs 2026-12-20). Alignment from the court registry: 1 halfway between the left high wing and
    the left wide slot (depth beyond the arc), 2 left corner, 3 right wing, 4 right corner, 5 right block; the primary diagram's defense is the positioning
    engine (defense(), man) at that alignment.
-   The screen is measured from X1, not the court: 5 sets it about 3 ft from X1 on the side 1 attacks (toward the right side of the middle, nail as the
-   reference, NB_BS.end), facing X1 (back = the attack direction). 5 comes straight from the block, arriving square to X1. 1 sets up the defender with one
+   The screen is measured from X1, not the court: 5 sets it 3 ft from X1, in X1's path as X1 follows 1 toward the middle (right of the nail, NB_BS.end),
+   facing X1 (back = away from X1); the orientation comes from X1, not from 5's approach. 5 comes straight from the block, arriving square to X1. 1 sets up the defender with one
    step away, then comes off shoulder to shoulder (about 3 ft past the screener) and attacks downhill; no loop.
    EXAMPLE DEFENSIVE RESPONSES (coach brief 2026-12-20): the man engine has no ball-screen coverage, so each outcome is a teaching moment with explicitly
    authored, credible example positions (NB_BS), identified here as examples, not a coverage standard:
@@ -4991,7 +4991,7 @@ function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)r
    strong: as roll (only the helper's movement drawn), with X2 tagging the roller (original spot dashed), 2 lifted for the pitch-back.
    Convention (DEVELOPMENT-STANDARD §4): dashed empty circle = original spot, solid = the teaching moment, blue = offensive movement, rust = defensive
    movement, dotted = potential pass. Full coverage, timing and rotations are roadmap work (shared movement, GDE). */
-const NB_BS={end:[1.8,20.2],roll5:[-6.8,14.6],rollOn:[[-5.4,10.8],[-2.8,7.6]],lift2:[-21.4,16.2],
+const NB_BS={end:[1.8,20.2],roll5:[-6.8,14.6],rollOpen:[-8.9,19.8],rollOn:[[-5.3,10.6],[-2.6,7.5]],lift2:[-21.4,16.2],
   x1:[-.8,23.2],x1pop:[1.2,23.9],x5:[1,16.4],x5was:[1.96,9.19],x2:[-16.2,13.8],x2c:[-17.2,6.4],x3:[13.8,17.2],x3split:[13.6,14.2],x4:[15.4,5.6],x4help:[-1.6,9.2],x2tag:[-8.8,10.2]};
 function nbGhost(x,p,def,num){x.save();x.setLineDash([.35,.3]);x.lineWidth=.14;if(def){x.strokeStyle=VIS.note.def;x.beginPath();x.arc(p[0],p[1],VIS.def.r,0,7);x.stroke()}
   else{x.globalAlpha=.55;x.strokeStyle=VIS.player.fill;x.beginPath();x.arc(p[0],p[1],VIS.player.r,0,7);x.stroke();x.setLineDash([]);label(x,String(num),p[0],p[1]-.02,VIS.player.num*.8,VIS.player.fill,700)}x.restore()}
@@ -5001,20 +5001,21 @@ function nbMoveLine(x,a,b,def,via){const pts=[a,...(via||[]),b],n=pts.length,q=p
 function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const q=AOTG_COURT.pos,B=NB_BS,hw=q('high-wing','L'),ws=q('wide-slot','L'),P1=[(hw[0]+ws[0])/2,(hw[1]+ws[1])/2],
     start={1:P1,2:q('corner','L'),3:q('wing','R'),4:q('corner','R'),5:q('block','R')},D0=defense(start,{x:P1[0],y:P1[1],h:1},'man'),X1=D0[1];
-  const dv=[B.end[0]-P1[0],B.end[1]-P1[1]],dl=Math.hypot(...dv),d=[dv[0]/dl,dv[1]/dl],S=[X1[0]+d[0]*3,X1[1]+d[1]*3],
-    setup=[P1[0]-1.8,P1[1]-2],off=[S[0]-d[1]*3+d[0]*.3,S[1]+d[0]*3+d[1]*.3],
-    drive=[setup,[P1[0]+1.6,P1[1]+.4],off,[off[0]+d[0]*4,off[1]+d[1]*4],[B.end[0]-d[0]*4,B.end[1]-d[1]*4],B.end],
-    screen5=[[3.6,11.4],[-2.2,16.8],[(S[0]-2.2)/2-1.2,(S[1]+16.8)/2+.4],S];
+  const dv=[B.end[0]-P1[0],B.end[1]-P1[1]],dl=Math.hypot(...dv),d=[dv[0]/dl,dv[1]/dl],n=[-d[1],d[0]],uv=[d[0]+n[0]*.6,d[1]+n[1]*.6],ul=Math.hypot(...uv),u=[uv[0]/ul,uv[1]/ul],S=[X1[0]+u[0]*3,X1[1]+u[1]*3], /* in X1's path as X1 follows 1 toward the middle: 3 ft off X1, lifted off the drive line toward 1's side */
+    setup=[P1[0]-1.1,P1[1]-.8],off=[S[0]-.3,S[1]+2.7],
+    drive=[setup,...sample([setup,off,[off[0]+d[0]*5.6-n[0]*.5,off[1]+d[1]*5.6-n[1]*.5],B.end]).slice(1)], /* one short setup step, then one continuous curve: shoulder to shoulder past 5 (2.7 ft off the screen, on the side away from X1), turning the corner downhill */
+    b5=q('block','R'),ch=[S[0]-b5[0],S[1]-b5[1]],cl=Math.hypot(...ch),screen5=[[(b5[0]+S[0])/2+ch[1]/cl,(b5[1]+S[1])/2-ch[0]/cl],S], /* direct from the block with a 1 ft bow, so 5 arrives a little squarer to X1; the screen's angle (back) is set from X1, not from the approach */
+    roll=[S,B.rollOpen,B.roll5,...B.rollOn]; /* one roll for every outcome: open toward the basket, down just outside the left lane line, then angle to the rim */
   const pv=[],gh=[],mv=[];let pos=start,defs=null,focus=1;
-  if(kind==='main'){pv.push({p:5,kind:'screen',path:screen5,back:d,label:'Ball screen',dx:-1.6,dy:-3.4},{p:1,kind:'cut',sharp:true,path:drive,label:'Attack the middle',dx:-1,dy:2.8})}
+  if(kind==='main'){pv.push({p:5,kind:'screen',path:screen5,back:u,label:'Ball screen',dx:-1.6,dy:-3.4},{p:1,kind:'dribble',path:drive})}
   else{const base={1:B.end,2:start[2],3:start[3],4:start[4],5:B.roll5};defs={1:B.x1,2:B.x2c,3:B.x3,4:B.x4,5:B.x5};focus=5;
-    gh.push([S,0,5]);mv.push([S,B.roll5,0,[[S[0]+1.2,S[1]-4.4],[-7.6,18.2]]]);gh.push([B.x5was,1]);mv.push([B.x5was,B.x5,1]);
+    gh.push([S,0,5]);mv.push([S,B.roll5,0,[B.rollOpen]]);gh.push([B.x5was,1]);mv.push([B.x5was,B.x5,1]);
     if(kind==='roll'){pos={...base,2:B.lift2};defs[2]=B.x2;pv.push({p:5,kind:'cut',path:B.rollOn,label:'Roll',dx:-3.4,dy:-.4},{kind:'pass',p:1,to:5});gh.push([start[2],0,2]);mv.push([start[2],B.lift2,0,[[-22.6,7.6],[-22.6,11.6]]])}
     else if(kind==='pop'){pos={...base,5:hw};defs[1]=B.x1pop;gh.length=0;mv.length=0;gh.push([S,0,5],[B.x5was,1]);mv.push([S,hw,0],[B.x5was,B.x5,1]);pv.push({kind:'pass',p:1,to:5})}
     else if(kind==='weak'){focus=4;pos=base;gh.length=0;mv.length=0;defs={...defs,3:B.x3split,4:B.x4help};pv.push({p:5,kind:'cut',path:B.rollOn},{kind:'pass',p:1,to:4});gh.push([B.x4,1]);mv.push([B.x4,B.x4help,1])}
     else if(kind==='strong'){focus=2;pos={...base,2:B.lift2};gh.length=0;mv.length=0;defs={...defs,2:B.x2tag};pv.push({p:5,kind:'cut',path:B.rollOn},{kind:'pass',p:1,to:2});gh.push([start[2],0,2],[B.x2c,1]);mv.push([start[2],B.lift2,0,[[-22.6,7.6],[-22.6,11.6]]],[B.x2c,B.x2tag,1])}}
   const c=compile({id:'nb-bs',name:'',defense:'man',court:'hs',ball:1,start:pos,phases:[{dur:1,moves:[],...(defs?{defs}:{})}]}),T=defs?1:0;
-  const extra=x=>{gh.forEach(([p,df,n])=>nbGhost(x,p,df,n));mv.forEach(([a,b,df,via])=>nbMoveLine(x,a,b,df,via))};
+  const extra=x=>{gh.forEach(([p,df,n])=>nbGhost(x,p,df,n));mv.forEach(([a,b,df,via])=>nbMoveLine(x,a,b,df,via));if(kind==='main')noteText(x,'Attack the middle',B.end[0]-1,B.end[1]+2.8,'off')}; /* drawPotBall draws no labels */
   fdnCourt(cv,()=>{if(kind!=='main')VIS.note.size=1.9; /* the small courts: larger labels (fdnCourt restores the size) */draw(cv,c,T,{def:true,paths:false,focus,preview:pv,extra})})}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');

@@ -388,6 +388,18 @@ The existing court visual standard is preserved (`PRODUCT-DESIGN-STANDARD.md`).
 **Future evaluation: defender orientation indicators.** Possible treatments include subtle facing indicators, orientation arcs or other restrained marks. Body orientation alone must never be presented as proof of visual awareness. Current defender markers and the renderer are unchanged until a brief approves a design.
 
 
+- **Natural movement paths (coach 2026-12-20):**
+  - direct or slightly concave paths, not forced straight lines;
+  - curvature and changes of direction only for a basketball purpose;
+  - screen approach independent of screen orientation;
+  - visible setups, plants and acceleration;
+  - screen usage judged against the screener's body, the screening angle and the defender's recovery path;
+  - dribble notation for dribbles;
+  - few meaningful waypoints;
+  - smoothing that never overshoots.
+
+  The full list is in `DEVELOPMENT-STANDARD.md` §4.
+
 ## 9. Basketball Acceptance Standard (mandatory)
 
 Basketball accuracy is a core product requirement, not a secondary software consideration. Previously approved basketball mechanics stay protected. Newly authored basketball mechanics are not reported as complete until they meet every criterion below.

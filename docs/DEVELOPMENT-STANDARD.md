@@ -139,6 +139,17 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
   - Realistic movement and ball handling.
   - Concurrent teammate responsibilities.
   - Accuracy of the commentary and IF banner relative to the animation.
+- **Natural movement paths (coach 2026-12-20).** These govern future shared movement utilities and GDE readiness:
+  - Direct does not mean perfectly straight. Direct or slightly concave paths are right when they represent natural, purposeful basketball movement.
+  - Curvature should improve the approach angle, body positioning, separation or momentum.
+  - Screen approach direction and screening orientation are independent.
+  - Changes of direction must have a basketball purpose.
+  - Setup steps, V-cuts, plants and acceleration should be intentional and visually distinguishable.
+  - Judge screen usage relative to the screener's body, the screening angle and the defender's recovery path.
+  - Dribbling and off-ball movement use their own visual notation.
+  - Automatic path smoothing must not introduce unrealistic movement, unnecessary deviations or overshooting.
+  - Prefer fewer, meaningful waypoints to many artificial control points.
+  - Static diagrams and animations should ultimately derive from the same approved movement geometry.
 - **Static diagram state convention (coach 2026-12-20).** Use this whenever a static diagram shows a teaching moment after movement:
   - dashed or faded empty circle: the player's or defender's original position;
   - solid marker: the current position at the teaching moment;

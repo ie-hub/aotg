@@ -256,6 +256,12 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - **Outcomes:** these are teaching moments with explicitly authored example defense (`NB_BS`): X1 trails, X5 steps up to contain, X4 helps on the roller, and X2 tags. They use the new original/current marker convention.
   - **Replaced:** Pistol mirroring is no longer used for this action.
   - **Not yet shared:** the convention helpers (`nbGhost`, `nbMoveLine`) are local to 7th West. Promote them to shared drawing when another diagram adopts the convention.
+- **Shared movement utility work (from the 2026-12-20 path pass):**
+  - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;
+  - potential dribbles (`drawPotBall`) that take labels and smooth curves, which they currently do not;
+  - one movement geometry feeding both static diagrams and animations.
+
+  The shared interpolation and rendering were not changed.
 - **Ball-screen requirements for shared movement development and GDE readiness:**
   - ball-screen coverages and how each changes the screener's and the helpers' responsibilities;
   - screen placement and angle relative to the on-ball defender and the intended attack;

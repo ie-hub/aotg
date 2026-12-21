@@ -4,6 +4,18 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: ball-screen movement geometry (coach review)
+
+The movement paths in Creating Advantages With Ball Screens only. Spacing, defense, windows, markers and layout are unchanged.
+
+- **5's approach:** direct from the right block with a 1 ft bow, so 5 arrives a little squarer to X1. The intermediate waypoints are gone. The screen's angle comes from X1, not the approach.
+- **The screen:** set 3 ft from X1, in X1's path as X1 follows 1 toward the middle. The earlier spot sat below that path, so X1 could have gone over the top untouched.
+- **1:** one short setup step, then one continuous curve. 1 comes off the screen's top shoulder about 2.7 ft from 5, turns the corner and attacks downhill to the same spot right of the nail. It is now drawn with dribble notation; the "Attack the middle" label is drawn separately because potential dribbles carry no label.
+- **One shared roll for Pick & roll, Weak-side help and Strong-side help:** 5 opens toward the basket, comes down just outside the left lane line, then angles to the rim. The ghost-to-current part and the remaining roll are one path.
+- **Standards:** the natural-movement principles are recorded in `DEVELOPMENT-STANDARD.md` §4 and `BASKETBALL-CURRICULUM-STANDARD.md` §8. The shared movement-utility work is in the roadmap.
+- **Unchanged:** the shared interpolation and rendering, other lessons and the drills.
+- **Validated:** all five courts at 1440 px, checked for natural paths, screen proximity, 1–5 separation and roll continuity, with no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: Take It to the Court note removed
 
 - Removed the note "Develop and apply these principles in practice." beside the Take It to the Court heading (coach request). The heading, groups and cards are unchanged.
