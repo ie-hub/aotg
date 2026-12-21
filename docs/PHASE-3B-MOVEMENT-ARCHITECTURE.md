@@ -1,6 +1,6 @@
 # Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
 
-Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21 and integrated into AOTG the same day (§7); the integrated playback awaits coach review before publishing.
+Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21 and integrated into AOTG the same day (§7); the integrated movement geometry was then approved, with one refinement (§8), which awaits coach review.
 
 Reviewed for this assessment:
 - `CLAUDE.md`;
@@ -297,3 +297,25 @@ Drawn through AOTG's own renderer in a scratch copy (never committed), the propo
 - **Defense model:** the man defense comes from `defense()`, not the positioning engine (roadmap finding).
 - **Other movement:** other actions, lessons and practice animations keep their own movement until their migration phases (roadmap inventory).
 - **Potential dribbles** still take no labels.
+
+## 8. `ball-screen.high` 0.2.0: live play at the attack target (2026-12-21; for coach review)
+
+The coach approved the integrated geometry and asked for 1's scripted drive in High Ball Screen to reach the attack destination shown in Creating Advantages With Ball Screens. Changed in the Lab's shared definition, then integrated by copying the block; there is no local override. The module code stays 0.1.0.
+
+| Parameter | 0.1.0 | 0.2.0 |
+|---|---|---|
+| `live.share` (from the corner turn to the target) | 0.35 | 1 |
+| `timing.drive.dur` | 1.2 s | 1.8 s |
+| Live point (native) | (-3.66, 24.26) | (1.8, 20.2), the end of the static path |
+| Scripted drive length | 14.6 ft | 21.4 ft |
+| Speed out of the plant / midway / at the live point | 6.1 / 12.2 / 18.3 ft/s | 6.0 / 11.9 / 17.8 ft/s |
+| 1 first within 4 ft of the screen (set at 1.6 s) | 1.94 s | 1.97 s |
+| Start of live play | 2.8 s | 3.4 s |
+
+**Unchanged:** starting positions, setup step, screen spot and angle, clearance (2.50 ft) and both paths, identical in the Lab's comparison, native and mirrored.
+
+**Validated in AOTG:** 4-on-4 and 5-on-5, native and mirrored, end exactly where the static path ends, with no gap between the animated and static paths. All 13 static diagrams, including the four outcomes, draw identically before and after (drawing commands and pixels). Zoom, Pistol (three-player and 4-on-4), High Entry and Snap positions are identical throughout playback.
+
+**Copy:** the live note now reads "as 1 attacks the middle" (was "as 1 turns the corner"), since live play no longer starts at the turn. For coach approval.
+
+**Note:** 1 arrives at speed and is then held at the live point, because nothing after it is scripted.

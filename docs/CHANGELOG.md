@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — High Ball Screen: the drive runs to the attack target (`ball-screen.high` 0.2.0, for coach review)
+
+- **Shared definition, changed in the Basketball Lab and integrated by copying the block:** live play begins at the attack target shown in Creating Advantages With Ball Screens (was 35% of the way from the corner turn). The drive takes 1.8 s (was 1.2) for 21.4 ft (was 14.6), so the speeds stay about the same. 4-on-4 and 5-on-5, native and mirrored, all read it.
+- **Unchanged:** setup step, screen spot and angle, clearance and paths; all static diagrams, including the four outcomes; the other actions.
+- **Copy:** the live note says "as 1 attacks the middle" (was "as 1 turns the corner").
+- **Docs:** Development Standard §4, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §8, roadmap.
+
 ## 2026-12-21 — Phase 3B.1: movement module integrated into AOTG (playback for coach review)
 
 - **Module:** `AOTGMovement` 0.1.0 and `AOTG_MOVES` (`ball-screen.high` 0.1.0) copied whole from the Basketball Lab into `index.html`, with the instance `AOTG_MV`. The Lab's `sync.py` now verifies that they are identical.

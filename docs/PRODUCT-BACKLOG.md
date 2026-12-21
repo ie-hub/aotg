@@ -261,7 +261,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - offense only, like the other actions;
   - the mirrored version (`hbsPlay(n,'R')`) exists but is not shown;
   - the other actions have no 5-on-5 animations, per the coach.
-- **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot (movement module 0.1.0, `ball-screen.high` 0.1.0) was approved on 2026-12-21: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. **Integrated into AOTG 2026-12-21** (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §7). `nbBallScreenGeom` is a thin reference to `ball-screen.high`; `compile()` supports speed profiles. The integrated playback timing awaits coach review before publishing.
+- **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot (movement module 0.1.0, `ball-screen.high` 0.1.0) was approved on 2026-12-21: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. **Integrated into AOTG 2026-12-21** (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §7). `nbBallScreenGeom` is a thin reference to `ball-screen.high`; `compile()` supports speed profiles. The coach approved the integrated movement geometry (2026-12-21) and asked for the scripted drive to run to the attack target: `ball-screen.high` 0.2.0 (§8), awaiting coach review.
 - **Local movement definitions (inventory for phased migration to `AOTG_MOVES`, recorded 2026-12-20).** Each stays as authored until its phase:
   - **7th West ball screens:** the initiation is migrated (2026-12-21, `ball-screen.high`). Still local: the roll and the outcome example defense (`NB_BS`).
   - **7th West off-ball comparison** (`nbOffBallDraw`): `NB_OFFBALL_DRIVE`, the screen down borrowed from `MPS_PLAY` and `MPC_PLAY`, `R3_POT.backdoor` and the lift, and the local flare screen.

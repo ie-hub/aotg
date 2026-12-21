@@ -3899,18 +3899,18 @@ function AOTGMovement(env){'use strict';
    timing: per leg, start (seconds or an event) or end (an event), duration and speed profile.
    status: what the coach has approved and what is provisional. */
 const AOTG_MOVES={
-  'ball-screen.high':{id:'ball-screen.high',kind:'ball-screen',name:'High ball screen: initiation',version:'0.1.0',
+  'ball-screen.high':{id:'ball-screen.high',kind:'ball-screen',name:'High ball screen: initiation',version:'0.2.0', /* 0.2.0 (coach 2026-12-21): live play begins at the attack target, not 35% of the way from the turn; drive 1.8 s (was 1.2) at the same speeds. Path unchanged. */
     params:{handler:1,screener:5,defender:1,
       screen:{gap:3,lift:.6,why:'3 ft off X1, in X1\'s path as X1 follows 1 toward the attack, angled a little toward the side away from the basket'},
       approach:{bow:1,side:'away',why:'direct from the block with a 1 ft bow away from the basket, so 5 arrives a little squarer to X1'},
       use:{clearance:2.5,why:'1 comes off the screen\'s top shoulder 2.5 ft from 5 (center to center): shoulder to shoulder (registry screen clearance 2.4–2.8 ft)'},
       turn:{along:5.6,toBasket:.5,why:'the corner turn: 5.6 ft along the attack past the screen, 0.5 ft toward the basket, then downhill'},
-      live:{share:.35,why:'live play begins a third of the way from the corner turn to the target: 1 is past the screen and going downhill'}},
+      live:{share:1,why:'live play begins at the attack target, the same spot the static diagram shows, with 1 arriving at speed (share: how far from the corner turn to the target)'}},
     scenario:{source:'Noblesville 7th West: Creating Advantages With Ball Screens and High Ball Screen (coach briefs 2026-12-20)',
       alignment:{1:{between:[['high-wing','L'],['wide-slot','L']]},2:['corner','L'],3:['wing','R'],4:['corner','R'],5:['block','R']},
       target:{spot:['nail'],off:[1.8,1.2],why:'scenario: the approved attack spot right of the nail (AOTG NB_BS.end, 1.8, 20.2)'},
       setup:[-1.1,-.8],setupWhy:'scenario: the approved setup step, away from the screen toward the baseline (AOTG nbBallScreenGeom)'},
-    timing:{approach:{start:0,dur:1.6,profile:'ease'},setup:{end:'screen-set',dur:.72,profile:'ease'},drive:{start:'screen-set',dur:1.2,profile:'accelerate',why:'from the screen to the live point; accelerating out of the turn (proposed: AOTG eases in and out)'}}}};
+    timing:{approach:{start:0,dur:1.6,profile:'ease'},setup:{end:'screen-set',dur:.72,profile:'ease'},drive:{start:'screen-set',dur:1.8,profile:'accelerate',why:'from the screen to the live point (about 21 ft): 1 accelerates out of the turn and arrives at speed, not slowing to a stop'}}}};
 /* ===================== AOTG MOVEMENT DEFINITIONS — END ===================== */
 /* AOTG's instance of the movement module: the registry's spots and basket, and the man defense diagrams use (defense()). */
 const AOTG_MV=AOTGMovement({pos:AOTG_COURT.pos,basket:AOTG_COURT.geometry.basket,defense:(off,h)=>defense(off,{x:off[h][0],y:off[h][1],h:1},'man')});
@@ -5166,14 +5166,14 @@ function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.widt
 /* High Ball Screen (7th West, Actions & Live Play, coach brief 2026-12-20): one action, two options on one card, 4-on-4 Live (1, 2, 4, 5) and 5-on-5
    Live (adds 3 on the registry right wing). Alignment, screen, setup and drive all come from nbBallScreenGeom, the same geometry as Creating Advantages
    With Ball Screens, so 3 changes nothing about the initiation. 5 comes from the block and sets the screen; 1 sets up X1, comes off tight and attacks the
-   middle with the right hand; live play starts as 1 turns the corner (the shared drive stops there). Nothing after that is scripted, not the roll or the
+   middle with the right hand; live play starts as 1 reaches the attack target, the spot the static diagram shows (ball-screen.high 0.2.0, coach 2026-12-21). Nothing after that is scripted, not the roll or the
    pop. Offense only, like the other actions. side 'R' mirrors it. 7th West only: no Drill Library record yet (roadmap). */
 const HBS_ID='nb7w-high-ball-screen';
 function hbsPlay(n,side){const g=nbBallScreenGeom(side),five=n===5,st={...g.start},[p1,p2]=g.phases;if(!five)st[3]=[-30,40];
   return {id:'nb-hbs-'+n,name:'High Ball Screen',showDefense:false,bar:true,ball:1,start:st,marks:five?{}:{3:{kind:'none'}},
     phases:[{...p1,note:'5 comes up from the right block and sets a high ball screen on 1’s defender. 1 sets up the defender with a step away.'+(five?' 3 and 4 can start weak-side movement now, as the screen develops, rather than waiting for it to finish.':'')},
       {...p2,note:'1 comes off the screen tight, shoulder to shoulder, and attacks the middle with the right hand.'},
-      {dur:1.6,note:'Live '+n+'-on-'+n+' from here, as 1 turns the corner: read the defense and respond. Roll or pop, lift, screen away, cut, keep the floor spaced, pass or finish. Nothing after this is scripted.'}]}}
+      {dur:1.6,note:'Live '+n+'-on-'+n+' from here, as 1 attacks the middle: read the defense and respond. Roll or pop, lift, screen away, cut, keep the floor spaced, pass or finish. Nothing after this is scripted.'}]}}
 function hbsCard(){const p4=hbsPlay(4),p5=hbsPlay(5);p4.opts=[['4-on-4 Live',p4],['5-on-5 Live',p5]];return p4}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');
