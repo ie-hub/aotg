@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2 closed: one screen for Screen Down and Curl
+
+- **Approved and integrated:** the straight cut and the curl come off one screen, angled about 15° toward the ball (`screen-down` 1.1.0, movement module 0.7.0). The straight cut's movement is unchanged.
+- **7th Grade West comparison:** both cuts now come off the one screen drawn.
+- **Screen Down drill:** the passer for the corner shot is at the right wide slot. The Curl's passer is unchanged.
+- **Standards:** 15° is Screen Down's own setting, not a rule for every screen; what makes a screen effective is recorded in Development Standard §4.
+- **Validated:** of 43 compiled timelines only these two drills changed; playback matches the approved Lab movement, native and mirrored; the High Ball Screen and flare drills are identical.
+- **Open:** the pass from the wide slot runs 1.4 ft from the cutter on the wing (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §13).
+
 ## 2026-12-21 — Phase 3B.2: Screen Down final refinements (screen geometry for coach approval)
 
 - **Screen Down drill:** the passer for the screener's corner shot moves from the baseline to the right top slot, as in the Curl drill.

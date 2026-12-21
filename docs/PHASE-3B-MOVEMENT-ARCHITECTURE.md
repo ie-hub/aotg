@@ -482,7 +482,7 @@ Neither path works off the other's screen. **Recommended:** the straight cut's s
 | Foundations 05 frame | `FDN_05` | static teaching frame |
 | Flare drills and comparison | `MPF_BASE`, `MPF_PLAY`, `MPW_PLAY` | the Flare pilot, not started |
 
-## 12. Screen Down final refinements (2026-12-21; screen geometry for coach approval in the Lab)
+## 12. Screen Down final refinements (2026-12-21; screen geometry approved the same day and integrated, §13)
 
 ### In AOTG now
 
@@ -528,3 +528,32 @@ The Lab keeps the comparison: preset angles, a slider, and the side-by-side clos
 ### For later migration
 
 The inventory in §11 stays as it is. Finish the core library first. Zoom, Snap and other connected actions need screen angles, handoff locations, relative destinations, timing and the movement that follows considered together, not a path swap. Help Defender Reads is among the last, for its branching reads and defensive relationships.
+
+## 13. Phase 3B.2 closed (2026-12-21)
+
+The coach approved the shared screen at about 15° toward the ball. `screen-down` 1.1.0 and module 0.7.0 are in AOTG, copied whole from the Lab.
+
+### What changed in AOTG
+
+- **One screen, two cuts.** Both reads use the straight cut's screen: same spot, orientation, V-cut and plant. The straight cut's path and timing are exactly as approved.
+- **The curl** comes off that screen: 2.5 ft from 3, the same catch in the lane. The pass leaves at 2.60 s and arrives at 3.67 s (before: 2.78 s and 3.66 s).
+- **7th Grade West comparison diagram.** Both cuts now come off the one screen it draws, each 2.5 ft from 3.
+- **Corner-shot passer** (Screen Down only): the registry's right wide slot (14, 31.2). The Curl's passer stays at the right top slot, for the shot from the wing.
+
+### 15° is for this implementation
+
+`params.screen.angle: 15` belongs to `screen-down`. It is not a rule for other screens. How well a screen works depends on its placement, its orientation, the defender's position, the cutter's movement and the timing, together. A defender who goes under may also leave the cutter an open perimeter shot, so an easy under route is not always a fault in the screen.
+
+How defenders get around screens is left to the Dynamic Offensive and Defensive Engine (Phase 5). The Lab keeps its angle comparison: the approved angle, the earlier rule, 25°, 30° and a slider.
+
+### Validation
+
+- 43 compiled timelines: only the two drills changed. In Screen Down, players 1 to 4 do not move differently; only the passer and the screen's angle changed. In the Curl, only 3 and 4 changed.
+- Playback matches the module, native and mirrored (0.00 ft). The High Ball Screen and the flare drills are identical.
+- Rendered on the 7th Grade West page and in the Drill Library.
+
+### Open: the wide-slot pass
+
+From the wide slot the pass is 29.2 ft, 1.9 ft shorter than from the top slot. But it passes 1.4 ft from 4, who is still on the wing after shooting, so the ball crosses the player's marker. This is an exception to the passer rule in Development Standard §4, kept because the coach chose the spot. From the top slot it stays 3.9 ft from 4.
+
+The migration inventory in §11 is unchanged. Phase 3B.3 has not started.
