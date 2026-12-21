@@ -261,7 +261,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - offense only, like the other actions;
   - the mirrored version (`hbsPlay(n,'R')`) exists but is not shown;
   - the other actions have no 5-on-5 animations, per the coach.
-- **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot is built in the Basketball Lab only and awaits coach review: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. Nothing is integrated into AOTG.
+- **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot (movement module 0.1.0, `ball-screen.high` 0.1.0) was approved on 2026-12-21: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. It stays in the Basketball Lab. **Next, when a brief authorizes it:** integrate the module into AOTG (copy the blocks whole), make `nbBallScreenGeom` a thin call to it, add a speed-profile option to `compile()`, and validate both 7th West consumers against the approved images.
 - **Local movement definitions (inventory for phased migration to `AOTG_MOVES`, recorded 2026-12-20).** Each stays as authored until its phase:
   - **7th West ball screens** (`nbBallScreenGeom`, `NB_BS`), used by Creating Advantages With Ball Screens and High Ball Screen (`hbsPlay`). This is the pilot's reference case and the first integration candidate. The roll and the outcome example defense are not in the pilot.
   - **7th West off-ball comparison** (`nbOffBallDraw`): `NB_OFFBALL_DRIVE`, the screen down borrowed from `MPS_PLAY` and `MPC_PLAY`, `R3_POT.backdoor` and the lift, and the local flare screen.

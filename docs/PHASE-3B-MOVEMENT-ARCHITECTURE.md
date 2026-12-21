@@ -1,6 +1,6 @@
 # Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
 
-Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) is built in the Basketball Lab only and awaits coach review.
+Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21. It stays in the Basketball Lab until a brief authorizes integration.
 
 Reviewed for this assessment:
 - `CLAUDE.md`;
@@ -185,7 +185,7 @@ The registry block would also be copied whole into the Lab, the same way the eng
 - **Smoothing change.** The new smoothing applies only to movement definitions. Existing plays keep today's curves, so nothing approved changes as a side effect.
 - **Stale roadmap note.** In `PRODUCT-BACKLOG.md`, the "Ball screen: reuses the approved Pistol ball screen…" bullet under Creating Advantages describes the first version. The later accuracy pass replaced it. Tidy it up when the roadmap is next edited.
 
-## 6. Pilot result (2026-12-20, for coach review)
+## 6. Pilot result (2026-12-20; approved by the coach 2026-12-21)
 
 Built in the standalone Basketball Lab only (`~/Desktop/Basketball Lab/`). Nothing is integrated into AOTG.
 
@@ -228,9 +228,9 @@ Movement mode shows the high ball-screen initiation, native and mirrored, as a s
 | Mirrored vs exact mirror | 0 | 0 |
 | Animated positions off the static path | 0.01 ft | 0.00 |
 
-### For coach review
+### Approved changes (coach 2026-12-21)
 
-These differences go beyond rounding:
+These differences go beyond rounding; the coach approved all three:
 - **5's approach:** one even curve with the same 1 ft bow. It sits up to 0.63 ft from the approved line, which bulges nearer the block.
 - **1's drive:** the same route, rounded inside its turns. It sits up to 0.26 ft from the approved path, and the live point moves by 0.24 ft.
 - **Timing:** 1 accelerates out of the turn instead of easing to a stop at the live point.
@@ -247,9 +247,10 @@ Drawn through AOTG's own renderer in a scratch copy (never committed), the propo
 - the turn and attack right of the nail;
 - High Ball Screen's timing and live point.
 
-**Provisional:** the individual rule values (lift 0.6, bow 1 ft, clearance 2.5 ft, turn 5.6 / 0.5 ft, live at 35%, the setup offset).
-
-**Proposed in this pilot:** the curve rule and the accelerating drive.
+**Coach-approved on 2026-12-21, with the pilot:**
+- the curve rule (one even bow, rounded turns, plants);
+- the accelerating drive;
+- the rule values in `ball-screen.high` 0.1.0 (lift 0.6, bow 1 ft, clearance 2.5 ft, turn 5.6 / 0.5 ft, live at 35%, the setup offset).
 
 ### Not covered
 

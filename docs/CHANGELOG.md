@@ -4,6 +4,13 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.1 pilot approved
+
+- The coach approved the Basketball Lab movement pilot: `AOTGMovement` 0.1.0 and the definition `ball-screen.high` 0.1.0.
+- **Also approved:** the three differences from the current geometry (the even approach curve, the rounded drive with the 2.5 ft clearance, the accelerating drive), the curve rule and the rule values.
+- **Still in the Lab only:** integration into AOTG needs its own brief (roadmap).
+- **AOTG `index.html`:** unchanged.
+
 ## 2026-12-20 — Phase 3B.1: Basketball Lab and movement module pilot (Lab only, for coach review)
 
 - **Basketball Lab** (formerly the Positioning Lab), now at `~/Desktop/Basketball Lab/`, outside the repository and never published.
