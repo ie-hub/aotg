@@ -4,6 +4,11 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Continuous Motion prototype paused; assessment and revised plan (docs only)
+
+- The coach did not approve the prototype. It is paused and kept in the private Lab as a reference. The application is unchanged.
+- Recorded why the basketball was poor and a smaller phased plan, awaiting approval (`PRODUCT-BACKLOG.md`). Corrected the statement in Product Architecture §9 about where its paths came from.
+
 ## 2026-12-21 — Continuous Motion prototype slowed (Basketball Lab only)
 
 - Coach review: the first version is not accepted; updates to follow. At the coach's request the pace is slower (Action Engine 0.1.1): slower provisional movement and longer reads. Approved movement timing is unchanged.

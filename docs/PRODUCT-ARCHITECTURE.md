@@ -189,7 +189,9 @@ This is a committed core component; the full requirements are in `PRODUCT-BACKLO
 - **Printing:** a print stylesheet for plans. No server is required.
 - **Discovery:** lessons may link to their related drills. Those links appear only once drills exist: no placeholders.
 
-## 9. Action Engine: experimental, Basketball Lab only (2026-12-21)
+## 9. Action Engine: experimental, Basketball Lab only (2026-12-21; paused, not coach-approved)
+
+**Paused 2026-12-21.** The coach did not approve the prototype described here. Its unit, one player's path to a well-spaced spot, is the main fault. The proposed replacement, awaiting approval, makes the unit a five-player situation, and the engine chooses only between approved situations and connections. Assessment and plan: `PRODUCT-BACKLOG.md`.
 
 The first pilot of the Action Engine is a Continuous Motion mode in the private Lab (`#continuous-motion`): five offensive players, generated as it runs, until paused. It is **not approved, not in AOTG and not published**. No defense, shots or possession resets.
 
@@ -201,7 +203,7 @@ The first pilot of the Action Engine is a Continuous Motion mode in the private 
 
 - **One timeline.** The engine keeps a list of moves and ball events. An action starts from the players' actual positions, and its end is the next action's start.
 - **One state.** `state(t)` gives the ball, each player's position, velocity and current move, screens, active actions and spacing conflicts. The Lab's drawing code reads only this. A future defense or decision layer would read the same thing.
-- **Movement stays in one place.** Every path comes from the Movement Engine and every spot from the registry. The approved high ball screen and Screen Down definitions are bound to whoever is playing the action; `AOTG_MOVES` is never written to.
+- **Movement stays in one place.** Spots come from the registry and paths are drawn with the Movement Engine's tools, but most paths were invented by the prototype (55% of moves); only 2% were an approved definition used as approved. The approved high ball screen and Screen Down definitions are bound to whoever is playing the action; `AOTG_MOVES` is never written to.
 - **Two threads.** The ball action and up to two off-ball actions run together (a third only when the handler has no outlet or a drive is coming). Off-ball choices read the drive, the ball side, open spots and who is already moving. Holding the spacing is one of the choices.
 - **Selection.** Each library entry states its preconditions, participants, space, destinations, timing, complements and completion. Eligible actions are weighted by context and recent use, chosen with a seeded random number, then checked for collisions, occupied spots, a crowded lane and the sidelines. If the check fails, another is tried.
 - **Status.** *Approved*: an approved definition, its own players, its own situation. *Adapted*: approved rules with other players or from another spot. *Provisional*: built for the prototype (passes, cuts, drives, handoffs, spacing, roll and pop). Adapted and provisional movements need coach approval before they could enter `AOTG_MOVES`.

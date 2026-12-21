@@ -332,8 +332,9 @@ A temporary branch from the roadmap, in the private Basketball Lab only. Design:
   - From the approved start nobody is one pass away on the wing, so a wing entry comes after a short dribble or a fill.
   - 5 is the only screener for the ball and never posts up for a pass.
   - With no defense, cuts and backdoors are chosen from spacing, not from how a defender plays. The screens use the module's assumed defender position.
-- **Coach review 2026-12-21: not accepted.** The coach will provide updates; no further work until then.
-- **Next, only if approved:** coach review of the provisional movements; more of the brief's action list; then defense, decisions and scoring under Phase 5.
+- **Coach review 2026-12-21: not approved.** Movement paths, spacing, action selection and overall execution are fundamentally inaccurate. Development is paused; the prototype is kept in the Lab as a reference.
+- **Assessment:** 55% of moves were invented paths, 43% stretched an approved shape to a new use, 2% were as approved. Destinations came from a spacing score, off-ball movement was chosen separately from the ball, and approved five-player material (Thru, Away, Dribble Handoff, Middle Penetration) was not used. Full text: the Lab folder.
+- **Proposed plan, awaiting coach approval:** (A) four situations, one at a time, with a job for all five players: High Ball Screen, middle penetration, wing pass, dribble toward a teammate; (B) further responses for each; (C) two connected actions; (D) longer sequences from approved connections only. All start from the approved High Ball Screen alignment. Lab only.
 
 ## Hidden pages (recorded 2026-12-20)
 
