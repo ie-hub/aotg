@@ -240,6 +240,20 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - coordination of offensive movement and defensive reactions;
   - consistency between static teaching diagrams and animations.
   When these are resolved in the shared movement utilities and scenario data, the comparison follows automatically (except the flare exception above, which should then be retired).
+- **Creating Advantages With Ball Screens (added 2026-12-20, coach review):** one primary diagram (Initiate the advantage) and four outcomes (Pick & roll, Pick & pop, Weak-side help, Strong-side help), followed by "The action away from the ball continues." The red takeaway now sits beneath both subsections.
+  - **Alignment:** from the registry. 1 is midway between the left high wing and the left wide slot; 2 left corner, 3 right wing, 4 right corner, 5 right block. The team's right-hand orientation is not explained on the page.
+  - **Defense:** all five defenders come from the positioning engine (`defense()`, man) at each frame; none is authored. Rust arrows show potential help, tag or recovery only.
+  - **Ball screen:** reuses the approved Pistol ball screen (`PISTOL`), mirrored to the left and anchored to X1 and the screen: the screen spot about 3.2 ft from X1 on its middle side, Pistol's screen angle, 1's tight path over the screen, 5's roll and the corner lift. The drive attacks the registry nail; the pop goes to the registry wide slot.
+  - **No shared mirroring utility exists** apart from the registry's sides and the V2 canvas mirror. The mirror here is the same x-negation used for the flare. A shared play-mirroring function is roadmap work.
+  - **Known limits (shared development, GDE):** the engine has no ball-screen coverage (drop, hedge, switch, ICE). In Pick & pop, X5 is placed in a man position on the popper, so the pop window looks contested. That is shown honestly, not opened.
+- **Ball-screen requirements for shared movement development and GDE readiness:**
+  - ball-screen coverages and how each changes the screener's and the helpers' responsibilities;
+  - screen placement and angle relative to the on-ball defender and the intended attack;
+  - roll paths and timing (including slip and short roll), and pop destinations relative to the handler, teammates and space;
+  - lift timing of the strong-side corner as penetration develops;
+  - weak-side tag and rotation reads, without scripted rotations;
+  - **simultaneous weak-side movement:** off-ball actions (screen down, flare, backdoor, lifts) run at the same time as the ball screen, not after it;
+  - static diagrams consistent with animations.
 - **Phase 3C dependency:** the comparison draws Help Defender Reads' shared screen down (`LAB_SD_SCREEN`, `LAB_SD_BACK`, currently 35 degrees) and 4's cut (`LAB_SD_CUT`). It follows automatically when Phase 3C reviews that screen angle.
 
 ## Game Dynamics Engine (GDE): future direction (recorded 2026-12-20, not authorized)

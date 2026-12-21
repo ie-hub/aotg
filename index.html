@@ -2531,6 +2531,17 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbWFig canvas{display:block;width:100%;border-radius:5px}
 #noblesvilleView .nbWFig h3{font-size:16px;margin:10px 0 4px}
 #noblesvilleView .nbWFig p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+#noblesvilleView .nbSub{margin:clamp(30px,3.4cqi,46px) 0 clamp(12px,1.4cqi,18px);font:clamp(26px,2.4cqi,34px)/.95 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
+#noblesvilleView .nbBS{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6cqi,24px);align-items:start} /* one primary court beside a 2 x 2 of outcomes */
+#noblesvilleView .nbBSGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4cqi,20px)}
+#noblesvilleView .nbBSSm h3{font-size:14.5px;margin:8px 0 2px}
+#noblesvilleView .nbBSSm p{font-size:13.5px;line-height:1.4}
+@media (max-width:1180px){#noblesvilleView .nbBS{grid-template-columns:1fr}}
+@media (max-width:600px){#noblesvilleView .nbBSGrid{grid-template-columns:1fr}}
+#noblesvilleView .nbBSNote{margin-top:clamp(18px,2cqi,28px);padding-left:18px;border-left:5px solid var(--accent);max-width:80ch}
+#noblesvilleView .nbBSNote h3{font-size:16px;margin:0 0 6px}
+#noblesvilleView .nbBSNote p{margin:0 0 6px;font-size:15px;line-height:1.5}
+#noblesvilleView .nbBSNote p:last-child{color:var(--mute);margin:0}
 #noblesvilleView .nbTake{margin-top:clamp(22px,2.6cqi,34px);padding:clamp(22px,2.6cqi,36px) clamp(20px,2.8cqi,40px);background:#C53D25;color:#F5F3EE;border-radius:5px} /* significant teaching takeaway: reserved treatment, not for general use */
 #noblesvilleView .nbTake h3{margin:0 0 10px;font:clamp(30px,3.2cqi,46px)/.92 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
 #noblesvilleView .nbTake p{margin:0;max-width:72ch;font-size:16px;line-height:1.55;color:#F5F3EE}
@@ -4921,6 +4932,14 @@ const NB7W={
       ['screen','Screen down','As 1 drives, 3 screens down for 4. X3 has to choose between the drive and 3; X4 has to get through the screen while the ball comes at the lane.'],
       ['backdoor','Potential backdoor','If X3 turns toward the drive, 3 can cut behind X3 to the rim. If 3 goes, 4 reads it and can lift into the space 3 leaves.'],
       ['flare','Corner-to-wing flare','As 1 drives, 4 comes up from the corner and sets a flare screen on X3\'s way back to 3. 3 sets up the defender, plants and flares to whatever perimeter space the defense and the passing window allow. X4 has to stay with 4 or switch.']],
+    bs:{title:'Creating Advantages With Ball Screens', /* coach brief 2026-12-20 */
+      main:['main','Initiate the advantage','5 comes across from the right block and sets a ball screen on X1. 1 sets up the defender, comes off the screen tight and attacks the middle.'],
+      outcomes:[['roll','Pick & roll','5 rolls to the rim and 2 lifts. X5 has to help contain 1 and still get back to the roller.'],
+        ['pop','Pick & pop','5 pops to the space behind the drive instead of rolling. 2 holds the corner to keep the two apart.'],
+        ['weak','Weak-side help','If X4 leaves 4 to help on the roll, the pass to the right corner can open. X3 has to decide whether to stay or rotate.'],
+        ['strong','Strong-side help','If X2 tags the roller, 2 lifts and the pitch-back to 2 can open.']],
+      note:{h:'The action away from the ball continues.',p:'A ball screen involves two players, but it creates opportunities for all five. As penetration develops, players away from the ball can screen, cut, lift or preserve spacing, creating additional scoring threats and making defensive help more difficult.',
+        ex:'While 1 and 5 run the ball screen, 3 could screen down for 4, 4 could set a flare for 3, or 3 could go backdoor, depending on the defense. These happen with the ball screen, not after it.'}},
     takeaway:{h:'Make the defense do more.',p:'When the ball moves or penetration develops, purposeful off-ball movement forces defenders to divide their attention. They must contain the ball, navigate screens, recognize cuts, communicate and adjust their responsibilities — often at the same time.',k:'The goal isn\'t more movement. It\'s more effective movement.'}},
   read:{title:'Coaching Resources',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'}]}, /* Baseline Penetration off this page for now (coach 2026-12-18); the lesson stays in Basketball IQ. Return it here once it is refined to Help Defender Reads' standard (roadmap). Entry: {lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'} */
   court:{title:'Take It to the Court',note:'Develop and apply these principles in practice.',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
@@ -4956,6 +4975,34 @@ function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)r
       x.beginPath();x.moveTo(a[0]+e[0]*1.7,a[1]+e[1]*1.7);x.lineTo(b[0]-e[0]*2,b[1]-e[1]*2);x.stroke();x.restore()} /* X3's attention on the ball */
     dp.forEach(p=>drawDefPot(x,p));notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))};
   fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,paths:false,focus:1,preview:pv,extra}))}
+/* Creating Advantages With Ball Screens (7th West, coach brief 2026-12-20). Alignment from the court registry: 1 halfway between the left high wing and
+   the left wide slot (depth beyond the arc), 2 left corner, 3 right wing, 4 right corner, 5 right block. All five defenders come from the positioning
+   engine (defense(), man) at each frame: none is authored. The ball screen reuses the approved Pistol ball screen (PISTOL, right side), mirrored to the
+   left (M) and measured from the defender rather than the court: the screen is set on X1's middle-high side (Pistol's screen offset from the ball handler,
+   [3.2,3.2] mirrored, about 3.2 ft from X1), with Pistol's screen angle (back) mirrored; 1's tight path over the screen, 5's roll and the corner lift are
+   Pistol's, mirrored and anchored to the screen and the corner. The drive then attacks the registry nail; the pop goes to the registry wide slot (the space
+   behind the drive that 1 left). Pass windows and defender arrows are potential reads, not outcomes. Coverage, roll and pop timing are roadmap work (shared movement, GDE). */
+function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const q=AOTG_COURT.pos,M=p=>[-p[0],p[1]],hw=q('high-wing','L'),ws=q('wide-slot','L'),P1=[(hw[0]+ws[0])/2,(hw[1]+ws[1])/2],
+    start={1:P1,2:q('corner','L'),3:q('wing','R'),4:q('corner','R'),5:q('block','R')},X1=defense(start,{x:P1[0],y:P1[1],h:1},'man')[1];
+  const ph=PISTOL.phases,hd=ph[0].moves.find(m=>m.p===2).path.slice(-1)[0],sc=ph[2].moves.find(m=>m.p===5),sp=sc.path.slice(-1)[0],off=M([sp[0]-hd[0],sp[1]-hd[1]]),ol=Math.hypot(...off),
+    S=[X1[0]+off[0]/ol*3.2,X1[1]+off[1]/ol*3.2],rel=(pts,o)=>pts.map(p=>{const m=M([p[0]-o[0],p[1]-o[1]]);return [S[0]+m[0],S[1]+m[1]]}),
+    tight=rel(ph[3].moves.find(m=>m.p===2).path.slice(1,5),sp),roll=rel(ph[3].moves.find(m=>m.p===5).path,sp),lift=ph[3].moves.find(m=>m.p===1).path.map(M),
+    setup=[P1[0]-1.4,P1[1]-1.6],nail=q('nail'),pop=q('wide-slot','L'),
+    screen5=[[4.2,12],[-3.2,19.4],[(S[0]-3.2)/2-1,(S[1]+19.4)/2],S];
+  const rolling=kind==='roll'||kind==='weak'||kind==='strong',plan={id:'nb-bs',name:'',defense:'man',court:'hs',ball:1,start,phases:[
+    {dur:1.2,moves:[{p:5,t:'screen',path:screen5,back:M(sc.back)},{p:1,t:'cut',sharp:true,path:[setup]}]},
+    {dur:1.6,moves:[{p:1,t:'dribble',path:[...tight,nail]},...(rolling?[{p:5,t:'cut',path:roll.slice(0,kind==='roll'?2:3)}]:kind==='pop'?[{p:5,t:'cut',path:[[S[0]+(pop[0]-S[0])*.35,S[1]+(pop[1]-S[1])*.35]]}]:[])]}]};
+  const c=compile(plan),T=kind==='main'?0:2,pv=[],dp=[],notes=[];let focus=1;
+  const D=(()=>{const st=stateAt(c,T),d=defense(st.pos,st.ball,'man');return d})();
+  if(kind==='main'){pv.push({p:5,kind:'screen',path:screen5,back:M(sc.back),label:'Ball screen',dx:4.6,dy:3.6},{p:1,kind:'cut',sharp:true,path:[setup,...tight,nail],label:'Attack the middle',dx:5.4,dy:1.6})}
+  else if(kind==='roll'){focus=5;pv.push({p:5,kind:'cut',path:roll.slice(2),label:'Roll',dx:-3.4,dy:-.6},{p:2,kind:'cut',path:lift,label:'Lift',dx:3,dy:1},{kind:'pass',p:1,to:roll[2]});
+    dp.push([D[5],[(D[5][0]+nail[0])/2+.6,(D[5][1]+nail[1])/2+.4]]);notes.push(['X5: Contain\nor recover?',D[5][0]-2.6,D[5][1]+6.4])}
+  else if(kind==='pop'){focus=5;pv.push({p:5,kind:'cut',path:[pop],label:'Pop',dx:-3.4,dy:.4},{kind:'pass',p:1,to:pop});dp.push([D[5],[pop[0]+1.6,pop[1]-2]]);notes.push(['X5: Recover to 5',D[5][0]-1.2,D[5][1]-3.2])}
+  else if(kind==='weak'){focus=4;pv.push({p:5,kind:'cut',path:roll.slice(3)},{kind:'pass',p:1,to:4});dp.push([D[4],[roll[3][0]+4.2,roll[3][1]-.6]]);notes.push(['X4: Help on the roll',D[4][0]-5.6,D[4][1]-3.6],['X3: Stay\nor rotate?',D[3][0]-1.2,D[3][1]+4.6])}
+  else if(kind==='strong'){focus=2;pv.push({p:5,kind:'cut',path:roll.slice(3)},{p:2,kind:'cut',path:lift,label:'Lift',dx:3.2,dy:-2.6},{kind:'pass',p:1,to:lift[lift.length-1]});dp.push([D[2],[roll[2][0]-2.4,roll[2][1]-.8]]);notes.push(['X2: Tag the roller',D[2][0]+6.4,D[2][1]-3.6])}
+  const extra=x=>{dp.forEach(p=>drawDefPot(x,p));notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))};
+  fdnCourt(cv,()=>{if(kind!=='main')VIS.note.size=1.9; /* the small courts: larger labels (fdnCourt restores the size) */draw(cv,c,T,{def:true,paths:false,focus,preview:pv,extra})})}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');
   {const pr=cel('div','nbPri');NB7W.priorities.forEach(([t,d])=>{const a=cel('div','nbPriItem'),h=cel('h2');h.append(t.slice(0,-1),cel('span',null,'.'));a.append(h,cel('p',null,d));pr.append(a)});pg.append(pr)}
@@ -4966,7 +5013,10 @@ RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k
     const q=cel('div','nbQ');q.append(cel('span','mono','Primary coaching question'),cel('p',null,W.q));
     const pr=cel('div','nbWPair');W.compare.forEach(([k,h,d])=>{const f=cel('figure','nbWFig'),cv=cel('canvas',null,null,{'data-nbw':k,role:'img','aria-label':h+'. '+d}),fc=cel('figcaption');fc.append(cel('h3',null,h),cel('p',null,d));f.append(cv,fc);pr.append(f)});
     const tk=cel('div','nbTake');tk.append(cel('h3',null,W.takeaway.h),cel('p',null,W.takeaway.p),cel('p','nbTakeK',W.takeaway.k));
-    s.append(g,q,pr,tk)}
+    const B=W.bs,bs=cel('div','nbBS'),fig=([k,h,d],cls)=>{const f=cel('figure','nbWFig '+cls),cv=cel('canvas',null,null,{'data-nbb':k,role:'img','aria-label':h+'. '+d}),fc=cel('figcaption');fc.append(cel('h3',null,h),cel('p',null,d));f.append(cv,fc);return f};
+    const og=cel('div','nbBSGrid');B.outcomes.forEach(o=>og.append(fig(o,'nbBSSm')));bs.append(fig(B.main,'nbBSMain'),og);
+    const nt=cel('div','nbBSNote');nt.append(cel('h3',null,B.note.h),cel('p',null,B.note.p),cel('p',null,B.note.ex));
+    s.append(g,q,pr,cel('h2','nbSub',B.title),bs,nt,tk)}
   /* 3. Take It to the Court: Help Defender Reads' court cards, from the same list (hdrCourt) */
   {const s=sec('nbC','02',NB7W.court),{plays,groups}=hdrCourt();let n=0;
     groups.forEach(([gn,ds])=>{const gp=cel('div','nbGrp'),gh=cel('div','nbGrpH'),g=cel('div','oaGrid');gh.append(cel('h3',null,(NB7W.court.titles||{})[gn]||gn),cel('p',null,NB7W.court.groups[gn]||''));gp.append(gh,g);s.append(gp);
@@ -4979,9 +5029,9 @@ RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k
     s=sec('nbL','04',{title:'Additional Learning Resources'}),g=cel('div','nbLGrid'),col=(t,links)=>{const c=cel('div','nbLCol'),ul=cel('ul');links.forEach(([n,h])=>{const li=cel('li');li.append(btn(n+' →',go(h),'nbLink','Open lesson: '+n));ul.append(li)});c.append(cel('h3',null,t),ul);return c};
     g.append(col('Foundations',NB7W.understand.items.filter(k=>FD[k]&&Object.hasOwn(FDN_KEYS,k)).map(k=>[FD[k].title.replace('Push/Pull','Push / Pull'),'#/foundations/'+k])),
       col(NB7W.read.title,NB7W.read.items.filter(it=>LAB_LESSONS.some(l=>l&&l.key===it.lab)).map(it=>[it.title,'#/lab/'+it.lab])));s.append(g)}
-  const nbW=()=>document.querySelectorAll('#noblesvilleView canvas[data-nbw]').forEach(cv=>nbOffBallDraw(cv,cv.dataset.nbw));
+  const nbW=()=>{document.querySelectorAll('#noblesvilleView canvas[data-nbw]').forEach(cv=>nbOffBallDraw(cv,cv.dataset.nbw));document.querySelectorAll('#noblesvilleView canvas[data-nbb]').forEach(cv=>nbBallScreenDraw(cv,cv.dataset.nbb))};
   requestAnimationFrame(()=>{Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{oaDraw(OAC[k]);oaUi(OAC[k])});nbW()});
-  if(!window.__nbRO){window.__nbRO=new ResizeObserver(()=>{if(!$('#noblesvilleView').hidden){Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>oaDraw(OAC[k]));document.querySelectorAll('#noblesvilleView canvas[data-nbw]').forEach(cv=>nbOffBallDraw(cv,cv.dataset.nbw))}});window.__nbRO.observe(pg)}};
+  if(!window.__nbRO){window.__nbRO=new ResizeObserver(()=>{if(!$('#noblesvilleView').hidden){Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>oaDraw(OAC[k]));document.querySelectorAll('#noblesvilleView canvas[data-nbw]').forEach(cv=>nbOffBallDraw(cv,cv.dataset.nbw));document.querySelectorAll('#noblesvilleView canvas[data-nbb]').forEach(cv=>nbBallScreenDraw(cv,cv.dataset.nbb))}});window.__nbRO.observe(pg)}};
 RENDER.resources=(o)=>{const pg=head($('#resourcesView'),'Teach / Coaching Resources','Coaching resources','Reusable offensive actions and principles from the Basketball IQ library. The same definitions supply the lesson commentary.');
   const acts=sceneActions(),A=RL.actions||{},keys=Object.keys(A);
   const groups=[['Off-ball actions',keys.filter(k=>!A[k].potential&&!BALL_ACTS.includes(k))],['Ball-handler actions',keys.filter(k=>!A[k].potential&&BALL_ACTS.includes(k))],['Potential containment actions',keys.filter(k=>A[k].potential&&coachReady('action',A[k]))]];

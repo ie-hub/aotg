@@ -4,6 +4,29 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: Creating Advantages With Ball Screens (coach review)
+
+7th West only.
+
+- **New subsection inside Playing Without the Ball,** after the four off-ball diagrams. The red "Make the Defense Do More" band now follows both subsections.
+- **Layout:** one large primary court ("Initiate the advantage") beside a 2 × 2 of smaller outcomes. It stacks to one column below 1180 px, and the outcomes go to one column below 600 px. Same dark courts, colors and 5 px radius.
+- **Alignment:** from the registry. 1 is midway between the left high wing and the left wide slot; 2 left corner, 3 right wing, 4 right corner, 5 right block. All five defenders come from the positioning engine at each frame.
+- **Ball screen:** the approved Pistol ball screen, mirrored to the left and anchored to X1:
+  - the screen is about 3.2 ft from X1 on its middle side, at Pistol's angle;
+  - 1 takes a setup step, comes off tight and attacks the nail;
+  - Pistol's roll and corner lift are reused, mirrored.
+- **Outcomes:**
+  - **Pick & roll:** roll, 2's lift, the pass window to the roller, and X5's contain-or-recover arrow.
+  - **Pick & pop:** the pop to the wide slot, 2 holding the corner, and X5's recovery.
+  - **Weak-side help:** X4's help arrow toward the roll, the window to 4 in the right corner, and X3's "Stay or rotate?".
+  - **Strong-side help:** X2's tag on the roller, 2's lift and the pitch-back window.
+  - All windows and arrows are potential reads.
+- **Teaching note:** "The action away from the ball continues." uses the coach's copy, plus an example linking back to the screen down, flare and backdoor, which happen with the ball screen, not after it.
+- **New copy for coach approval:** the five captions, the on-court labels and the example sentence.
+- **Roadmap:** ball-screen coverage, roll and pop, lift timing, weak-side reads and simultaneous weak-side movement are recorded for shared movement development and GDE readiness. The roadmap also notes that the engine has no ball-screen coverage (the pop window looks contested), and that there is no shared play-mirroring utility.
+- **Unchanged:** the four off-ball diagrams, drill animations, Pistol, the registry, the engine and other lessons.
+- **Validated:** all five diagrams at 1440, 1000 and 390 px, with no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: offensive movement and defensive responsibilities (coach review)
 
 7th West's four-diagram comparison only. The layout, alignment, captions A–C, the takeaway band and the rest of the page are unchanged.
