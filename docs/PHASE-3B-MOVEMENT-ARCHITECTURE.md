@@ -324,7 +324,7 @@ The coach approved the integrated geometry and asked for 1's scripted drive in H
 
 **First version not approved.** `screen-down` 0.1.0 (module 0.2.0) drew the straight cut as the tightest collision-free route around a screen set toward the inside. The coach did not approve it: it put clearance and short distance ahead of basketball movement, and 4 bent in toward 3 and back out.
 
-**Second version, for coach review:** `screen-down` 0.2.0 with module `AOTGMovement` 0.3.0. AOTG still runs module 0.1.0 and its own drills. `ball-screen.high` resolves exactly as before.
+**Second version: straight cut not approved** (see §10 for the proposed replacement). `screen-down` 0.2.0 with module `AOTGMovement` 0.3.0. AOTG still runs module 0.1.0 and its own drills. `ball-screen.high` resolves exactly as before.
 
 ### How the movement is built, in basketball order
 
@@ -374,3 +374,34 @@ The like-for-like screen and catch land within 0.25 ft of the approved Screen Do
 - Defenders do not react.
 - The checks flag two Help Defender Reads situations. X4 denying above 4 (dribble toward 3): 4 passes 2.3 ft from X4, and the look calls for a backdoor. X4 fully committed to the lane (-9, 7.8): the turn at the plant is only 70° and the cut ends high. The definition does not choose another action.
 - Integration needs `part` support in `compile()`/`stateAt()`, and a check in AOTG's own renderer.
+
+## 10. Screen Down: straight cut with the curve reversed (2026-12-21; Basketball Lab only, for coach review)
+
+`screen-down` 0.3.0 with module `AOTGMovement` 0.4.0. The coach did not approve 0.2.0's straight cut, and noted that its shape after the plant, mirrored, would be much closer. The Lab shows the current (`straight`) and proposed (`straight-proposed`) cuts side by side. Starting spots, V-cut, plant, the curl and `ball-screen.high` are unchanged.
+
+### Proposed
+
+- **Path first.** After the plant, 4 makes one movement: a single even bow (0.8 ft) around 3 to the wing space 3 just left (the approved drill's catch). No separate straight run, turn or 12° drift.
+- **The curve.** Current: 0.82 ft in toward 3. Proposed: 0.80 ft around 3 (ball on the wing).
+- **The screen meets the path.** With the current screen, 4 either passes wide of 3 or finishes farther inside, near X3. So 3 stays 3 ft from X4 and slides around X4 to where the path comes off shoulder to shoulder (2.5 ft). The path is never moved for the screen.
+
+| Situation | Screen: current | Screen: proposed | Moves | Angle | Turn at the plant | 4 to 3 / X4 | Catch: current | Catch: proposed |
+|---|---|---|---|---|---|---|---|---|
+| Ball at the nail | (-13.29, 9.88) | (-14.29, 8.72) | 1.53 ft | 11.7° → 3.8° | 92° → 111° | 2.50 / 4.55 ft | (-18.66, 19.20) | (-18.60, 19.40) |
+| Ball on the wing | (-14.53, 9.67) | (-15.15, 9.22) | 0.77 ft | 18.1° → 10.6° | 96° → 107° | 2.50 / 3.83 ft | (-19.96, 17.27) | (-18.60, 19.40) |
+| End of the drive | (-15.94, 9.15) | (-16.27, 9.01) | 0.36 ft | 20.6° → 17.2° | 94° → 101° | 2.50 / 3.34 ft | (-20.78, 15.79) | (-18.60, 19.40) |
+
+Validated: no weaving; static, playback, phase and mirrored paths agree (0.00 ft); the curl, the current straight cut and `ball-screen.high` resolve exactly as before, both sides.
+
+### For the coach to decide
+
+1. **One screen for both reads.** The curl was left unchanged, so its screen is still at the current spot, 0.4 to 1.5 ft from the proposed one. Both reads should share one screen (Development Standard §4): move the curl's screen the same step, or accept a slightly wider straight cut.
+2. **Screen angle.** It is flatter than before (4 to 17°), and nearly parallel to the baseline with the ball at the nail. The provisional reference is 25-30°.
+
+### On approval
+
+`straight-proposed` replaces `straight`, and the principle goes into Development Standard §4: a cut off a screen is one movement from the plant that bends around the screener into space, and the screen is set where that path comes off the shoulder. It is not recorded there yet.
+
+### Limits
+
+The checks flag the same two Help Defender Reads situations as §9: X4 denying above 4 (4 passes 2.0 ft from X4), and X4 fully committed to the lane, where 3 at contact distance cannot reach the path (4.1 ft).

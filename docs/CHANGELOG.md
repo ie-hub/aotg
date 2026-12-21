@@ -4,6 +4,12 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down straight cut with the curve reversed (Basketball Lab; docs only)
+
+- **Basketball Lab:** `screen-down` 0.3.0 on movement module 0.4.0 adds a proposed straight cut beside the current one: one movement from the plant, bending around 3 to the wing, with the screen set where that path comes off the shoulder. For coach review.
+- **Unchanged:** the curl, the High Ball Screen and `index.html`.
+- **Docs:** `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §10, roadmap status. The reusable principle is recorded after approval.
+
 ## 2026-12-21 — Phase 3B.2: Screen Down rebuilt after coach review (Basketball Lab; docs only)
 
 - **Not approved:** `screen-down` 0.1.0. Its straight cut followed the tightest clear route instead of sound basketball movement.
