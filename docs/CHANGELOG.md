@@ -4,6 +4,14 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down final refinements (screen geometry for coach approval)
+
+- **Screen Down drill:** the passer for the screener's corner shot moves from the baseline to the right top slot, as in the Curl drill.
+- **Teaching language, both drills:** new cutter and screener cues, notes that match the animations, and objectives that put purposeful movement ahead of completing repetitions.
+- **Basketball Lab only, not published:** the curl off the straight cut's screen (`screen-down` 1.1.0), and a screen-angle comparison (movement module 0.7.0).
+- **Standards and roadmap:** screening and teaching principles in Development Standard §4; the movement development sequence and the retained migration inventory in the backlog; results in `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §12.
+- **Validated:** of 43 compiled timelines, only these two drills changed, the Curl only in its notes. No player's path or timing changed; the High Ball Screen and flare drills are identical.
+
 ## 2026-12-21 — Phase 3B.2: Screen Down and Curl integrated (for coach review)
 
 - **Shared definition:** `screen-down` 1.0.0 on movement module 0.6.0, copied whole from the Basketball Lab. It holds the approved straight cut and curl; the rejected straight cuts are removed.

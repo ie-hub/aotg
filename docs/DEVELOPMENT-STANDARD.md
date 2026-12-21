@@ -135,6 +135,14 @@ Middle Penetration (`rule-oa-r002`, perspective Player 1) shows the pattern for 
     - **The path comes first and the screen meets it.** Keep the screener at contact distance from the defender, and place the screen where the cutter's path comes off shoulder to shoulder. Do not move the path to fit the screen.
     - Judge screen spot, orientation, plant, approach, contact and exit together. Do not force an angle or a waypoint that hurts the execution.
     - The screener is stationary before the cutter arrives, holds until the cutter clears, then relocates.
+    - **One screen serves every read (coach 2026-12-21).** The cutter's read decides the exit. The screener does not anticipate which cut will come, so the spot, orientation and setup are the same for all of them.
+    - **The angle has a purpose (coach 2026-12-21).** It should make either side of the screen harder for the defender. Weigh the defender, the ball, the cutter's approach, the space to score in and the defender's recovery routes. The back generally faces the ball, but not so literally that the screen loses its effect. Angles of 15, 25 and 30 degrees are comparison references, not requirements.
+    - **Orientation is set independently of the approach.** Always state an angle with its direction, toward or away from the ball. Compare alternatives in the Basketball Lab before proposing one.
+  - **Teaching language for screening actions (coach 2026-12-21):**
+    - Cutter: Set up your defender, plant and accelerate off the screen.
+    - Screener: Once the cutter clears, quickly relocate into available space and be ready to receive the ball.
+    - Shooting activities develop purposeful movement, timing, screening, spacing and shooting. They are not about completing repetitions. The words must match the animation.
+    - Place each passer where the pass is one a player would really make: never through the basket or another player.
   - Existing local movement code stays as it is until its migration phase (`PRODUCT-BACKLOG.md`, local movement definitions).
 - **Off-ball offensive destinations are relational (Dynamic Offensive Positioning Standard, recorded 2026-12-18; engine not built).** A lift, drift, fill or flare is an adjustment relative to the developing possession, not a move to a fixed court coordinate. Choose and justify each destination from:
   - the ball handler's location and movement;

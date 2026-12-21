@@ -460,14 +460,14 @@ The checks flag the same two Help Defender Reads situations as §9: X4 denying a
 | Ball on the wing | 0.77 ft | 3.22 ft, not tight | 1.81 ft, through 3 | up to 0.72 ft |
 | End of the drive | 0.36 ft | 2.85 ft | 2.15 ft | up to 0.36 ft |
 
-Neither path works off the other's screen. **Recommended:** the straight cut's screen for both, with the curl re-shaped around it (the Lab's `curl-matched`). It keeps the approved straight cut, the 2.5 ft contact, the plant and the catch in the lane. Until it is approved, each drill uses its own approved screen, and in the comparison diagram the curl passes about 1.8 ft from the one screen drawn.
+Neither path works off the other's screen. **Recommended:** the straight cut's screen for both, with the curl re-shaped around it (in the Lab as `screen-down` 1.1.0, §12). It keeps the approved straight cut, the 2.5 ft contact, the plant and the catch in the lane. Until it is approved, each drill uses its own approved screen, and in the comparison diagram the curl passes about 1.8 ft from the one screen drawn.
 
-### Other questions for the coach
+### Other questions for the coach (both resolved 2026-12-21, §12)
 
 - **The passer for 3's corner shot.** The passers are preserved, so in the Screen Down drill the pass to 3 now runs along the baseline, under the basket. Recommended: the right top slot (9, 31.5), as in the Curl drill.
 - **Copy.** Existing notes and drill records are unchanged. "Small V-cut" now describes a 5.5 ft step, and "The screener opens to the ball" describes a move to the corner.
 
-### Other Screen Down and Curl implementations, not migrated
+### Other Screen Down and Curl implementations, not migrated (retained inventory)
 
 | Where | Code | Why later |
 |---|---|---|
@@ -481,3 +481,50 @@ Neither path works off the other's screen. **Recommended:** the straight cut's s
 | Plays: flex and the other set plays | `BUILTIN` | complete plays |
 | Foundations 05 frame | `FDN_05` | static teaching frame |
 | Flare drills and comparison | `MPF_BASE`, `MPF_PLAY`, `MPW_PLAY` | the Flare pilot, not started |
+
+## 12. Screen Down final refinements (2026-12-21; screen geometry for coach approval in the Lab)
+
+### In AOTG now
+
+- **Passer.** In the Screen Down drill the screener's passer is at the right top slot (9, 31.5), one constant shared with the Curl (`SD_PASSER`). The pass to the corner is 31 ft and stays 3.9 ft from 4 on the wing. It no longer crosses under the basket. The shot order and every phase length are unchanged.
+- **Teaching language.** The coach's cutter and screener cues replace the old ones in both drills. Notes and drill records match the animations. The objectives state the purpose: movement, timing, screening, spacing and shooting, not completing repetitions. The Curl no longer says to angle the screen for the curl, because the screener does not know which cut is coming.
+- **Unchanged.** The movement module (0.6.0) and `screen-down` (1.0.0), so no screen or path moved. The flare drills keep their baseline passer and wording until Phase 3B.3.
+
+### In the Lab, for approval: one screen (`screen-down` 1.1.0)
+
+The curl takes the straight cut's screen: same spot, orientation, V-cut and plant. The two reads part at 3's shoulder. The curl keeps 2.5 ft of contact and its catch in the lane; its path moves up to 1.20 ft (nail), 0.72 ft (wing) and 0.36 ft (end of the drive). The straight cut is unchanged. When this is approved, the 7th Grade West comparison diagram will show both cuts off the one screen it draws; today its curl passes 1.8 ft from that screen.
+
+### In the Lab, for approval: the screen's angle (module 0.7.0)
+
+`params.screen.angle`, or the resolve option `screenAngle`, turns the screener in place. The spot, the approach and both cuts do not move. `lean` reports the direction: + toward the ball, - away. §9 to §11 gave angles without a direction. **Correction:** at the nail, the approved straight cut's screen leans 3.8° *away* from the ball; the drill before 3B.2 leaned 13° toward it.
+
+"Adds" is the extra distance X4 travels to the wing catch around each end of 3.
+
+| Situation | Angle toward the ball | Turned from square to X4 | X4 trails: adds | X4 goes under: adds |
+|---|---|---|---|---|
+| Ball at the nail | -3.8° (rule today) | 60° | 2.00 ft | 0.01 ft |
+| | 15° | 79° | 1.52 ft | 0.03 ft |
+| | 25° | 89° | 1.25 ft | 0.16 ft |
+| | 30° | 94° | 1.12 ft | 0.27 ft |
+| Ball on the wing | 10.6° (rule today) | 53° | 1.14 ft | 0.15 ft |
+| | 15° / 25° / 30° | 58° / 68° / 73° | 1.05 / 0.85 / 0.74 ft | 0.12 / 0.05 / 0.02 ft |
+| End of the drive | 17.2° (rule today) | 44° | 0.85 ft | 0.36 ft |
+| | 15° / 25° / 30° | 42° / 52° / 57° | 0.89 / 0.72 / 0.63 ft | 0.37 / 0.29 / 0.24 ft |
+
+- More angle makes trailing easier in every situation. It makes going under slightly harder only with the ball at the nail.
+- At the nail, 25° and 30° turn 3 side-on to X4, with the inside shoulder running into X4.
+- **Recommended: about 15°.** The back leans to the ball in every situation, and trailing stays difficult. It costs X4 0.5 ft less on the trail at the nail than today's rule.
+- **The spot matters more than the angle.** The approved tight path puts 3 on the sideline side of X4, so going under adds almost nothing. The 1.0.0 curl's spot was more balanced (about 0.5 ft each way), but there the straight cut passes 3.8 ft from 3 at the nail, not tight. If the under route needs to be harder, the choice is between the spot and the tightness of the approved cut.
+- **Limits.** This is geometry only: X4 does not react, 3 and X4 are given fixed widths (2 ft from 3's center to clear), and contact and technique are not modeled.
+
+The Lab keeps the comparison: preset angles, a slider, and the side-by-side close-ups. It works for any definition whose recipe takes `screenAngle`.
+
+### Validation
+
+- 43 compiled timelines: in the Screen Down drill only the passer and the ball's pass changed; the Curl changed only in its notes. All others, the High Ball Screen included, are identical.
+- Rendered courts on the 7th Grade West page and in the Drill Library: only the Screen Down drill changed.
+- Lab: mirrored geometry is exact at every angle and situation; static, playback and phase paths agree (0.00 ft); the High Ball Screen page still reports all six checks identical.
+
+### For later migration
+
+The inventory in §11 stays as it is. Finish the core library first. Zoom, Snap and other connected actions need screen angles, handoff locations, relative destinations, timing and the movement that follows considered together, not a path swap. Help Defender Reads is among the last, for its branching reads and defensive relationships.

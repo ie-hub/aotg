@@ -271,11 +271,29 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - **Shared helpers that the module would replace or wrap:** `sample()` (curve through points; can bulge and reverse slightly), `sharp:true` with `densify()`, `perim()`, `bez()` and `resetMoves()`.
   - **Local mirrors:** `M=p=>[-p[0],p[1]]` in `nbOffBallDraw`, `nbBallScreenGeom(side)`, `hbsPlay(n,side)` and the V2 canvas mirror.
   - **Finding:** AOTG's diagrams take their man defense from `defense()`, an older model, not from the positioning engine. Some comments (for example in `nbBallScreenGeom`) call it the positioning engine. Reconcile this when the engine phase (Phase 5) connects the two.
+- **Movement development sequence (coach 2026-12-21).** These phase numbers belong to the Movement Engine; the product roadmap and the court registry migration above keep their own.
+  1. Phase 3B.1, High Ball Screen: complete.
+  2. Phase 3B.2, Screen Down and Curl: final refinements and approval.
+  3. Phase 3B.3, Flare Screens: Screen Down–Flare and Corner-to-Wing Flare. Not started; needs authorization.
+  4. Phase 3B.4, Backdoor and cutting.
+  5. Phase 3B.5, Lift, drift and relocation.
+  6. Phase 3B.6, Ball Screen Roll and Pop.
+  7. Phase 3B.7, broader migration to the shared Movement Engine.
+  8. Phase 4, Connected Actions.
+  9. Phase 5, Dynamic Offensive and Defensive Engine.
+- **Screen Down and Curl still to migrate (retained; do not migrate before the core library is complete; code names in `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §11):**
+  - Help Defender Reads scenes: authored and calculated screens, potential paths and branching defensive responses. Among the last.
+  - The Screen Down action lesson.
+  - Offensive Activation.
+  - Zoom, Snap and other pin-down actions: consider screen angles, handoff locations, relative destinations, timing and the movement that follows together, not as a path swap.
+  - Set plays.
+  - The Principles scenario.
+  - The Foundations 05 frame.
 - **Movement module follow-ups (after the pilot):**
   - potential dribbles need labels;
   - the roll and pop legs;
   - defensive movement;
-  - the off-ball recipes (flare, backdoor, lift). Screen down: straight cut and curl approved and **integrated 2026-12-21** (`screen-down` 1.0.0, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §11). Open for the coach: one screen for both reads, and the passer for 3's corner shot in the Screen Down drill. Next: the Flare pilot, when authorized;
+  - the off-ball recipes (flare, backdoor, lift). Screen down: straight cut and curl approved and **integrated 2026-12-21** (`screen-down` 1.0.0, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §11). Passer and teaching language refined 2026-12-21. For coach approval in the Lab: one screen for both reads (`screen-down` 1.1.0) and the screen's angle (§12). Next: Phase 3B.3, when authorized;
   - migrate the other Screen Down and Curl implementations (table in §11), the branching Help Defender Reads scenes last;
   - the Lab's Actions and Dynamics modes, when authorized.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
