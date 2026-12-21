@@ -375,7 +375,7 @@ The like-for-like screen and catch land within 0.25 ft of the approved Screen Do
 - The checks flag two Help Defender Reads situations. X4 denying above 4 (dribble toward 3): 4 passes 2.3 ft from X4, and the look calls for a backdoor. X4 fully committed to the lane (-9, 7.8): the turn at the plant is only 70° and the cut ends high. The definition does not choose another action.
 - Integration needs `part` support in `compile()`/`stateAt()`, and a check in AOTG's own renderer.
 
-## 10. Screen Down: straight cut with the curve reversed (approved by the coach 2026-12-21; Basketball Lab only, not integrated)
+## 10. Screen Down: straight cut with the curve reversed (approved by the coach 2026-12-21; integrated, §11)
 
 `screen-down` 0.3.0 with module `AOTGMovement` 0.4.0. The coach did not approve 0.2.0's straight cut, and noted that its shape after the plant, mirrored, would be much closer. The Lab showed the earlier and proposed cuts side by side; "current" below is the 0.2.0 cut. Starting spots, V-cut, plant, the curl and `ball-screen.high` are unchanged.
 
@@ -397,7 +397,7 @@ Validated: no weaving; static, playback, phase and mirrored paths agree (0.00 ft
 
 - The straight cut is approved as shown, screen spot included. In `screen-down` 0.4.0 it is the definition's `straight` read, with the same geometry. The earlier cut is removed (kept in the Lab's backups).
 - The principle is in Development Standard §4.
-- The approval covers the Lab definition only. Integration needs its own brief.
+- The curl was approved as shown the same day, with its own screen. Both were then integrated (§11).
 
 ### Open: the curl's screen
 
@@ -416,3 +416,68 @@ The 25-30° angle stays a provisional reference. The approved straight cut's scr
 ### Limits
 
 The checks flag the same two Help Defender Reads situations as §9: X4 denying above 4 (4 passes 2.0 ft from X4), and X4 fully committed to the lane, where 3 at contact distance cannot reach the path (4.1 ft).
+
+## 11. Screen Down integration (2026-12-21; for coach review)
+
+`screen-down` 1.0.0 on module `AOTGMovement` 0.6.0, copied whole from the Lab. The approved straight cut and curl resolve exactly as approved in §10, and `ball-screen.high` is unchanged.
+
+### What changed
+
+- **Definition.** Two reads only, `straight` and `curl`. The rejected straight cuts and their parameters are gone. `curl-matched` is a comparison on the Lab page, not in the library.
+- **Named situations.** `scenario.situations['middle-penetration']` holds the ball at the nail and X4's spot from Help Defender Reads. Consumers ask for it with `resolve(..., {situation})`; `sync.py` stops if it no longer matches its source.
+- **`toPhases` windows.** A drill names the events or durations its phases follow. This is needed because `compile()` holds every phase to at least 0.5 s, and some movement events are closer together.
+- **`compile()` and `stateAt()`.** `part: [a, b]` plays only that share of the speed profile, so speed carries across a phase boundary. `until` ends a move inside its phase. A move without them plays as before.
+- **Screen Down and Curl drills** (`MPS_PLAY`, `MPC_PLAY`, through `sdDrill`). 3 and 4 come from the definition: starts, screen, cut, relocation and timing. The drill keeps 1's drive, the passers, the passes, the shots and the notes. The same data draws the cards on the 7th Grade West page, the Drill Library, and Help Defender Reads.
+- **7th Grade West comparison diagram** (`nbOffBallDraw`, screen). It borrowed the drills' paths, so it now resolves the same definition. It draws one screen, the straight cut's, with both approved paths.
+- **Flare drills.** They reused the Screen Down drill's drive, screen and opening. Those are now their own (`MPF_BASE`), unchanged, until the flare pilot.
+
+### Differences a coach will see in the drills
+
+| | Before | Now |
+|---|---|---|
+| Straight cut: 3 after the screen | opens to (11.2, 8.4) | relocates to the right corner (21.5, 3) |
+| Straight cut: screen angle | 13° | 3.8° |
+| Curl: screen angle | 27° | 11.7° |
+| Pass on the straight cut | after 4 reaches the wing | the same, at 3.30 s |
+| Pass on the curl | during the last part of the curl | the same: leaves when 4 clears 3 (2.78 s), caught in the lane at 3.66 s |
+
+### Validation
+
+- 43 compiled timelines, compared before and after: only the Screen Down and Curl drills changed. The four high ball-screen versions (4 and 5, both sides) are identical.
+- Rendered courts: of the 17 on the 7th Grade West page, only the two drills and the screen comparison changed. Both flare drills in the Drill Library are identical.
+- Playback against the module: 0.00 ft (straight cut), 0.001 ft (curl). Mirrored playback: 0.00 ft. Playback stays on the static path.
+- Contact: 3 is 3.0 ft from X4 and does not move while screening; 4 passes 3 at 2.5 ft, the closest any two players come. 3 is set at 1.40 s and 4 leaves the plant at 1.61 s.
+- Relocation: 3 leaves only after 4 clears, and arrives at 3.32 s (straight cut) and 4.07 s (curl).
+- The page shows no errors and does not scroll sideways at phone width.
+
+### One screen for both reads: for coach approval
+
+3 cannot know which way 4 will go, so one screen should serve both reads. Neither approved path was changed to get there.
+
+| Situation | Screens apart | Approved straight cut off the curl's screen: 4 to 3 | Approved curl off the straight cut's screen: 4 to 3 | Curl re-shaped for the straight cut's screen: path moves |
+|---|---|---|---|---|
+| Ball at the nail | 1.53 ft | 3.82 ft, not tight | 1.40 ft, through 3 | up to 1.20 ft |
+| Ball on the wing | 0.77 ft | 3.22 ft, not tight | 1.81 ft, through 3 | up to 0.72 ft |
+| End of the drive | 0.36 ft | 2.85 ft | 2.15 ft | up to 0.36 ft |
+
+Neither path works off the other's screen. **Recommended:** the straight cut's screen for both, with the curl re-shaped around it (the Lab's `curl-matched`). It keeps the approved straight cut, the 2.5 ft contact, the plant and the catch in the lane. Until it is approved, each drill uses its own approved screen, and in the comparison diagram the curl passes about 1.8 ft from the one screen drawn.
+
+### Other questions for the coach
+
+- **The passer for 3's corner shot.** The passers are preserved, so in the Screen Down drill the pass to 3 now runs along the baseline, under the basket. Recommended: the right top slot (9, 31.5), as in the Curl drill.
+- **Copy.** Existing notes and drill records are unchanged. "Small V-cut" now describes a 5.5 ft step, and "The screener opens to the ball" describes a move to the corner.
+
+### Other Screen Down and Curl implementations, not migrated
+
+| Where | Code | Why later |
+|---|---|---|
+| Help Defender Reads, authored screen | `LAB_SD_SCREEN`, `LAB_SD_BACK`, `LAB_SD_CUT`, `LAB_SD_OVER`, `labSdSet` | branching reads and defensive responses |
+| Help Defender Reads, calculated screen | `v2SdGeo`, `V2_SD_CATCH`, `v2Play` | the screen follows the defense live |
+| Help Defender Reads, potential paths | `R3_POT.screen` | drawn with the reads above |
+| Screen Down action lesson | `XA[5]`, `SD_SET`, `SD_BACK`, `OA_REF.sdL` | defensive outcomes |
+| Offensive Activation | `OA_REF.sdL`, `OA_REF.sdR` and their phases | linked, multi-action sequences |
+| Zoom, Snap and the other pin-downs | `ZOOM`, `SNAP` | screen angled for a handoff; coach-supplied recording |
+| Principles scenario | the `OA_REF.sdL` phase | part of a longer sequence |
+| Plays: flex and the other set plays | `BUILTIN` | complete plays |
+| Foundations 05 frame | `FDN_05` | static teaching frame |
+| Flare drills and comparison | `MPF_BASE`, `MPF_PLAY`, `MPW_PLAY` | the Flare pilot, not started |

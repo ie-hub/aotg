@@ -4,6 +4,16 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Phase 3B.2: Screen Down and Curl integrated (for coach review)
+
+- **Shared definition:** `screen-down` 1.0.0 on movement module 0.6.0, copied whole from the Basketball Lab. It holds the approved straight cut and curl; the rejected straight cuts are removed.
+- **Screen Down and Curl drills:** the screener and cutter now move from that definition, in the static diagram and the animation. The passers, passes, shots and notes are unchanged. After the straight cut, the screener now relocates to the corner.
+- **7th Grade West screen comparison:** draws the same definition.
+- **Animation engine:** moves can carry `part` and `until`, so speed carries across phase boundaries and a move can end inside its phase.
+- **Flare drills:** unchanged; they no longer borrow from the Screen Down drill.
+- **Validated:** of 43 compiled timelines only these two drills changed; the High Ball Screen is identical on both sides; playback matches the approved Lab paths within 0.001 ft, native and mirrored.
+- **For coach review:** one screen for both reads, and the passer for the screener's corner shot (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §11).
+
 ## 2026-12-21 — Phase 3B.2: Screen Down straight cut approved (Basketball Lab; docs only)
 
 - **Approved:** the straight cut that bends around 3 to the wing. It is now the `straight` read of `screen-down` 0.4.0 in the Lab. Not integrated; `index.html` is unchanged.

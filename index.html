@@ -3579,7 +3579,7 @@ function compile(play){
     const startPos=clone(pos),h=holder,moves=[];
     for(const m of ph.reset?resetMoves(pos,holder,ph.spots):ph.moves||[]){
       const s=m.sharp?densify([pos[m.p],...m.path]):sample([pos[m.p],...m.path]),L=lens(s);
-      moves.push({p:m.p,t:m.t,s,L,total:L[L.length-1],delay:clamp(+m.delay||0,0,.9),perim:!!m.path.perim,back:m.back||null,profile:m.profile||null}); /* back: optional authored screener orientation; profile: optional speed profile (movement module), else the usual ease */
+      moves.push({p:m.p,t:m.t,s,L,total:L[L.length-1],delay:clamp(+m.delay||0,0,.9),perim:!!m.path.perim,back:m.back||null,profile:m.profile||null,part:m.part||null,until:+m.until||1}); /* back: optional authored screener orientation; profile: optional speed profile (movement module), else the usual ease; part: the share of that profile this phase plays, for a movement that crosses a phase boundary; until: the share of the phase at which the move ends (the whole phase unless given) */
     }
     for(const m of moves)pos[m.p]=m.s[m.s.length-1].slice();
     if(ph.pass&&ph.pass[0]===holder)holder=ph.pass[1];
@@ -3599,12 +3599,14 @@ function totalSec(c){return c.phases.reduce((a,p)=>a+p.dur,0)}
 function secOf(c,T){let s=0;c.phases.forEach((p,i)=>{s+=clamp(T-i,0,1)*p.dur});return s}
 function tOfSec(c,s){let i=0;for(const p of c.phases){if(s<=p.dur)return i+Math.max(0,s)/p.dur;s-=p.dur;i++}return c.phases.length}
 
+/* progress along a profiled move. With part [a,b] the phase plays only that share of the profile, so the speed carries across the phase boundary. */
+function profileAt(m,k){const f=AOTG_MV.profiles[m.profile]||ease;if(!m.part)return f(k);const [a,b]=m.part,fa=f(a),d=f(b)-fa;return d>0?(f(a+(b-a)*k)-fa)/d:1}
 function stateAt(c,T){
   const N=c.phases.length;
   if(!N)return {pos:clone(c.start),ball:ballNear(c.start[c.ball]||null),i:-1,u:0,holder:c.ball};
   T=clamp(T,0,N);const i=Math.min(Math.floor(T),N-1),u=T-i,e=ease(u),ph=c.phases[i];
   const pos=clone(ph.startPos);
-  const mv={};for(const m of ph.moves){pos[m.p]=pointAt(m,m.profile?(AOTG_MV.profiles[m.profile]||ease)(clamp((u-m.delay)/(1-m.delay),0,1)):m.delay?ease(clamp((u-m.delay)/(1-m.delay),0,1)):e);mv[m.p]=m} /* a move with a speed profile (e.g. 'accelerate') follows it; every other move is unchanged */
+  const mv={};for(const m of ph.moves){pos[m.p]=pointAt(m,m.profile?profileAt(m,clamp((u-m.delay)/((m.until||1)-m.delay),0,1)):m.delay?ease(clamp((u-m.delay)/(1-m.delay),0,1)):e);mv[m.p]=m} /* a move with a speed profile (e.g. 'accelerate') follows it; every other move is unchanged */
   let ball;
   if(ph.handoff){
     const [f,t]=ph.handoff,k=ease(clamp(u/.22,0,1)),a=offs(pos[f]),b=offs(pos[t]);
@@ -3789,16 +3791,34 @@ const AOTG_COURT=(()=>{
    Timing: each leg has a start (seconds, or an event such as 'screen-set'), a duration and a speed profile: 'ease' (AOTG's ease-in-out) or
    'accelerate' (starts at half the average speed and finishes at one and a half times it: a burst out of a plant).
    Version history: 0.1.0 (2026-12-20) pilot: direct, route with plants, screen placement and orientation from a defender, mirroring, event timing,
-   ball-screen recipe, preview/phase adapters, checks. Approved by the coach 2026-12-21 and integrated into AOTG the same day. */
+   ball-screen recipe, preview/phase adapters, checks. Approved by the coach 2026-12-21 and integrated into AOTG the same day.
+   0.6.0 (2026-12-21) Screen Down approved by the coach and integrated into AOTG. For integration: named situations in a definition's scenario (resolve option
+   situation); toPhases windows (phases end at the events or durations a drill's own script names) and until (a move that ends inside its phase). The
+   rejected straight cuts are gone: every cut into space is one bow, every curl turns around the screener. Approved paths and timing unchanged.
+   0.5.0 (2026-12-21) Screen Down: a read may take its screen from another read (screenFrom), so both reads can use one screen. Nothing else changes.
+   0.4.0 (2026-12-21) Screen Down, straight cut revised after coach review: a read with a bow runs from the plant to its space as
+   one movement, and the screen meets that path (down-screen recipe). Reads without a bow, the curl included, resolve exactly as in 0.3.0.
+   0.3.0 (2026-12-21) Screen Down pilot (Phase 3B.2). ball-screen.high resolves exactly as in 0.1.0. (0.2.0, never
+   integrated, drew the straight cut as the tightest route around the screen; the coach did not approve it. Paths off a down screen are now built from the
+   basketball: setup, plant, a direct run at the shoulder, then the exit the cutter reads. Clearance is only checked afterward.) Added:
+     'down-screen' recipe: one setup, screen and run to the shoulder, shared by every read; the reads part at the shoulder (resolve option read);
+     facing(): a screen turned from square toward the ball, by a share (0.1.0 screens were always square to the defender);
+     timing by speed: a leg may take its duration from an average speed, start a beat after an event, or carry on at the speed the last leg finished with;
+     'gather' profile: from full speed down to a balanced catch ('accelerate' ends at top speed, right for a drive, wrong for a catch);
+     marks: an event partway along a leg ('cleared': the cutter has left the screen), so the screener relocates on the cutter, not on a clock;
+     situation options (start, defense): the same definition resolved for another ball position or an authored defender;
+     valid: the definition's checks, reported with the result; they never change the path;
+     toPhases part: a leg that crosses a phase boundary is split, keeping its own speed (AOTG's compile() needs this option at integration). */
 function AOTGMovement(env){'use strict';
-  const VERSION='0.1.0';
+  const VERSION='0.6.0';
   const STEP=.1; /* feet between output points */
   const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
   const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l]},lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
   const perp=a=>[-a[1],a[0]];
   /* the normal of direction d at point p that points away from the basket (away=true) or toward it */
   const sideNormal=(d,p,away)=>{const n=perp(unit(d)),o=sub(p,env.basket);return (dot(n,o)>=0)===away?n:mul(n,-1)};
-  const profiles={ease:u=>u<.5?2*u*u:1-((-2*u+2)**2)/2,accelerate:u=>(u+u*u)/2,steady:u=>u};
+  const profiles={ease:u=>u<.5?2*u*u:1-((-2*u+2)**2)/2,accelerate:u=>(u+u*u)/2,steady:u=>u,
+    gather:u=>1.4*u-.4*u*u}; /* starts at 1.4 times the average speed and slows evenly to .6 of it: runs onto the catch under control */
 
   /* ---------- path primitives ---------- */
   function line(a,b){const n=Math.max(1,Math.ceil(dist(a,b)/STEP)),o=[];for(let i=0;i<=n;i++)o.push(lerp(a,b,i/n));return o}
@@ -3819,6 +3839,10 @@ function AOTGMovement(env){'use strict';
   /* spot: gap feet from the defender, in its path as it follows the attack (attack direction, angled by lift toward the side away from the basket).
      back: the screener's back faces along that line, away from the defender (chest to the defender, square). */
   function screenOn(defender,attack,o){const n=sideNormal(attack,defender,true),u=unit(add(unit(attack),mul(n,o.lift||0)));return {spot:add(defender,mul(u,o.gap)),back:u}}
+  /* turn a square screen part of the way toward the ball: share 0 = square to the defender, 1 = back straight at the ball. Contextual: it follows both. */
+  const facing=(sc,ball,share)=>({...sc,square:sc.back,back:unit(lerp(sc.back,unit(sub(ball,sc.spot)),share||0))});
+  /* angle of the screen (the bar across the screener's shoulders) to the baseline, in degrees */
+  const screenAngle=back=>Math.atan2(Math.abs(back[0]),Math.abs(back[1]))*180/Math.PI;
 
   /* ---------- resolving a definition ---------- */
   const flip=s=>s==='L'?'R':s==='R'?'L':s;
@@ -3847,17 +3871,53 @@ function AOTGMovement(env){'use strict';
       return {screen:{...sc,by:s,on:P.defender},target,points:{setup,via:r.via,turn:r.K,live:r.path[li]},
         legs:[{id:'approach',p:s,kind:'screen',path:approach,back:sc.back,event:'screen-set'},
               {id:'setup',p:h,kind:'dribble',path:r.path.slice(0,pi+1)},
-              {id:'drive',p:h,kind:'dribble',path:r.path.slice(pi),live:li-pi,event:'live'}]}}};
+              {id:'drive',p:h,kind:'dribble',path:r.path.slice(pi),live:li-pi,event:'live'}]}},
+    /* down screen: setup, screen, run at the shoulder, read.
+       Setup: the cutter steps in at the defender (toward the basket) until close enough to engage, and plants: a V, not a drift.
+       Screen: contact distance from the defender, on the route the defender needs to chase the cutter out; turned part of the way toward the ball.
+       Cut into space (a read with a bow): one movement from the plant to the space, bending around the screener; the screen meets that path.
+       Curl (a read with around): straight at the screener's outside shoulder, shoulder to shoulder, then a turn over the screener's back into the lane. */
+    'down-screen'(def,side,start,D,o){const P=def.params,c=P.cutter,s=P.screener,X=D[P.defender],C=start[c],id=(o&&o.read)||Object.keys(def.reads)[0],R=def.reads[id],V=P.vcut;
+      const inU=unit(sub(env.basket,C));let step=V.least;while(step<V.most&&dist(add(C,mul(inU,step+.05)),X)>V.engage)step+=.05;
+      const plant=add(C,mul(inU,step)),w=side==='R'?1:-1; /* the sideline side */
+      const turned=(d,deg)=>{const a=deg*Math.PI/180*(w>0?-1:1),k=Math.cos(a),n=Math.sin(a);return [d[0]*k-d[1]*n,d[0]*n+d[1]*k]}; /* turned toward the sideline */
+      let on=screenOn(X,sub(spot(P.screen.space,side),X),{gap:P.screen.gap}),whole=null; /* on X's way to the open space */
+      /* one movement: the path comes first, a single even bow from the plant to the space, bending around the screener (bulging to the sideline side, finishing
+         back toward the ball). Then the screener meets it: the screen slides around the defender, at the same contact distance, to where the path brushes
+         the shoulder. The path is never moved for the screen. */
+      const B=R.bow?R:def.reads[R.screenFrom];if(B){const to=spot(B.target,side),at=a=>screenOn(X,turned(sub(on.spot,X),a),{gap:P.screen.gap}),path=direct(plant,to,B.bow,turned(unit(sub(to,plant)),90));if(B===R)whole=path;
+        let lo=-30,hi=60;for(let i=0;i<30;i++){const m=(lo+hi)/2;minDist(path,at(m).spot)>P.use.shoulder?lo=m:hi=m}on=at((lo+hi)/2)}
+      const sc=facing(on,start[P.handler],P.screen.toBall);
+      const v=sub(sc.spot,plant),near0=whole&&whole.reduce((b,q,i)=>dist(q,sc.spot)<dist(whole[b],sc.spot)?i:b,0),
+        d=whole?unit(sub(whole[near0+1],whole[near0-1])):turned(unit(v),Math.asin(Math.min(.99,P.use.shoulder/len(v)))*180/Math.PI),sh=whole?whole[near0]:add(plant,mul(d,dot(v,d))); /* straight at the outside shoulder */
+      const inside=mul(turned([0,1],90),-1),e=unit(sub(inside,mul(d,dot(inside,d)))),target=spot(R.target,side);
+      let exit;if(whole)exit=whole.slice(near0);else{const top=add(sc.spot,mul(d,P.use.shoulder+R.around)),L=dist(top,target);exit=join([quad(sh,add(sh,mul(d,P.use.shoulder+R.around)),top),quad(top,add(top,mul(e,L*.4)),target)])}
+      const from=start[s],approach=direct(from,sc.spot,P.approach.bow,sideNormal(sub(sc.spot,from),lerp(from,sc.spot,.5),P.approach.side!=='toward'));
+      let ci=0;while(ci<exit.length-1&&(dist(exit[ci],sc.spot)<P.relocate.whenClear||dot(sub(exit[ci],sc.spot),R.around?e:d)<0))ci++;
+      const to=spot(R.relocate,side),rel=direct(sc.spot,to,P.relocate.bow,sideNormal(sub(to,sc.spot),lerp(sc.spot,to,.5),true));
+      const use=whole?whole.slice(0,near0+1):line(plant,sh),run=join([use,exit]),K=def.validate,near=minDist(run,sc.spot),room=minDist(run,X),turn=Math.acos(dot(inU,unit(sub(run[1],plant))))*180/Math.PI;
+      const valid={shoulder:near>=K.shoulder[0]&&near<=K.shoulder[1],defender:room>=K.defender,turn:turn>=K.turn};
+      return {read:id,screen:{...sc,by:s,on:P.defender,angle:screenAngle(sc.back)},target,points:{setup:plant,shoulder:sh,cleared:exit[ci]},measure:{shoulder:near,defender:room,turn,step},valid,
+        legs:[{id:'approach',p:s,kind:'screen',path:approach,back:sc.back,event:'screen-set'},
+              {id:'setup',p:c,kind:'cut',path:line(C,plant)},
+              {id:'use',p:c,kind:'cut',path:use,event:'shoulder'},
+              {id:'exit',p:c,kind:'cut',path:exit,marks:{cleared:ci},event:'catch'},
+              {id:'relocate',p:s,kind:'cut',path:rel,event:'relocated'}]}}};
 
   function resolve(def,o){const side=(o&&o.side)||'L',start={};
     for(const n in def.scenario.alignment)start[n]=spot(def.scenario.alignment[n],side);
-    const D=env.defense(start,def.params.handler);
-    const R=recipes[def.kind](def,side,start,D);
+    const Z=(o&&o.situation&&def.scenario.situations[o.situation])||{};for(const n in Z.start||{})start[n]=off(Z.start[n],side); /* a named situation of the definition */
+    if(o&&o.start)for(const n in o.start)start[n]=o.start[n].slice(); /* a situation: players moved from the scenario's alignment (such as the ball after a drive) */
+    const D={...env.defense(start,def.params.handler)};for(const n in Z.defense||{})D[n]=off(Z.defense[n],side);Object.assign(D,(o&&o.defense)||{}); /* and defenders authored by the consumer */
+    const R=recipes[def.kind](def,side,start,D,o);
     /* timing: events resolve in order; a leg starts at a time or an event, or ends at an event */
-    const ev={},T=def.timing;R.legs.forEach(l=>{const t=T[l.id];l.dur=t.dur;l.profile=t.profile||'ease'});
-    for(let pass=0;pass<3;pass++)R.legs.forEach(l=>{const t=T[l.id];
-      if(typeof t.start==='number')l.t0=t.start;else if(t.start&&ev[t.start]!=null)l.t0=ev[t.start];else if(t.end&&ev[t.end]!=null)l.t0=ev[t.end]-t.dur;
-      if(l.t0!=null){l.t1=l.t0+l.dur;if(l.event)ev[l.event]=l.t1}});
+    const ev={},T=def.timing;R.legs.forEach(l=>{const t=T[l.id];l.profile=t.profile||'ease';const D=lengths(l.path),T0=D[D.length-1];
+      const f=profiles[l.profile],v0=f(1e-4)/1e-4,q=t.carry&&R.legs.find(x=>x.id===t.carry); /* carry: start at the speed the named leg finished with */
+      if(q){const g=profiles[q.profile];l.dur=v0*T0/((1-g(1-1e-4))/1e-4*lengths(q.path).at(-1)/q.dur)}else l.dur=t.speed?T0/t.speed:t.dur});
+    for(let pass=0;pass<4;pass++)R.legs.forEach(l=>{const t=T[l.id];
+      if(typeof t.start==='number')l.t0=t.start;else if(t.start&&ev[t.start]!=null)l.t0=ev[t.start]+(t.after||0);else if(t.end&&ev[t.end]!=null)l.t0=ev[t.end]-l.dur;
+      if(l.t0!=null){l.t1=l.t0+l.dur;if(l.event)ev[l.event]=l.t1;
+        if(l.marks){const L=lengths(l.path);for(const k in l.marks){const f=L[l.marks[k]]/L[L.length-1];let a=0,b=1;for(let i=0;i<40;i++){const m=(a+b)/2;if(profiles[l.profile](m)<f)a=m;else b=m}ev[k]=l.t0+l.dur*(a+b)/2}}}});
     /* anim: the scripted part of a leg (to the live point, where there is one); its timing covers exactly that part. The static diagram may show the
        whole path; the animation's points are the first part of it, point for point. */
     R.legs.forEach(l=>{l.anim=l.live!=null?l.path.slice(0,l.live+1):l.path;l.L=lengths(l.anim)});
@@ -3871,11 +3931,18 @@ function AOTGMovement(env){'use strict';
   function toPreview(res,o){return res.legs.map(l=>{const path=o&&o.live&&l.live!=null?l.path.slice(0,l.live+1):l.path;
     return {p:l.p,kind:l.kind,path:path.slice(1),sharp:true,back:l.back||null,leg:l.id}})} /* live: the animation's points (anim) */
   /* AOTG phases: one phase per event window; paths passed with sharp:true so compile() keeps them point for point.
-     compile() eases every move the same way, so a speed profile other than 'ease' needs a compile option at integration (roadmap). */
-  function toPhases(res,o){const cuts=[0,...Object.values(res.events)].sort((a,b)=>a-b).filter((v,i,a)=>!i||v>a[i-1]+1e-9),out=[];
+     compile() and stateAt() read profile, part and until. */
+  /* windows (optional): the phases a script wants, in order; a name ends the phase at that event, a number makes it last that many seconds. Without it,
+     one phase per event window. until: the share of the phase at which a move ends, when that is before the phase does. */
+  function toPhases(res,o){const W=o&&o.windows,cuts=W?W.reduce((a,w)=>[...a,typeof w==='number'?a[a.length-1]+w:res.events[w]],[0]):[0,...res.legs.filter(l=>l.event).map(l=>l.t1)].sort((a,b)=>a-b).filter((v,i,a)=>!i||v>a[i-1]+1e-9),out=[];
+    const ends=(l,a,b)=>l.t1<b-1e-9?{until:+((l.t1-a)/(b-a)).toFixed(4)}:{};
     for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1],moves=[];
       res.legs.forEach(l=>{if(l.t0>=a-1e-9&&l.t1<=b+1e-9){const path=l.anim.slice(1);
-        moves.push({p:l.p,t:l.kind,path,sharp:true,...(l.back?{back:l.back}:{}),...(l.t0>a+1e-9?{delay:+((l.t0-a)/(b-a)).toFixed(4)}:{}),profile:l.profile})}});
+        moves.push({p:l.p,t:l.kind,path,sharp:true,...(l.back?{back:l.back}:{}),...(l.t0>a+1e-9?{delay:+((l.t0-a)/(b-a)).toFixed(4)}:{}),...(W?ends(l,a,b):{}),profile:l.profile})}
+        /* a leg that crosses a boundary: this window's share of it. part = the share of the leg's time played here, so its speed carries across the boundary */
+        else if(l.t0<b-1e-9&&l.t1>a+1e-9){const u0=Math.max(0,(a-l.t0)/l.dur),u1=Math.min(1,(b-l.t0)/l.dur),f=profiles[l.profile],T=l.L[l.L.length-1],d0=f(u0)*T,d1=f(u1)*T;
+          moves.push({p:l.p,t:l.kind,path:[...l.anim.filter((q,j)=>l.L[j]>d0+1e-9&&l.L[j]<d1-1e-9),pointAt(l.anim,l.L,f(u1))],sharp:true,...(l.back?{back:l.back}:{}),
+            ...(l.t0>a+1e-9?{delay:+((l.t0-a)/(b-a)).toFixed(4)}:{}),...(W?ends(l,a,b):{}),profile:l.profile,part:[+u0.toFixed(5),+u1.toFixed(5)]})}});
       out.push({dur:+(b-a).toFixed(4),moves})}
     return out}
   /* mirror a resolved result across the middle of the court (for checking that the definition mirrors: resolve(side R) should equal this) */
@@ -3889,7 +3956,7 @@ function AOTGMovement(env){'use strict';
     return {switches:sw,maxTurn}}
   function bow(s){const a=s[0],b=s[s.length-1],u=unit(sub(b,a)),n=perp(u);let mx=0,over=0,back=0;const L=dist(a,b);
     for(const p of s){const d=sub(p,a);mx=Math.max(mx,Math.abs(dot(d,n)));over=Math.max(over,dot(d,u)-L);back=Math.max(back,-dot(d,u))}return {bow:mx,overshoot:over,behind:back}}
-  return Object.freeze({VERSION,STEP,direct,route,screenOn,resolve,at,toPreview,toPhases,mirror,bends,bow,profiles,lengths,pointAt,minDist,sideNormal})}
+  return Object.freeze({VERSION,STEP,direct,route,screenOn,resolve,at,toPreview,toPhases,mirror,bends,bow,profiles,lengths,pointAt,minDist,sideNormal,facing,screenAngle})}
 /* ===================== AOTG MOVEMENT MODULE — END ===================== */
 
 /* ===================== AOTG MOVEMENT DEFINITIONS — BEGIN =====================
@@ -3910,7 +3977,25 @@ const AOTG_MOVES={
       alignment:{1:{between:[['high-wing','L'],['wide-slot','L']]},2:['corner','L'],3:['wing','R'],4:['corner','R'],5:['block','R']},
       target:{spot:['nail'],off:[1.8,1.2],why:'scenario: the approved attack spot right of the nail (AOTG NB_BS.end, 1.8, 20.2)'},
       setup:[-1.1,-.8],setupWhy:'scenario: the approved setup step, away from the screen toward the baseline (AOTG nbBallScreenGeom)'},
-    timing:{approach:{start:0,dur:1.6,profile:'ease'},setup:{end:'screen-set',dur:.72,profile:'ease'},drive:{start:'screen-set',dur:1.8,profile:'accelerate',why:'from the screen to the live point (about 21 ft): 1 accelerates out of the turn and arrives at speed, not slowing to a stop'}}}};
+    timing:{approach:{start:0,dur:1.6,profile:'ease'},setup:{end:'screen-set',dur:.72,profile:'ease'},drive:{start:'screen-set',dur:1.8,profile:'accelerate',why:'from the screen to the live point (about 21 ft): 1 accelerates out of the turn and arrives at speed, not slowing to a stop'}}},
+  'screen-down':{id:'screen-down',kind:'down-screen',name:'Screen down: straight cut or curl',version:'1.0.0', /* 1.0.0 (2026-12-21): straight cut and curl approved by the coach; integrated into AOTG */
+    params:{handler:1,screener:3,cutter:4,defender:4,
+      vcut:{engage:4,least:3,most:5.5,why:'4 steps in at X4, toward the basket, until about 4 ft from X4 (close enough that X4 has to honor it), then plants. A deeper X4 needs a longer step; never a token one (3 ft or more)'},
+      screen:{gap:3,space:['wing','L'],toBall:.5,reference:[25,30],why:'3 ft off X4 (contact), on X4\'s way out to the space 3 just left (the wing), where 4 is going. For the straight cut 3 slides around X4, at the same distance, to where 4\'s path comes off the shoulder. Turned halfway between square to X4 and back to the ball (Help Defender Reads\' approved rule). The angle is a result, not a target'},
+      approach:{bow:1,side:'toward',why:'direct from the wing with a 1 ft bow toward the middle, so 3 comes down on X4'},
+      use:{shoulder:2.5,why:'4 comes off 3\'s outside shoulder, shoulder to shoulder (2.5 ft center to center; registry 2.4-2.8)'},
+      relocate:{whenClear:3.5,bow:1.5,why:'3 holds the screen until 4 is past and 3.5 ft away, then moves; the bow is away from the basket, over X4'}},
+    reads:{
+      straight:{name:'Straight cut',bow:.8,target:{spot:['wing','L'],off:[.9,.4]},relocate:['corner','L'],why:'One movement from the plant to the wing space 3 just left (the approved drill\'s catch), bending gently around 3 and finishing square toward the ball; 3 fills the corner'}, /* approved by the coach 2026-12-21 */
+      curl:{name:'Curl',around:.3,target:{spot:['mid-post','L'],off:[2.7,-1]},relocate:['wing','L'],why:'X4 trails 4 over the screen: at the shoulder 4 turns over 3\'s back into the lane (2.8 ft above 3 at the top of the turn); 3 pops out to the wing'}}, /* approved by the coach 2026-12-21 */
+    validate:{shoulder:[2.4,2.8],defender:2.5,turn:85,why:'checks only, reported with the result; they never move the path'},
+    scenario:{source:'Help Defender Reads alignment, as used by the Screen Down and Curl drills (mirrored) and 7th West',
+      alignment:{1:['high-wing','R'],2:['low-wing','R'],3:{spot:['wing','L'],off:[.8,2.5]},4:{spot:['corner','L'],off:[.6,1.4]},5:{spot:['block','R'],off:[-.7,-3.2]}},
+      why:'the offsets keep 3, 4 and 5 at the approved Help Defender Reads spots (registry legacy note), as the drills use them. Curl target: the approved catch in the lane (Curl drill)',
+      situations:{'middle-penetration':{start:{1:[.8,18.8]},defense:{4:[-11.6,7.4]},why:'1 has driven to the nail and stopped; X4 where Help Defender Reads authors X4 for this read (v2Play). The Screen Down and Curl drills'}}},
+    timing:{approach:{start:0,dur:1.4,profile:'ease'},setup:{end:'screen-set',speed:6,profile:'ease',why:'4 plants as the screen is set'},
+      use:{start:'screen-set',after:.2,speed:8.5,profile:'accelerate',why:'a beat on the plant foot, then a burst; the same for both reads'},
+      exit:{start:'shoulder',carry:'use',profile:'gather',why:'carries the speed off the shoulder and slows onto the catch'},relocate:{start:'cleared',speed:9,profile:'ease'}}}};
 /* ===================== AOTG MOVEMENT DEFINITIONS — END ===================== */
 /* AOTG's instance of the movement module: the registry's spots and basket, and the man defense diagrams use (defense()). */
 const AOTG_MV=AOTGMovement({pos:AOTG_COURT.pos,basket:AOTG_COURT.geometry.basket,defense:(off,h)=>defense(off,{x:off[h][0],y:off[h][1],h:1},'man')});
@@ -5093,9 +5178,9 @@ const NB7W={
    and for a pitch-back), 3, 4 and 5 at the Help Defender Reads alignment (R3). No offsets. The defense is the positioning engine (man) with the ball at 1,
    recalculated from that alignment, never moved to suit an action. 1's drive (NB_OFFBALL_DRIVE) leaves the high wing past X1's top side to the right of
    the nail.
-   screen: the approved Screen Down and Curl drills (MPS_PLAY, MPC_PLAY), whose 3 and 4 start at the exact mirror of this alignment, mirrored here (M):
-   Screen Down's screen and angle (one screen for both reads: the screener cannot know the read), the shared V-cut and plant, then two alternative reads
-   from the plant: Screen Down's perimeter cut (to its catch on the way up the wing, clear of 3's start) and Curl's curl (to the end of the curl, clear of the drive).
+   screen: the shared movement definition 'screen-down' (AOTG_MOVES), the same one the Screen Down and Curl drills play, resolved for this alignment: its
+   straight cut (drawn until it nears 3, who is still shown at the starting spot) and its curl. One screen is drawn, the straight cut's; the approved curl's own
+   screen is about 0.8 ft farther inside here (one common screen: open question for the coach, PHASE-3B-MOVEMENT-ARCHITECTURE.md §11).
    backdoor: R3_POT.backdoor, and 4's lift along the perimeter (perim()) toward the wing 3 vacates, stopped about 5 ft short so the two paths never meet;
    X3's attention on the ball is a faint dotted sight line.
    flare: INTENTIONAL EXCEPTION (coach brief 2026-12-20, "correct the flare screen geometry now"). The Corner-to-Wing Flare drill's screen (MPW_PLAY)
@@ -5110,9 +5195,9 @@ function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)r
   const q=AOTG_COURT.pos,O=NB_OFFBALL_START(),c=compile({id:'nb-ob',name:'',defense:'man',court:'hs',ball:1,start:O,phases:[{dur:1,moves:[]}]}),
     D=defense(O,{x:O[1][0],y:O[1][1],h:1},'man'),X3=D[3],M=p=>[-p[0],p[1]],drive={p:1,kind:'cut',path:NB_OFFBALL_DRIVE},pv=[drive];let sight=null;
   if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4}
-  else if(kind==='screen'){const P0=MPS_PLAY.phases,mv=(ps,i,n)=>(ps[i].moves||[]).find(m=>m.p===n),sc=mv(P0,0,3),v=[...mv(P0,0,4).path,...mv(P0,1,4).path].map(M),
-      cut=mv(P0,2,4).path.slice(0,2).map(M),curl=mv(MPC_PLAY.phases,2,4).path.map(M);
-    pv.push({p:3,kind:'screen',path:sc.path.map(M),back:M(sc.back)},{p:4,kind:'cut',sharp:true,path:[...v,...cut],label:'Perimeter cut',dx:.6,dy:2.8},{p:4,kind:'cut',sharp:true,path:[...v,...curl],label:'Curl',dx:1.2,dy:-2})}
+  else if(kind==='screen'){const mv=read=>AOTG_MV.resolve(AOTG_MOVES['screen-down'],{read}),st=mv('straight'),cu=mv('curl'),sc=st.legs.find(l=>l.id==='approach'),
+      cut=r=>r.legs.filter(l=>l.p===4).flatMap(l=>l.path.slice(1)),clear=p=>Math.hypot(p[0]-O[3][0],p[1]-O[3][1])>6.8;
+    pv.push({p:3,kind:'screen',sharp:true,path:sc.path.slice(1),back:sc.back},{p:4,kind:'cut',sharp:true,path:cut(st).filter(clear),label:'Perimeter cut',dx:.6,dy:2.8},{p:4,kind:'cut',sharp:true,path:cut(cu),label:'Curl',dx:1.2,dy:-2})}
   else if(kind==='backdoor'){const lift=perim(R3[4],R3[3]).filter(p=>Math.hypot(p[0]-R3[3][0],p[1]-R3[3][1])>5);
     pv.push({...R3_POT.backdoor,label:'Backdoor',dx:3.6,dy:2.4},{p:4,kind:'cut',path:lift,label:'Lift',dx:-2.8,dy:-1.6});sight=[X3,O[1]]}
   else if(kind==='flare'){const F=MPW_PLAY.phases,sc=(F[0].moves||[]).find(m=>m.p===4),u=[O[3][0]-X3[0],O[3][1]-X3[1]],L=Math.hypot(...u),k=[u[0]/L,u[1]/L],g=Math.min(3.4,L*.45),S=[X3[0]+k[0]*g,X3[1]+k[1]*g],set=[O[3][0]+1,O[3][1]-2];
@@ -8147,33 +8232,39 @@ function dbrFrame(c,T){const t=secOf(c,T),ph=c.phases[Math.min(Math.floor(T),c.p
   return {paths:false,extra:x=>{const show=(type,s,end)=>{const a=clamp(1-(t-end)/.2,0,1);if(a>0)drawPath(x,type,s,a)};
     show('dribble',actPath(DBR.path[1]),DBR.keys[1][1][0]);show('cut',[...DBR.path[2],...actPath(DBR.next[2].path).slice(1)],4.25);show('pass',[[8.75,24.44],[8.76,11.23]],DBR.catch)}}}
 xdDef('dbr',{build:()=>({c:dbrBuild()}),focus:()=>2,opt:d=>dbrFrame(d.c,d.T)});
-/* Middle Penetration & Screen Down: HDR V2's alignment and screen-down geometry (Stays with 3), as HDR shows it (the ball handler drives right), with no defense. One basketball is drawn at a time:
+/* Screen Down and Curl (Phase 3B.2, 2026-12-21): both drills play the shared movement definition 'screen-down' (AOTG_MOVES), its straight and curl reads, on the
+   right side, in the situation the drills teach (the ball driven to the nail). The definition supplies 3 and 4: starting spots, screen, V-cut, plant, cut and
+   relocation, with their timing. The drill supplies the rest: 1's drive, the passers, the passes, the shots and the notes.
+   script: one entry per phase. to = the phase lasts until that movement event; dur = it lasts that long. No defense. One basketball is drawn at a time:
    after 4's shot each passer's ball comes in on its pass (fix sets the holder the engine cannot carry over a shot). */
+function sdDrill(read,script){const r=AOTG_MV.resolve(AOTG_MOVES['screen-down'],{side:'R',read,situation:'middle-penetration'}),W=AOTG_MV.toPhases(r,{windows:script.map(f=>f.to||f.dur)});
+  return {start:{3:r.start[3],4:r.start[4]},phases:script.map(({to,drive,...f},i)=>({...f,dur:W[i].dur,moves:[...(drive?[{p:1,t:'dribble',path:[...drive,r.start[1]]}]:[]),...W[i].moves]}))}}
 const MPS_ID='aotg_middle-penetration-screen-down';
-const MPS_PLAY={id:'drill-mps',name:'Screen Down',showDefense:false,bar:true,marks:{1:{label:''},3:{label:''},4:{label:''},2:{kind:'passer'},5:{kind:'passer'}}, /* three unnumbered players; 2 and 5 are the passers */
- ball:1,start:{1:[-9.2,28.6],2:[-18.6,20.6],3:[18.7,21.5],4:[20.9,4.4],5:[-6.6,4.3]},
- phases:[{dur:1.4,note:'The ball handler drives right toward the nail. The screener screens down for the cutter, who sets up the cut with a small V-cut.',moves:[{p:1,t:'dribble',path:[[-5.4,24.4],[-.8,18.8]]},{p:3,t:'screen',path:[[15.14,16.77],[13.33,13],[13.14,10.03]],back:[-.23,.97]},{p:4,t:'cut',delay:.45,path:[[16.7,4.57]]}]},
-  {dur:.6,note:'The ball handler stops on two feet and protects the ball. The screen is set: wide, stationary, legal. The cutter plants.',moves:[{p:4,t:'cut',sharp:true,path:[[16.94,5.34]]}]},
-  {dur:1.5,note:'The cutter comes off the screen tight and on to the wing.',moves:[{p:4,t:'cut',path:[[17.92,8.58],[19.5,13.77],[18.6,19.4]]}]},
+const MPS_MOVE=sdDrill('straight',[{to:'screen-set',drive:[[-5.4,24.4]],note:'The ball handler drives right toward the nail. The screener screens down for the cutter, who sets up the cut with a small V-cut.'},
+  {to:'shoulder',note:'The ball handler stops on two feet and protects the ball. The screen is set: wide, stationary, legal. The cutter plants.'},
+  {to:'catch',note:'The cutter comes off the screen tight and on to the wing.'},
   {dur:1.1,pass:[1,4],note:'The ball handler passes to the cutter on time and on target.'},
-  {dur:1.2,shot:true,note:'The cutter shoots. The screener opens to the ball.',moves:[{p:3,t:'cut',delay:.25,path:[[11.2,8.4]]}]},
+  {dur:1.2,shot:true,note:'The cutter shoots. The screener opens to the ball.'}]);
+const MPS_PLAY={id:'drill-mps',name:'Screen Down',showDefense:false,bar:true,marks:{1:{label:''},3:{label:''},4:{label:''},2:{kind:'passer'},5:{kind:'passer'}}, /* three unnumbered players; 2 and 5 are the passers */
+ ball:1,start:{1:[-9.2,28.6],2:[-18.6,20.6],...MPS_MOVE.start,5:[-6.6,4.3]},
+ phases:[...MPS_MOVE.phases,
   {dur:1.1,ball:[2,1],note:'The ball handler receives a separate pass from the wing passer.'},
   {dur:1.2,shoot:1,note:'The ball handler shoots.'},
   {dur:1.1,ball:[5,3],note:'The screener receives a pass from the baseline passer.'},
   {dur:1.2,shoot:3,note:'The screener shoots. Rotate and go again.'}],
  fix:c=>MPS_PLAY.phases.forEach((ph,i)=>{const o=c.phases[i];if(!o)return;if(ph.ball){o.holder=ph.ball[0];o.pass=ph.ball}if(ph.shoot){o.holder=ph.shoot;o.shot=true}})};
 xdDef('mps',{build:()=>{const c=compile(MPS_PLAY);MPS_PLAY.fix(c);return {c}},focus:()=>4,opt:d=>({def:false,extra:labSetBar(d.c),marks:MPS_PLAY.marks})});
-/* Middle Penetration & Curl (coach brief 2026-12-17): the same drill, alignment, drive, two-foot stop, V-cut and staggered shots. The cutter curls tightly
-   around the screener's top shoulder into the middle of the lane (2.5 to 2.9 ft off the screener at the turn), the screen is angled a little toward the
-   lane for the curl, and the pass leads the cutter out of the curl to a balanced catch in the lane. */
+/* Curl (coach brief 2026-12-17): the same drill, alignment, drive, two-foot stop and staggered shots, with the definition's curl read. The pass leaves once the
+   cutter has cleared the screen and leads them out of the curl to a balanced catch in the lane. */
 const MPC_ID='aotg_middle-penetration-curl';
+const MPC_MOVE=sdDrill('curl',[{to:'screen-set',drive:[[-5.4,24.4]],note:'The ball handler drives right toward the nail. The screener screens down for the cutter, angling the screen toward the lane. The cutter sets up the cut with a small V-cut.'},
+  {to:'shoulder',note:'The ball handler stops on two feet and protects the ball. The screen is set: wide, stationary, legal. The cutter plants.'},
+  {to:'cleared',note:'The cutter comes up tight to the screener\'s shoulder and curls around it toward the middle of the lane.'},
+  {to:'catch',pass:[1,4],note:'The ball handler passes as the cutter comes out of the curl, leading them into the lane.'},
+  {dur:1.5,shot:true,note:'The cutter catches balanced and shoots in the lane. Once the cutter has cleared, the screener pops out beyond the three-point line on the screening side.'}]);
 const MPC_PLAY={...MPS_PLAY,id:'drill-mpc',name:'Curl',
- start:{...MPS_PLAY.start,5:[9,31.5]}, /* coach 2026-12-18: the screener's passer at the top of the key, then wider at the right top slot, clear of the players' movement and shots (was under the basket); the pass to the screener starts here */
- phases:[{...MPS_PLAY.phases[0],moves:MPS_PLAY.phases[0].moves.map(m=>m.p===3?{...m,back:[-.45,.89]}:m),note:'The ball handler drives right toward the nail. The screener screens down for the cutter, angling the screen toward the lane. The cutter sets up the cut with a small V-cut.'},
-  MPS_PLAY.phases[1],
-  {dur:1.4,note:'The cutter comes up tight to the screener\'s shoulder and curls around it toward the middle of the lane.',moves:[{p:4,t:'cut',path:[[16.2,8.2],[15.4,11.1],[13.4,12.9],[10.6,12.7],[7.4,11.9]]}]},
-  {dur:1,pass:[1,4],note:'The ball handler passes as the cutter comes out of the curl, leading them into the lane.',moves:[{p:4,t:'cut',path:[[4.6,11.6]]}]},
-  {...MPS_PLAY.phases[4],dur:1.5,moves:[{p:3,t:'cut',delay:.2,path:[[15.2,11.5],[17.6,13.6],[19.6,15.6],[20.4,16.9]]}],note:'The cutter catches balanced and shoots in the lane. Once the cutter has cleared, the screener pops out beyond the three-point line on the screening side.'}, /* coach 2026-12-18: the pop, beyond the arc on the right wing (was 11.2, 8.4) */
+ start:{...MPS_PLAY.start,...MPC_MOVE.start,5:[9,31.5]}, /* coach 2026-12-18: the screener's passer at the top of the key, then wider at the right top slot, clear of the players' movement and shots (was under the basket); the pass to the screener starts here */
+ phases:[...MPC_MOVE.phases,
   ...MPS_PLAY.phases.slice(5).map(ph=>ph.ball&&ph.ball[0]===5?{...ph,note:'The screener receives a pass from the passer at the top of the key.'}:ph)],
  fix:c=>MPC_PLAY.phases.forEach((ph,i)=>{const o=c.phases[i];if(!o)return;if(ph.ball){o.holder=ph.ball[0];o.pass=ph.ball}if(ph.shoot){o.holder=ph.shoot;o.shot=true}})};
 xdDef('mpc',{build:()=>{const c=compile(MPC_PLAY);MPC_PLAY.fix(c);return {c}},focus:()=>4,opt:d=>({def:false,extra:labSetBar(d.c),marks:MPC_PLAY.marks})});
@@ -8184,11 +8275,14 @@ xdDef('mpc',{build:()=>{const c=compile(MPC_PLAY);MPC_PLAY.fix(c);return {c}},fo
    the screener); plant, then one smooth flare out to the catch at 20.21, 13.77, with the kick-out in the same phase so there is no stop mid-flare. Each
    segment is one phase, because movement eases to a stop at a phase boundary: the stops fall only on the two plants and the catch. */
 const MPF_ID='aotg_middle-penetration-flare';
+/* The flare's own drive, screen and opening, exactly as approved 2026-12-18 (until 3B.2 they were read from the Screen Down drill). Local until the flare is
+   piloted as a shared movement definition (roadmap). */
+const MPF_BASE={drive:{p:1,t:'dribble',path:[[-5.4,24.4],[-.8,18.8]]},screen:{p:3,t:'screen',path:[[15.14,16.77],[13.33,13],[13.14,10.03]],back:[.35,.94]},open:{p:3,t:'cut',delay:.25,path:[[11.2,8.4]]}};
 const MPF_PLAY={...MPS_PLAY,id:'drill-mpf',name:'Screen Down — Flare',
- phases:[{...MPS_PLAY.phases[0],moves:MPS_PLAY.phases[0].moves.map(m=>m.p===3?{...m,back:[.35,.94]}:m.p===4?{p:4,t:'cut',delay:.4,path:[[17.5,4.16],[14.24,4.33]]}:m),note:'The ball handler drives right toward the nail. The screener screens down for the cutter, angling the screen toward the sideline. The cutter sets up the cut with a V-cut inside and plants.'},
+ phases:[{dur:1.4,moves:[MPF_BASE.drive,MPF_BASE.screen,{p:4,t:'cut',delay:.4,path:[[17.5,4.16],[14.24,4.33]]}],note:'The ball handler drives right toward the nail. The screener screens down for the cutter, angling the screen toward the sideline. The cutter sets up the cut with a V-cut inside and plants.'},
   {dur:1.3,note:'The ball handler stops on two feet and protects the ball. The screen is set: wide, stationary, legal. The cutter comes up to the screener\'s shoulder.',moves:[{p:4,t:'cut',path:[[15.6,4.85],[16.15,6.0],[16.24,7.5],[16.05,8.85],[15.3,10.31]]}]},
   {dur:1.4,pass:[1,4],note:'The cutter plants and flares away from the screen toward open perimeter space. The ball handler kicks the ball out, leading the cutter to the catch.',moves:[{p:4,t:'cut',path:[[16.75,10.74],[18.1,11.84],[19.1,12.7],[20.21,13.77]]}]},
-  {...MPS_PLAY.phases[4],note:'The cutter catches balanced on the wing and shoots. The screener opens to the ball.'},
+  {dur:1.2,shot:true,moves:[MPF_BASE.open],note:'The cutter catches balanced on the wing and shoots. The screener opens to the ball.'},
   ...MPS_PLAY.phases.slice(5)],
  fix:c=>MPF_PLAY.phases.forEach((ph,i)=>{const o=c.phases[i];if(!o)return;if(ph.ball){o.holder=ph.ball[0];o.pass=ph.ball}if(ph.shoot){o.holder=ph.shoot;o.shot=true}})};
 xdDef('mpf',{build:()=>{const c=compile(MPF_PLAY);MPF_PLAY.fix(c);return {c}},focus:()=>4,opt:d=>({def:false,extra:labSetBar(d.c),marks:MPF_PLAY.marks})});

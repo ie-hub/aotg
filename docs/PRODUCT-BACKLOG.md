@@ -264,9 +264,9 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 - **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot (movement module 0.1.0, `ball-screen.high` 0.1.0) was approved on 2026-12-21: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. **Integrated into AOTG 2026-12-21** (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §7). `nbBallScreenGeom` is a thin reference to `ball-screen.high`; `compile()` supports speed profiles. The coach approved the integrated movement geometry (2026-12-21) and asked for the scripted drive to run to the attack target: `ball-screen.high` 0.2.0 (§8), approved 2026-12-21.
 - **Local movement definitions (inventory for phased migration to `AOTG_MOVES`, recorded 2026-12-20).** Each stays as authored until its phase:
   - **7th West ball screens:** the initiation is migrated (2026-12-21, `ball-screen.high`). Still local: the roll and the outcome example defense (`NB_BS`).
-  - **7th West off-ball comparison** (`nbOffBallDraw`): `NB_OFFBALL_DRIVE`, the screen down borrowed from `MPS_PLAY` and `MPC_PLAY`, `R3_POT.backdoor` and the lift, and the local flare screen.
+  - **7th West off-ball comparison** (`nbOffBallDraw`): `NB_OFFBALL_DRIVE`, `R3_POT.backdoor` and the lift, and the local flare screen. The screen down is migrated (2026-12-21, `screen-down`).
   - **Help Defender Reads:** `R3_DRV`, `LAB_SD_SCREEN`, `LAB_SD_BACK`, `LAB_SD_CUT`, `LAB_SD_OVER`, `R3_POT` and the per-scene phases (Phase 3C).
-  - **Practice animations:** `ZOOM`, `PISTOL`, `TOP_ENTRY` (High Entry), the Snap plays, `MPS_PLAY`, `MPC_PLAY`, `MPF_PLAY`, `MPW_PLAY`, the five standalone actions (`A5_*`) and the Offensive Activation plays (`BUILTIN`). Phase 4.
+  - **Practice animations:** `ZOOM`, `PISTOL`, `TOP_ENTRY` (High Entry), the Snap plays, `MPF_PLAY`, `MPW_PLAY` (with `MPF_BASE`), the five standalone actions (`A5_*`) and the Offensive Activation plays (`BUILTIN`). Phase 4.
   - **Foundations frames** (`FDN*`) and the Penetration lessons. Phase 2 and Phase 3.
   - **Shared helpers that the module would replace or wrap:** `sample()` (curve through points; can bulge and reverse slightly), `sharp:true` with `densify()`, `perim()`, `bez()` and `resetMoves()`.
   - **Local mirrors:** `M=p=>[-p[0],p[1]]` in `nbOffBallDraw`, `nbBallScreenGeom(side)`, `hbsPlay(n,side)` and the V2 canvas mirror.
@@ -275,7 +275,8 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - potential dribbles need labels;
   - the roll and pop legs;
   - defensive movement;
-  - the off-ball recipes (flare, backdoor, lift). Screen down: piloted in the Lab 2026-12-21 (`PHASE-3B-MOVEMENT-ARCHITECTURE.md` §9 and §10). The straight cuts of 0.1.0 and 0.2.0 were not approved; The straight cut with the curve reversed was approved 2026-12-21 (`screen-down` 0.4.0). Open: the curl's screen (`curl-matched`, for coach review). No migration before approval; integration needs its own brief and `part` support in `compile()`;
+  - the off-ball recipes (flare, backdoor, lift). Screen down: straight cut and curl approved and **integrated 2026-12-21** (`screen-down` 1.0.0, `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §11). Open for the coach: one screen for both reads, and the passer for 3's corner shot in the Screen Down drill. Next: the Flare pilot, when authorized;
+  - migrate the other Screen Down and Curl implementations (table in §11), the branching Help Defender Reads scenes last;
   - the Lab's Actions and Dynamics modes, when authorized.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
   - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;
