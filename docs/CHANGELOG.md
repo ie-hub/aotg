@@ -4,6 +4,22 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 3B.1: Basketball Lab and movement module pilot (Lab only, for coach review)
+
+- **Basketball Lab** (formerly the Positioning Lab), now at `~/Desktop/Basketball Lab/`, outside the repository and never published.
+  - `sync.py` copies AOTG's court constants, helpers, `AOTG_POS`, court registry and man defense into the Lab word for word, with the commit and hashes. It checks that the engine is identical, and rebuilds a baseline of the approved high ball screen by running AOTG's own code.
+  - Positioning mode now uses the registry templates instead of the Lab's old alignments.
+- **Movement module** `AOTGMovement` 0.1.0 and the definitions library `AOTG_MOVES`, in the Lab only. Movement mode pilots the high ball-screen initiation: native and mirrored, static and playback from the same points, compared against the approved geometry with checks and a full list of differences.
+  - **Identical:** alignment, X1, screen spot and orientation, setup step, screen-set time.
+  - **For review:** the approach curve (up to 0.63 ft from the approved line), the drive (up to 0.26 ft; clearance 2.50 vs 2.51 ft), and the accelerating drive.
+  - **Also:** the approved curves show slight reverse bends; the module's show none.
+- **Docs:**
+  - `DEVELOPMENT-STANDARD.md` §4: the Basketball Lab, sync and module workflow, and movement definitions;
+  - `CLAUDE.md`: the Lab reference;
+  - `PHASE-3B-MOVEMENT-ARCHITECTURE.md`: §6, the results;
+  - `PRODUCT-BACKLOG.md`: the inventory of local movement definitions, the finding that diagrams use `defense()` rather than the engine, module follow-ups, and the superseded Pistol note marked.
+- **AOTG `index.html`:** unchanged.
+
 ## 2026-12-20 — Phase 3B.1: shared movement architecture assessment (for review)
 
 - **New `docs/PHASE-3B-MOVEMENT-ARCHITECTURE.md`:** an assessment and recommendation only.

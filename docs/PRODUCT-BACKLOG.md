@@ -214,7 +214,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
    - **Screen angle follow-up (Phase 3C):** the Help Defender Reads down screen (`LAB_SD_BACK`) is authored at 35 degrees to the baseline; the coach's provisional reference is 25–30 degrees. Review it when Help Defender Reads migrates.
    - **Phase 3C, Help Defender Reads interactive lessons (dependency recorded 2026-12-20):** Foundations still holds explicit copies of Help Defender Reads values, kept deliberately until the lessons themselves migrate: `FDN4_CD`, `FDN6_D`, `FDN4_C[1]` (3.5, 20), Timing's `t6early` 2 at (18.6, 20.6) (the `R3_PULL` end) and `t6late` 1 at (0.8, 18.8) (the drive end), and the simplified drive path points in those frames. Consolidate them onto the shared R3 data when the interactive lessons are migrated, then re-check the Foundations 04 and 06 frames.
 4. **Phase 4, Drill Library and Team Development:** Zoom, Pistol, High Entry, Snap, the Movement & Execution drills and the drill records.
-5. **Phase 5, dynamic positioning engine** (groundwork for the Game Dynamics Engine below): let the engine read its court geometry and named spots from the registry, through the Positioning Lab workflow.
+5. **Phase 5, dynamic positioning engine** (groundwork for the Game Dynamics Engine below): let the engine read its court geometry and named spots from the registry, through the Basketball Lab workflow.
 
 ## Noblesville 7th West: Team Development pilot (2026-12-20, coach review)
 
@@ -248,7 +248,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
 - **Creating Advantages With Ball Screens (added 2026-12-20, coach review):** one primary diagram (Initiate the advantage) and four outcomes (Pick & roll, Pick & pop, Weak-side help, Strong-side help), followed by "The action away from the ball continues." The red takeaway now sits beneath both subsections.
   - **Alignment:** from the registry. 1 is midway between the left high wing and the left wide slot; 2 left corner, 3 right wing, 4 right corner, 5 right block. The team's right-hand orientation is not explained on the page.
   - **Defense:** all five defenders come from the positioning engine (`defense()`, man) at each frame; none is authored. Rust arrows show potential help, tag or recovery only.
-  - **Ball screen:** reuses the approved Pistol ball screen (`PISTOL`), mirrored to the left and anchored to X1 and the screen: the screen spot about 3.2 ft from X1 on its middle side, Pistol's screen angle, 1's tight path over the screen, 5's roll and the corner lift. The drive attacks the registry nail; the pop goes to the registry wide slot.
+  - **Ball screen (superseded by the accuracy pass below):** first version reused the approved Pistol ball screen (`PISTOL`), mirrored to the left and anchored to X1 and the screen: the screen spot about 3.2 ft from X1 on its middle side, Pistol's screen angle, 1's tight path over the screen, 5's roll and the corner lift. The drive attacks the registry nail; the pop goes to the registry wide slot.
   - **No shared mirroring utility exists** apart from the registry's sides and the V2 canvas mirror. The mirror here is the same x-negation used for the flare. A shared play-mirroring function is roadmap work.
   - **Known limits (shared development, GDE):** the engine has no ball-screen coverage (drop, hedge, switch, ICE). In Pick & pop, X5 is placed in a man position on the popper, so the pop window looks contested. That is shown honestly, not opened.
 - **Ball-screen accuracy pass (2026-12-20, coach review):**
@@ -261,7 +261,23 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - offense only, like the other actions;
   - the mirrored version (`hbsPlay(n,'R')`) exists but is not shown;
   - the other actions have no 5-on-5 animations, per the coach.
-- **Phase 3B.1 assessment (2026-12-20, awaiting coach review):** the recommended architecture and smallest pilot are in `PHASE-3B-MOVEMENT-ARCHITECTURE.md`. Nothing is built.
+- **Phase 3B.1 (2026-12-20):** direction approved by the coach. The pilot is built in the Basketball Lab only and awaits coach review: `PHASE-3B-MOVEMENT-ARCHITECTURE.md` §6. Nothing is integrated into AOTG.
+- **Local movement definitions (inventory for phased migration to `AOTG_MOVES`, recorded 2026-12-20).** Each stays as authored until its phase:
+  - **7th West ball screens** (`nbBallScreenGeom`, `NB_BS`), used by Creating Advantages With Ball Screens and High Ball Screen (`hbsPlay`). This is the pilot's reference case and the first integration candidate. The roll and the outcome example defense are not in the pilot.
+  - **7th West off-ball comparison** (`nbOffBallDraw`): `NB_OFFBALL_DRIVE`, the screen down borrowed from `MPS_PLAY` and `MPC_PLAY`, `R3_POT.backdoor` and the lift, and the local flare screen.
+  - **Help Defender Reads:** `R3_DRV`, `LAB_SD_SCREEN`, `LAB_SD_BACK`, `LAB_SD_CUT`, `LAB_SD_OVER`, `R3_POT` and the per-scene phases (Phase 3C).
+  - **Practice animations:** `ZOOM`, `PISTOL`, `TOP_ENTRY` (High Entry), the Snap plays, `MPS_PLAY`, `MPC_PLAY`, `MPF_PLAY`, `MPW_PLAY`, the five standalone actions (`A5_*`) and the Offensive Activation plays (`BUILTIN`). Phase 4.
+  - **Foundations frames** (`FDN*`) and the Penetration lessons. Phase 2 and Phase 3.
+  - **Shared helpers that the module would replace or wrap:** `sample()` (curve through points; can bulge and reverse slightly), `sharp:true` with `densify()`, `perim()`, `bez()` and `resetMoves()`.
+  - **Local mirrors:** `M=p=>[-p[0],p[1]]` in `nbOffBallDraw`, `nbBallScreenGeom(side)`, `hbsPlay(n,side)` and the V2 canvas mirror.
+  - **Finding:** AOTG's diagrams take their man defense from `defense()`, an older model, not from the positioning engine. Some comments (for example in `nbBallScreenGeom`) call it the positioning engine. Reconcile this when the engine phase (Phase 5) connects the two.
+- **Movement module follow-ups (after the pilot):**
+  - `compile()` needs a speed-profile option so `toPhases` timing matches the module's;
+  - potential dribbles need labels;
+  - the roll and pop legs;
+  - defensive movement;
+  - the off-ball recipes (screen down, flare, backdoor, lift);
+  - the Lab's Actions and Dynamics modes, when authorized.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
   - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;
   - potential dribbles (`drawPotBall`) that take labels and smooth curves, which they currently do not;

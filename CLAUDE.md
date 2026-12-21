@@ -13,7 +13,7 @@ Read the parts that apply to the change before implementing it.
 | Basketball positioning registry (named positions, variations, offsets) | `AOTG_COURT` in `index.html` (between the "AOTG COURT REGISTRY" markers); `docs/DEVELOPMENT-STANDARD.md` §4, Court positioning registry |
 | Shared court geometry and alignment templates | `AOTG_COURT.geometry`, `.templates`, `.align()`; Foundations spots `FPOS`; known divergences `AOTG_COURT.legacy` |
 | Movement standards | `docs/DEVELOPMENT-STANDARD.md` §4; `docs/BASKETBALL-CURRICULUM-STANDARD.md` §8 (animation), §10 (screening) |
-| Defensive positioning standards | `docs/BASKETBALL-CURRICULUM-STANDARD.md` §11, §14; the positioning engine `AOTGPositioning` (BEGIN/END markers), changed only through the Positioning Lab workflow in `docs/DEVELOPMENT-STANDARD.md` §4 |
+| Defensive positioning standards | `docs/BASKETBALL-CURRICULUM-STANDARD.md` §11, §14; the positioning engine `AOTGPositioning` (BEGIN/END markers), changed only through the Basketball Lab workflow in `docs/DEVELOPMENT-STANDARD.md` §4 |
 | Basketball acceptance | `docs/BASKETBALL-CURRICULUM-STANDARD.md` §9 |
 | Shared scenario and animation data | `docs/DEVELOPMENT-STANDARD.md` §1, §8, §15; `AOTG_COURT.scenarios` and the scenario constants it names |
 | Design and interface | `docs/PRODUCT-DESIGN-STANDARD.md` (§12 editorial, §13 visual identity) |
@@ -37,4 +37,4 @@ Read the parts that apply to the change before implementing it.
 - Never call `localStorage.clear()`. Do not change the storage keys (`bb-plays`, `ciq-bookmarks`, `ciq-prefs`), data formats or identifiers.
 - Do not remove or reinterpret approved basketball mechanics or instructional behavior as a side effect of software changes. Changing approved instructional copy, or adding curated drills, needs coach approval.
 - Publishing: GitHub Pages serves the `live` branch. Commits use the repository's own git identity; never change it. Do not push other branches or tags, and do not commit credentials, personal data or recovery archives.
-- The standalone Positioning Lab is kept outside the repository and is never published.
+- The standalone Basketball Lab (formerly the Positioning Lab; `~/Desktop/Basketball Lab/`) is kept outside the repository and is never published. It syncs AOTG's approved definitions with its own `sync.py`.

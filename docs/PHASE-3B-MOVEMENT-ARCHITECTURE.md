@@ -1,6 +1,6 @@
 # Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
 
-Status: **for coach review (2026-12-20).** Nothing here is built. This document does not change any standard. If it is approved, the decisions it records move into `DEVELOPMENT-STANDARD.md` §4 and §15.
+Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) is built in the Basketball Lab only and awaits coach review.
 
 Reviewed for this assessment:
 - `CLAUDE.md`;
@@ -184,3 +184,75 @@ The registry block would also be copied whole into the Lab, the same way the eng
 - **Two drawing implementations.** The Lab's court drawing is a copy. The pilot uses the Lab for geometry and numbers, and AOTG's real drawing for final visual approval. Making drawing a shared module is possible later, but it is large and not needed for the pilot.
 - **Smoothing change.** The new smoothing applies only to movement definitions. Existing plays keep today's curves, so nothing approved changes as a side effect.
 - **Stale roadmap note.** In `PRODUCT-BACKLOG.md`, the "Ball screen: reuses the approved Pistol ball screen…" bullet under Creating Advantages describes the first version. The later accuracy pass replaced it. Tidy it up when the roadmap is next edited.
+
+## 6. Pilot result (2026-12-20, for coach review)
+
+Built in the standalone Basketball Lab only (`~/Desktop/Basketball Lab/`). Nothing is integrated into AOTG.
+
+### Sync
+
+- The Lab no longer keeps its own court numbers, positions or positioning logic. `sync.py` copies them word for word from AOTG's `index.html`: the court constants, helpers, `AOTG_POS`, the court registry and the man defense.
+- Each copied block carries the AOTG commit and a sha256 per excerpt. The sync checks that the positioning engine is identical in both files, and stops if it is not.
+- Positioning mode works as before, but its alignments now come from the registry templates. The old five-out (top at 27.5) and the old four-out are gone.
+- The original Positioning Lab is backed up in `backup/`. The old `~/Desktop/Positioning Lab.html` is superseded.
+
+### Movement module
+
+`AOTGMovement` 0.1.0, with the definitions library `AOTG_MOVES`, in BEGIN/END blocks. It provides:
+- direct and bowed paths;
+- routes with plants and rounded turns;
+- screen spot and orientation measured from the defender;
+- semantic sides, so mirroring is exact;
+- event timing (`screen-set`, `live`) with `ease` and `accelerate` profiles;
+- `toPreview` for static diagrams, plus `at` and `toPhases` for animations, all reading the same points;
+- checks.
+
+The definition `ball-screen.high` keeps its reusable rules (params) separate from its 7th West specifics (scenario: registry names, the attack spot right of the nail, the setup offset).
+
+### Movement mode
+
+Movement mode shows the high ball-screen initiation, native and mirrored, as a static diagram or as playback. The proposed version and the approved version can be shown separately or overlaid, with waypoints marked: plant, turn, and the live point. Below the court are a checks table and a list of every difference from the approved version.
+
+### Results (native side; the mirrored side gives the same numbers)
+
+| | Approved | Proposed |
+|---|---|---|
+| Alignment, X1, screen spot (3.00 ft from X1), screen square to X1 | — | identical |
+| 5's approach: bow / weaving / overshoot | 1.00 ft / slight reverse bends under 1° at each end / 0 | 1.00 ft / none / 0 |
+| Screen orientation vs 5's arrival direction | 134° (independent) | 137° (independent) |
+| 1's setup step | 1.36 ft | identical |
+| 1 off the screen, closest to 5 (registry 2.4–2.8 ft) | 2.51 ft | 2.50 ft |
+| 1's drive after the plant: weaving / overshoot | a slight S-bend through the turn (2.6°, then 1.5°) / 0 | none / 0 |
+| Screen set / 1 first within 4 ft of the screen | 1.60 s / 1.97 s | 1.60 s / 1.94 s |
+| 1's speed at the live point | slows to a stop (ease in and out) | 1.5 × average (accelerating) |
+| Mirrored vs exact mirror | 0 | 0 |
+| Animated positions off the static path | 0.01 ft | 0.00 |
+
+### For coach review
+
+These differences go beyond rounding:
+- **5's approach:** one even curve with the same 1 ft bow. It sits up to 0.63 ft from the approved line, which bulges nearer the block.
+- **1's drive:** the same route, rounded inside its turns. It sits up to 0.26 ft from the approved path, and the live point moves by 0.24 ft.
+- **Timing:** 1 accelerates out of the turn instead of easing to a stop at the live point.
+
+Drawn through AOTG's own renderer in a scratch copy (never committed), the proposed main diagram looks almost identical to the approved one.
+
+### Approval status
+
+**Coach-approved on 2026-12-20, as drawn:**
+- the alignment;
+- the screen 3 ft from X1, in its path, with its orientation from X1;
+- 5's direct, slightly concave approach;
+- 1's setup step and tight use off the top shoulder;
+- the turn and attack right of the nail;
+- High Ball Screen's timing and live point.
+
+**Provisional:** the individual rule values (lift 0.6, bow 1 ft, clearance 2.5 ft, turn 5.6 / 0.5 ft, live at 35%, the setup offset).
+
+**Proposed in this pilot:** the curve rule and the accelerating drive.
+
+### Not covered
+
+- The man defense does not react in the pilot.
+- `toPhases` timing in AOTG would need a speed-profile option in `compile()`.
+- The roll, the outcomes and the other actions are later work.
