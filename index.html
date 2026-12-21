@@ -4928,10 +4928,10 @@ const NB7W={
     items:[['Move with the action.','Time your movement to complement penetration, screens and ball movement.'],['Make the defense work.','Create situations where defenders must account for multiple offensive threats at the same time.'],
       ['Create opportunities for others.','A screen, cut or relocation can create an advantage even when you never receive the ball.'],['Preserve spacing.','Movement should improve opportunities rather than take away space or bring additional defenders into the action.']],
     q:'How can I help create an advantage without the ball?',
-    compare:[['still','Stationary offense','1 drives and the weak side holds its spacing. X3 can help, stunt and recover; X4 can sink deeper or rotate. With no screens or cuts to handle, the defense can give the ball more attention.'],
-      ['screen','Screen down','As 1 drives, 3 screens down for 4. X3 has to choose between the drive and 3; X4 has to get through the screen while the ball comes at the lane.'],
-      ['backdoor','Potential backdoor','If X3 turns toward the drive, 3 can cut behind X3 to the rim. If 3 goes, 4 reads it and can lift into the space 3 leaves.'],
-      ['flare','Corner-to-wing flare','As 1 drives, 4 comes up from the corner and sets a flare screen on X3\'s way back to 3. 3 sets up the defender, plants and flares to whatever perimeter space the defense and the passing window allow. X4 has to stay with 4 or switch.']],
+    compare:[['still','Stationary offense','With little movement away from the ball, defenders can remain in comfortable help positions and devote more attention to penetration. They are not being challenged by additional cuts, screens or changing offensive threats.'],
+      ['screen','Screen down: curl or perimeter cut','As penetration develops, 3 screens for 4, who reads the defense and either curls into available interior space or comes off the screen for a perimeter scoring opportunity. X3 and X4 must account for the drive, recognize the screening action, track the cutter and communicate their responsibilities simultaneously.'],
+      ['backdoor','Backdoor & lift','If X3\'s attention shifts toward penetration, 3 may have an opportunity to cut behind the defense while 4 lifts into available space. Defenders must recognize the cutter, track changing perimeter threats and respond to the ball simultaneously.'],
+      ['flare','Corner-to-wing flare','As 1 penetrates, 4 screens for 3 to create perimeter separation. X3 and X4 must account for the drive, navigate the screening action, communicate and determine whether to recover or switch.']], /* coach copy 2026-12-20 */
     bs:{title:'Creating Advantages With Ball Screens', /* coach brief 2026-12-20 */
       main:['main','Initiate the advantage','5 comes across from the right block and sets a ball screen on X1. 1 sets up the defender, comes off the screen tight and attacks the middle.'],
       outcomes:[['roll','Pick & roll','5 rolls to the rim and 2 lifts. X5 has to help contain 1 and still get back to the roller.'],
@@ -4940,40 +4940,37 @@ const NB7W={
         ['strong','Strong-side help','If X2 tags the roller, 2 lifts and the pitch-back to 2 can open.']],
       note:{h:'The action away from the ball continues.',p:'A ball screen involves two players, but it creates opportunities for all five. As penetration develops, players away from the ball can screen, cut, lift or preserve spacing, creating additional scoring threats and making defensive help more difficult.',
         ex:'While 1 and 5 run the ball screen, 3 could screen down for 4, 4 could set a flare for 3, or 3 could go backdoor, depending on the defense. These happen with the ball screen, not after it.'}},
-    takeaway:{h:'Make the defense do more.',p:'When the ball moves or penetration develops, purposeful off-ball movement forces defenders to divide their attention. They must contain the ball, navigate screens, recognize cuts, communicate and adjust their responsibilities — often at the same time.',k:'The goal isn\'t more movement. It\'s more effective movement.'}},
+    takeaway:{h:'Make the defense do more.',p:'Defenders must see the ball and their assignment. Purposeful, simultaneous offensive movement challenges their ability to do both while also communicating, helping, recovering and adjusting responsibilities.',k:'The goal isn\'t more movement. It\'s more effective movement, at the right time.'}},
   read:{title:'Coaching Resources',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'}]}, /* Baseline Penetration off this page for now (coach 2026-12-18); the lesson stays in Basketball IQ. Return it here once it is refined to Help Defender Reads' standard (roadmap). Entry: {lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'} */
   court:{title:'Take It to the Court',note:'Develop and apply these principles in practice.',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
-/* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). Blue: offensive movement and opportunities (drawPotential);
-   rust: defensive potential movement and responsibilities (drawDefPot, as in the Foundations scenes). Every frame is the approved Help Defender Reads read
-   "Sinking into help: middle drive": its alignment, its drive (R3_DRV) and its defense, read from the frame itself (D), never moved to suit an action.
-   still: X3 helps toward the drive and recovers to 3 (the stunt-and-recover relationship of hrStunt); X4 rotates toward the rim.
-   screen: the lesson's screen down (LAB_SD_SCREEN, LAB_SD_BACK), 4's cut (LAB_SD_CUT) and X4 fighting over it (LAB_SD_OVER); X3 can help or switch to 4.
-   backdoor: R3_POT.backdoor behind X3 while X3 watches the ball (sight line), 4's lift into the wing 3 vacates (perim()), X4 helping on the cutter.
+/* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). The courts show the actions; the captions explain the defensive
+   load, so there is no defensive commentary on the courts and no defender arrows. Blue: offensive movement (drawPotential). Every frame is the approved Help
+   Defender Reads read "Sinking into help: middle drive": its alignment, its drive (R3_DRV) and its defense, never moved to suit an action.
+   screen: the approved Screen Down and Curl drills (MPS_PLAY, MPC_PLAY), whose 3 and 4 start at the exact mirror of this alignment, mirrored here (M):
+   Screen Down's screen and angle (one screen for both reads: the screener cannot know the read), the shared V-cut and plant, then two alternative reads
+   from the plant: Screen Down's perimeter cut (to its catch on the way up the wing, clear of 3's start) and Curl's curl (to the end of the curl, clear of the drive).
+   backdoor: R3_POT.backdoor, and 4's lift along the perimeter (perim()) toward the wing 3 vacates, stopped about 5 ft short so the two paths never meet;
+   X3's attention on the ball is a faint dotted sight line.
    flare: INTENTIONAL EXCEPTION (coach brief 2026-12-20, "correct the flare screen geometry now"). The Corner-to-Wing Flare drill's screen (MPW_PLAY)
    is set far from a defender who has sunk into help, so here the screen is placed on X3's own recovery line to 3, about 3.4 ft from X3, with the
-   screener's back toward the flare space (bar across X3's path). 3 sets up toward the screen, plants and flares to a registry spot (low wing), one
-   representative destination: the caption says the destination is read. The drill is unchanged; the shared flare and screen generation is roadmap work. The read lives in the original lesson (LAB_X 1). */
+   screener's back toward the flare space (bar across X3's path). 3 sets up toward the screen, plants and flares to one of two registry spots, the low
+   wing or the high wing, as alternative reads. The drill is unchanged; shared flare and screen generation is roadmap work.
+   The read lives in the original lesson (LAB_X 1), so LAB_X is pinned to it only while the frame is read. */
 function nbOffBallDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const keep=LAB_X;let R=null;try{LAB_X=1;const j=labLooks().findIndex(l=>l.label==='Sinking into help: middle drive');if(j>=0)R=labRead(j)}finally{LAB_X=keep}if(!R)return;
   const st=stateAt(R.c,R.T),D=defense(st.pos,st.ball,R.c.play.defense);if(st.ph)for(let n=1;n<=5;n++){const f=st.ph.defFrom[n],t=st.ph.defTo[n];if(f||t)D[n]=lerp(f||D[n],t||D[n],st.e)}
-  const O=st.pos,X3=D[3],X4=D[4],q=AOTG_COURT.pos,drive={p:1,kind:'cut',path:R3_DRV.slice(-3)},pv=[drive],dp=[],notes=[];let sight=null;
-  if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4;
-    dp.push([X3,[-3.9,18.6]],[X3,[-11.4,20.7],[-16,21.4]],[X4,[-9.4,8.4],[-4.6,8.8]]);
-    notes.push(['X3: Available to\nhelp and recover',X3[0]-1.4,X3[1]+6.2],['X4: Available to rotate',X4[0]+4.2,X4[1]-4.6])}
-  else if(kind==='screen'){pv.push({p:3,kind:'screen',path:LAB_SD_SCREEN,back:LAB_SD_BACK,label:'Screen down',dx:8.2,dy:.6},{p:4,kind:'cut',path:LAB_SD_CUT.path,label:'Cut',dx:-4.2,dy:-7.6});
-    dp.push([X4,...LAB_SD_OVER],[X3,[-3.9,18.6]],[X3,[-12.6,18.4]]);
-    notes.push(['X3: Help, recover\nor switch?',X3[0]-.8,X3[1]+5.6],['X4: Navigate the screen',X4[0]+4.6,X4[1]-4.6])}
-  else if(kind==='backdoor'){pv.push({...R3_POT.backdoor,label:'Backdoor (read)',dx:3.4,dy:3},{p:4,kind:'cut',path:perim(R3[4],R3[3]),label:'Lift (read)',dx:4.8,dy:-9});
-    sight=[X3,O[1]];dp.push([X4,[-9.6,8.2],[-6.6,8.8]]);
-    notes.push(['X3: Ball awareness vs.\ncutter awareness',X3[0]-.4,X3[1]+10.6],['X4: Potential help\non the cutter',X4[0]+5.4,X4[1]-5.2])}
-  else if(kind==='flare'){const u=[O[3][0]-X3[0],O[3][1]-X3[1]],L=Math.hypot(...u),k=[u[0]/L,u[1]/L],S=[X3[0]+k[0]*3.4,X3[1]+k[1]*3.4],set=[O[3][0]+2.5,O[3][1]-.6];
-    pv.push({p:4,kind:'screen',path:[[O[4][0]+3.2,O[4][1]+4.8],[(O[4][0]+3.2+S[0])/2,(O[4][1]+4.8+S[1])/2],S],back:k,label:'Flare screen',dx:1.6,dy:-3.2},
-      {p:3,kind:'cut',sharp:true,path:[set,[-19.6,17.6],[-20.4,13.6],q('low-wing','L')],label:'Flare',dx:-2.4,dy:2}); /* one representative destination; the caption says the flare is read */
-    dp.push([X3,[X3[0]-1.4,X3[1]+3],[S[0]-2,S[1]+3.6],[-15.8,23.4]],[X4,[-18,11]],[X4,[-11.8,14.6]]);
-    notes.push(['X3: Help or recover\nthrough the screen?',X3[0]+2.4,X3[1]+6.8],['X4: Stay connected\nor switch?',X4[0]+5.4,X4[1]-5.2])}
+  const O=st.pos,X3=D[3],q=AOTG_COURT.pos,M=p=>[-p[0],p[1]],drive={p:1,kind:'cut',path:R3_DRV.slice(-3)},pv=[drive];let sight=null;
+  if(kind==='still'){drive.label='Drive';drive.dx=2.6;drive.dy=-1.4}
+  else if(kind==='screen'){const P0=MPS_PLAY.phases,mv=(ps,i,n)=>(ps[i].moves||[]).find(m=>m.p===n),sc=mv(P0,0,3),v=[...mv(P0,0,4).path,...mv(P0,1,4).path].map(M),
+      cut=mv(P0,2,4).path.slice(0,2).map(M),curl=mv(MPC_PLAY.phases,2,4).path.map(M);
+    pv.push({p:3,kind:'screen',path:sc.path.map(M),back:M(sc.back)},{p:4,kind:'cut',sharp:true,path:[...v,...cut],label:'Perimeter cut',dx:.6,dy:2.8},{p:4,kind:'cut',sharp:true,path:[...v,...curl],label:'Curl',dx:1.2,dy:-2})}
+  else if(kind==='backdoor'){const lift=perim(R3[4],R3[3]).filter(p=>Math.hypot(p[0]-R3[3][0],p[1]-R3[3][1])>5);
+    pv.push({...R3_POT.backdoor,label:'Backdoor',dx:3.6,dy:2.4},{p:4,kind:'cut',path:lift,label:'Lift',dx:-2.8,dy:-1.6});sight=[X3,O[1]]}
+  else if(kind==='flare'){const F=MPW_PLAY.phases,sc=(F[0].moves||[]).find(m=>m.p===4),u=[O[3][0]-X3[0],O[3][1]-X3[1]],L=Math.hypot(...u),k=[u[0]/L,u[1]/L],S=[X3[0]+k[0]*3.4,X3[1]+k[1]*3.4],set=[O[3][0]+2.5,O[3][1]-.6];
+    pv.push({p:4,kind:'screen',path:[[O[4][0]+3.2,O[4][1]+4.8],[(O[4][0]+3.2+S[0])/2,(O[4][1]+4.8+S[1])/2],S],back:k},
+      {p:3,kind:'cut',sharp:true,path:[set,[-19.6,17.6],[-20.4,13.6],q('low-wing','L')],label:'Flare',dx:-2.4,dy:2},{p:3,kind:'cut',sharp:true,path:[set,[-19.8,23.2],q('high-wing','L')]})}
   const extra=x=>{if(sight){x.save();x.strokeStyle=VIS.note.def;x.globalAlpha=.7;x.lineWidth=.14;x.setLineDash([.25,.45]);x.lineCap='round';const a=sight[0],b=sight[1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=[(b[0]-a[0])/l,(b[1]-a[1])/l];
-      x.beginPath();x.moveTo(a[0]+e[0]*1.7,a[1]+e[1]*1.7);x.lineTo(b[0]-e[0]*2,b[1]-e[1]*2);x.stroke();x.restore()} /* X3's attention on the ball */
-    dp.forEach(p=>drawDefPot(x,p));notes.forEach(([t,a,b])=>noteText(x,t,a,b,'def'))};
+      x.beginPath();x.moveTo(a[0]+e[0]*1.7,a[1]+e[1]*1.7);x.lineTo(b[0]-e[0]*2,b[1]-e[1]*2);x.stroke();x.restore()}}; /* X3's attention on the ball */
   fdnCourt(cv,()=>draw(cv,R.c,R.T,{def:true,paths:false,focus:1,preview:pv,extra}))}
 /* Creating Advantages With Ball Screens (7th West, coach brief 2026-12-20). Alignment from the court registry: 1 halfway between the left high wing and
    the left wide slot (depth beyond the arc), 2 left corner, 3 right wing, 4 right corner, 5 right block. All five defenders come from the positioning

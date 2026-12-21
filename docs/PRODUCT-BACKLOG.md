@@ -229,6 +229,11 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - **Defense:** every frame keeps the defense from the Help Defender Reads read; no defender is moved to suit an action. X4's over-the-screen path in Screen down is the lesson's `LAB_SD_OVER`.
   - **Intentional exception, the flare screen:** the screen is placed on X3's recovery line to 3, about 3.4 ft from X3, with the bar across that path. This is authored in `nbOffBallDraw`, as the coach asked for it now. The **Corner-to-Wing Flare drill (`MPW_PLAY`) has the same problem**: its screen sits far from a defender in help. It is unchanged, and it should be reviewed with the shared screen and flare work.
   - **Internal notes:** the source line ("same alignment… not yet coach-approved") was removed from the page. Technical references live here and in the code comments.
+- **Simplified 2026-12-20 (coach brief):** the courts show actions only. There is no defensive commentary or defender arrows on them; the coach's captions explain the defensive load.
+  - **Screen down:** now uses the approved Screen Down and Curl drills (mirrored), not Help Defender Reads' screen down. That means Screen Down's screen and angle, the V-cut and plant, and two alternative reads: the perimeter cut (to its catch on the way up the wing) and the curl.
+  - **Backdoor & lift:** separate paths. The lift stops about 5 ft short of 3's start so the two paths never meet.
+  - **Flare:** two alternative destinations, the low wing and the high wing.
+  - **Known limits of static frames:** the screener (3 in Screen down, 4 in the flare) is still drawn at its starting spot, so cuts into the vacated space are shortened, and the high-wing flare is short. Showing the screener at the screen, with a ghost of its starting spot, needs a shared frame-state option.
 - **Unresolved movement and screening work (future shared development, GDE-compatible; not to be fixed locally on this page):**
   - direct, purposeful approaches to screening locations;
   - screen locations and angles relative to actual defender positioning and anticipated movement;

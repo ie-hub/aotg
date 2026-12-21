@@ -4,6 +4,26 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: off-ball diagrams simplified, takeaway updated (coach review)
+
+7th West's four Playing Without the Ball diagrams and the red takeaway only.
+
+- **Courts show the actions; captions explain the defense.** The rust on-court commentary and the defender arrows are removed. The defender markers, the blue paths and short action labels stay.
+- **Stationary offense:** only 1's drive; the defenders are in their help positions from the read.
+- **Screen down: curl or perimeter cut:** from the approved Screen Down and Curl drills, mirrored (their 3 and 4 start at the exact mirror of this alignment):
+  - Screen Down's screen and angle;
+  - the V-cut and plant;
+  - two alternative reads from the plant, the perimeter cut and the curl (to the end of the curl, clear of the drive).
+- **Backdoor & lift:** separate paths, starts and arrowheads. The lift (`perim()`) stops short of 3's start. The faint sight line from X3 to the ball stays.
+- **Corner-to-wing flare:** the screen stays on X3's recovery line (the documented exception). Two alternative flare destinations, the low wing and the high wing. No defender arrows and no "caught inside".
+- **Captions and takeaway:** the coach's descriptions for all four diagrams, and the takeaway rewritten to the coach's copy ("Defenders must see the ball and their assignment…"). The takeaway stays beneath both teaching subsections.
+- **Roadmap:** the static-frame limits are recorded: screeners drawn at their starting spots, shortened cuts into vacated space, and the short high-wing flare.
+- **Validated:**
+  - the four diagrams at 1100 and 1440 px;
+  - the takeaway text;
+  - after a visit to Help Defender Reads V2 (`LAB_X` restored);
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: Creating Advantages With Ball Screens (coach review)
 
 7th West only.
