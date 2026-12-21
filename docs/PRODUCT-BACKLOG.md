@@ -327,11 +327,12 @@ A temporary branch from the roadmap, in the private Basketball Lab only. Design:
 - **Extended runs (60 sequences, 3 minutes each):** 58 different openings; players 1 to 4 each start 22 to 25% of ball actions, 5 starts 6%; no unplanned contact; no perimeter move through the three-point area; two or more off-ball players in the lane 0.2% of the time.
 - **Known problems, for the coach's review:**
   - Most movement is provisional or adapted: about 1% of actions are exactly an approved definition with its own players and spot.
-  - A ball action starts about every 1.6 s. This may be too quick for a teaching picture.
-  - A handler can wait up to 3 s when every outlet is still moving.
+  - Pace: slowed at the coach's request (0.1.1). A ball action now starts about every 2.5 s (was 1.6 s).
+  - A handler can wait up to 4.8 s when every outlet is still moving (3 s before the slower pace).
   - From the approved start nobody is one pass away on the wing, so a wing entry comes after a short dribble or a fill.
   - 5 is the only screener for the ball and never posts up for a pass.
   - With no defense, cuts and backdoors are chosen from spacing, not from how a defender plays. The screens use the module's assumed defender position.
+- **Coach review 2026-12-21: not accepted.** The coach will provide updates; no further work until then.
 - **Next, only if approved:** coach review of the provisional movements; more of the brief's action list; then defense, decisions and scoring under Phase 5.
 
 ## Hidden pages (recorded 2026-12-20)

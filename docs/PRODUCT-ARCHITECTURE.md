@@ -197,7 +197,7 @@ The first pilot of the Action Engine is a Continuous Motion mode in the private 
 |---|---|---|
 | Positioning | Where players should be | `AOTG_COURT`, `AOTG_POS` |
 | Movement | How players move | `AOTGMovement`, `AOTG_MOVES` |
-| Action | Which actions are eligible, chosen and coordinated | `AOTGAction` 0.1.0 (Lab only, BEGIN/END block) |
+| Action | Which actions are eligible, chosen and coordinated | `AOTGAction` 0.1.1 (Lab only, BEGIN/END block) |
 
 - **One timeline.** The engine keeps a list of moves and ball events. An action starts from the players' actual positions, and its end is the next action's start.
 - **One state.** `state(t)` gives the ball, each player's position, velocity and current move, screens, active actions and spacing conflicts. The Lab's drawing code reads only this. A future defense or decision layer would read the same thing.

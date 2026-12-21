@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-21 — Continuous Motion prototype slowed (Basketball Lab only)
+
+- Coach review: the first version is not accepted; updates to follow. At the coach's request the pace is slower (Action Engine 0.1.1): slower provisional movement and longer reads. Approved movement timing is unchanged.
+
 ## 2026-12-21 — Action Engine: Continuous Motion prototype (Basketball Lab only)
 
 - **Experimental, for coach review:** a third Lab mode, Actions, generates a continuous five-player offense from the approved High Ball Screen start. Not in AOTG; the application is unchanged.
