@@ -4,6 +4,15 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Phase 3B.1: shared movement architecture assessment (for review)
+
+- **New `docs/PHASE-3B-MOVEMENT-ARCHITECTURE.md`:** an assessment and recommendation only.
+  - **The gaps it records:** no shared movement module; path smoothing that can overshoot; sharp cuts that are all or nothing; phase-only timing; static diagram paths authored separately from animations; four local mirrors. It also notes that the Positioning Lab still tests the old five-out spots.
+  - **What it recommends:** grow the Lab into a modular Basketball Lab, starting with a Movement mode, with a new self-contained movement module (`AOTGMovement`) on the same workflow as the positioning engine.
+  - **The pilot it proposes:** the high ball-screen initiation alone.
+- **Roadmap:** points to the new document.
+- **Unchanged:** the app and the Positioning Lab.
+
 ## 2026-12-20 — Noblesville 7th West: High Ball Screen activity, Actions & Live Play description
 
 - **New activity, High Ball Screen,** in Actions & Live Play beside Zoom, Pistol and High Entry (7th West only).

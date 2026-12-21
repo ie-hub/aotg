@@ -1,0 +1,186 @@
+# Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
+
+Status: **for coach review (2026-12-20).** Nothing here is built. This document does not change any standard. If it is approved, the decisions it records move into `DEVELOPMENT-STANDARD.md` §4 and §15.
+
+Reviewed for this assessment:
+- `CLAUDE.md`;
+- `DEVELOPMENT-STANDARD.md` §4, §11 and §15;
+- `BASKETBALL-CURRICULUM-STANDARD.md` §8–§11 and §14;
+- `PRODUCT-BACKLOG.md` (the registry migration phases, the 7th West section and the GDE);
+- the court registry `AOTG_COURT`;
+- the positioning engine `AOTGPositioning`;
+- the standalone Positioning Lab (read only);
+- the movement, path, drawing and animation code in `index.html`.
+
+---
+
+## 1. What exists today
+
+### Positions and defense: in good shape
+
+- **The court registry** (`AOTG_COURT`, between BEGIN/END markers) holds named spots, sides, offsets and alignment templates. Its block has no page or drawing code; it only names a few scenarios for reference.
+- **The positioning engine** (`AOTGPositioning` 1.1.0) is self-contained and versioned. It is developed in the Lab and copied into AOTG whole. This workflow works, and it is the model for everything below.
+
+### Movement: the gap
+
+Movement has no equivalent of the registry or the engine.
+
+| What | Where it lives now | Problem |
+|---|---|---|
+| Path smoothing | `sample()`: a smooth curve through every waypoint | It can overshoot and bulge between waypoints. That is why authors add extra waypoints to hold a path down, the opposite of the "few meaningful waypoints" principle. |
+| Sharp cuts | `sharp:true`, which uses `densify()` (straight segments) | All or nothing. A path cannot be a plant followed by a smooth curve, which is the shape the coach keeps asking for. |
+| Animation | `compile()` / `stateAt()`: each phase has one duration, each move has one `delay` and the same ease | No speed profile, so there is no visible acceleration out of a plant. Timing is relative to a phase, not to an event such as "screen set" or "1 turns the corner". |
+| Static diagrams | `drawPotential()` and `drawPotBall()` | Paths are drawn separately from the animation, from separately authored `preview` paths. Potential dribbles draw straight segments and take no label. |
+| Screens | `t:'screen'` with an authored `back` | The orientation is correctly separate from the approach (Curriculum §10), but every screen spot is a hand-placed coordinate. Only the 7th West diagrams measure a screen's spot from the defender: the ball screen, and the flare screen in the off-ball comparison. |
+| Mirroring | none shared | It is reimplemented locally: the 7th West `M=p=>[-p[0],p[1]]`, `nbBallScreenGeom(side)`, the V2 canvas mirror and the registry's L/R. |
+| Off-ball destinations | authored by hand per play | They are meant to be relational (§4, Dynamic Offensive Positioning), but there is no helper. |
+
+**The one working example of the target design** is `nbBallScreenGeom`, built for the 7th West ball screens. It is one geometry that:
+- starts from registry positions;
+- places the screen relative to the engine's X1 and the attack direction, facing X1, independent of the approach;
+- uses one setup step and a single curve off the screen;
+- mirrors to either side;
+- feeds both a static diagram (Creating Advantages With Ball Screens) and an animation (High Ball Screen).
+
+It proved the approach works: the static diagram and the animation can no longer disagree. It is still local code, not a reusable library.
+
+### The Positioning Lab
+
+The Lab is one offline file, 23 KB. It holds:
+- the engine block, identical to AOTG's;
+- its own copy of AOTG's court drawing;
+- two hard-coded alignments;
+- dragging, help settings and Copy coordinates.
+
+Its interface comment already plans later "steps" for ball movement, timing, screens and handoffs. Three findings matter here:
+- **Old alignments:** the Lab's five-out is the old `FIVE_OUT` (top at 27.5), which the registry lists in `AOTG_COURT.legacy`. The Lab does not test against the registry's refined spots.
+- **Drawing drift:** its court drawing is a copy, so what the Lab shows can drift from what coaches see.
+- **No movement:** it has no movement, timing or animation.
+
+### Movement and screening issues from 7th West
+
+These are recorded in `PRODUCT-BACKLOG.md`:
+- direct or slightly concave approaches;
+- screen spot and angle relative to the defender;
+- convincing V-cuts, plants and changes of direction;
+- tight paths off screens;
+- flares with variable destinations (the flare-screen exception);
+- backdoor support;
+- screener relocation;
+- offense–defense coordination;
+- static diagrams that match animations.
+
+Almost all of them trace back to the gaps above: no mixed sharp-and-smooth path, no relative destinations, no shared geometry between diagrams and animations, and no environment to test movement on its own.
+
+## 2. Options for the Lab
+
+| Option | For | Against |
+|---|---|---|
+| **1. Lab stays positioning-only; movement is built and tested inside AOTG** | Smallest change | Movement experiments would happen in the published app or in ad-hoc copies, against the rule that AOTG carries no development harness (§4). Positioning and movement are tested apart, but movement depends on defender positions. |
+| **2. Lab becomes a modular Basketball Lab (Positioning, Movement, Actions, later Dynamics)** | One development environment. Each mode uses the same engine, registry and movement modules as AOTG. Movement can be tested against live engine defense. This is where the GDE would grow, without authorizing it now. | The Lab file grows, so it needs clear mode boundaries. The approved Positioning mode must stay unchanged. |
+| **3. Lab stays separate; a second lightweight movement tester** | Each tool stays small | Two development files would each carry copies of the engine, registry and drawing, with twice the copies to keep identical and twice the drift. Movement still needs positioning, so the tester would end up rebuilding the Lab. |
+
+**Recommendation: Option 2, built in steps.**
+- Positioning becomes the first mode, unchanged. Movement is added as a second mode in the pilot.
+- Actions and Dynamics stay as planned names only until a brief authorizes them.
+- The file stays outside the repository and is never published, as now. Renaming it to "Basketball Lab" can wait until the Movement mode is approved.
+
+## 3. Recommended architecture
+
+Use the pattern that already works: self-contained, versioned modules with identical text in the Lab and in `index.html`. Each is changed only in the Lab and integrated whole after coach approval.
+
+```
+AOTG_COURT        registry (exists)       named spots, sides, templates
+AOTGPositioning   engine (exists, 1.1.0)  defender placement
+AOTGMovement      NEW, pure geometry      movement definitions -> resolved paths + timing
+  (no page, drawing or global state; court, positions and defenders are passed in)
+        |
+        +-- toPhases()   -> compile() moves (animations, practice activities)
+        +-- toPreview()  -> drawPotential() items (static diagrams)
+        +-- (later) the GDE reads the same definitions and resolver
+```
+
+The registry block would also be copied whole into the Lab, the same way the engine is. The Lab then tests real named positions, and its legacy alignments retire.
+
+### How the brief's requirements map onto it
+
+- **Named starting positions and relative destinations.**
+  - A movement definition starts from registry names (`'block','R'`), never raw coordinates.
+  - A destination is either a named spot, or relative to something: a defender ("3 ft from X1, in its path"), the ball ("the drive's depth"), a teammate or space.
+  - The resolver turns these into coordinates from the current positions and the engine's defense.
+  - The reason for each relative rule is stored with the definition, as §4 already requires for hand-authored paths.
+- **Direct and slightly concave paths.** One primitive: a direct leg with a bounded bow (for example, at most 1–1.5 ft off the straight line, curving one way only). It cannot weave or overshoot by construction.
+- **Purposeful curvature, setup steps and plants.**
+  - Waypoints carry a role: `setup`, `plant`, `via` (pass through) or `end`.
+  - A `plant` is a sharp corner, and the legs on either side curve smoothly. This mix is what `sharp:true` cannot do.
+  - The smoothing switches to a curve that cannot overshoot or loop. Today's `sample()` stays for every existing play; nothing old changes.
+- **Movement timing.**
+  - Each leg has a start that is either a time in its phase or an event ("screen set", "turns the corner").
+  - Each leg has a speed profile: steady, or accelerate after a plant.
+  - The output still fits `compile()`, so every animation keeps working.
+  - Events also make simultaneous off-ball movement (§4) explicit: "start as the screen is set", not after it.
+- **Screen orientation independent of approach.** A screen leg has an approach (a direct leg) and a separate placement-and-orientation rule:
+  - relative to the defender's position and recovery route and the user's intended direction;
+  - otherwise an authored angle, as Curriculum §10 allows until the GDE.
+  - The 7th West ball screen is the reference case.
+- **Mirroring.**
+  - One `mirror(definition)` at the definition level: L/R names swap, x and direction vectors negate, the handedness note flips.
+  - It is resolved before drawing, so diagrams, animations and practice activities all mirror the same way.
+  - It retires the four local mirrors as each consumer migrates.
+- **Shared geometry between diagrams and animations.**
+  - One resolved movement produces both outputs.
+  - A static diagram is the animation's frame at a named moment, plus the potential paths from that moment.
+  - No separate "preview" path is authored.
+- **Visual validation and coach approval.** The Lab's Movement mode shows:
+  - the resolved paths, with waypoint roles marked;
+  - the engine's defense;
+  - the screen bar and orientation;
+  - a scrubber and the key frames;
+  - a mirror toggle;
+  - numeric checks: closest distance between the user and the screener, separation, how far a path strays from the straight line, changes of curve direction, overshoot.
+
+  The checks support the coach's review; they do not replace it. Coach approval is recorded as a module version in the changelog, then integrated by replacing the whole block. After integration, validation is repeated in AOTG's own drawing on the local preview, before anything is committed for publishing.
+- **Preventing duplicate movement logic.**
+  - Approved movements live in one named library, for example `AOTGMovement.defs['ball-screen.high']`, and consumers refer to them by id.
+  - Local path code that still exists is listed in a legacy list, like `AOTG_COURT.legacy`, and migrates only through the phased plan.
+  - The §15 checklist gains one line: "Is there a movement definition for this already?"
+
+## 4. Recommended smallest pilot (Phase 3B.1)
+
+**Scope: one action, the high ball-screen initiation.** It is the best pilot because:
+- it is already approved;
+- its geometry is already isolated (`nbBallScreenGeom`);
+- it has two live consumers (the Creating Advantages diagrams and the High Ball Screen animation);
+- it exercises almost every requirement: a named start, a relative screen spot, orientation independent of approach, a slightly concave approach, a setup step and a curve, live-point timing, mirroring, and one geometry for a diagram and an animation.
+
+**Steps (each after approval of the one before):**
+1. **In the Lab only:**
+   - copy the registry block;
+   - write `AOTGMovement` 0.1.0 with just three primitives (direct leg with bow, setup or plant then curve, and screen placement and orientation from a defender), plus `mirror`, `toPhases` and `toPreview`;
+   - add a Movement mode with this one action, both sides, and the numeric checks;
+   - leave Positioning mode untouched.
+2. **Equivalence check:** the module's output for this action should match today's approved geometry within a small tolerance. Any difference is shown to the coach as a proposed improvement, not slipped in.
+3. **Coach review in the Lab.**
+4. **Integration** (separate brief):
+   - copy the approved block into `index.html`;
+   - `nbBallScreenGeom` becomes a thin call to it;
+   - check both 7th West consumers by screenshot against the approved images.
+5. **Record** the decisions in the standards and the remaining migrations in the roadmap.
+
+**Out of the pilot:**
+- other lessons and drills;
+- `sample()` and `compile()` themselves;
+- defensive movement;
+- ball-screen coverage;
+- the GDE.
+
+**Decisions for the coach:**
+- **Lab direction:** approve Option 2 (a modular Basketball Lab) or choose another.
+- **Pilot action:** approve the high ball screen as the pilot action.
+- **Changes from the approved geometry:** if the module would change the approved geometry at all, should any difference be held for review (recommended), or may a small tolerance be accepted?
+
+## 5. Risks and notes
+
+- **Two drawing implementations.** The Lab's court drawing is a copy. The pilot uses the Lab for geometry and numbers, and AOTG's real drawing for final visual approval. Making drawing a shared module is possible later, but it is large and not needed for the pilot.
+- **Smoothing change.** The new smoothing applies only to movement definitions. Existing plays keep today's curves, so nothing approved changes as a side effect.
+- **Stale roadmap note.** In `PRODUCT-BACKLOG.md`, the "Ball screen: reuses the approved Pistol ball screen…" bullet under Creating Advantages describes the first version. The later accuracy pass replaced it. Tidy it up when the roadmap is next edited.

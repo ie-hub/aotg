@@ -261,6 +261,7 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - offense only, like the other actions;
   - the mirrored version (`hbsPlay(n,'R')`) exists but is not shown;
   - the other actions have no 5-on-5 animations, per the coach.
+- **Phase 3B.1 assessment (2026-12-20, awaiting coach review):** the recommended architecture and smallest pilot are in `PHASE-3B-MOVEMENT-ARCHITECTURE.md`. Nothing is built.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
   - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;
   - potential dribbles (`drawPotBall`) that take labels and smooth curves, which they currently do not;
