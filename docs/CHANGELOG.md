@@ -4,6 +4,10 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: Take It to the Court note removed
+
+- Removed the note "Develop and apply these principles in practice." beside the Take It to the Court heading (coach request). The heading, groups and cards are unchanged.
+
 ## 2026-12-20 — Noblesville 7th West: shared alignment for the four off-ball diagrams
 
 7th West's four Playing Without the Ball diagrams only. The ball-screen subsection and the registry are unchanged.
