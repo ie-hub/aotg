@@ -4,7 +4,7 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
-## 2026-12-21 — High Ball Screen: the drive runs to the attack target (`ball-screen.high` 0.2.0, for coach review)
+## 2026-12-21 — High Ball Screen: the drive runs to the attack target (`ball-screen.high` 0.2.0, approved)
 
 - **Shared definition, changed in the Basketball Lab and integrated by copying the block:** live play begins at the attack target shown in Creating Advantages With Ball Screens (was 35% of the way from the corner turn). The drive takes 1.8 s (was 1.2) for 21.4 ft (was 14.6), so the speeds stay about the same. 4-on-4 and 5-on-5, native and mirrored, all read it.
 - **Unchanged:** setup step, screen spot and angle, clearance and paths; all static diagrams, including the four outcomes; the other actions.

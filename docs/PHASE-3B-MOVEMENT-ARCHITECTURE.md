@@ -1,6 +1,6 @@
 # Phase 3B.1: Shared Movement Architecture, Assessment and Recommendation
 
-Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21 and integrated into AOTG the same day (§7); the integrated movement geometry was then approved, with one refinement (§8), which awaits coach review.
+Status: **direction approved by the coach (2026-12-20)**, with refinements: Option 2; sync the Lab from AOTG before Movement mode; the high ball screen as the pilot; no general tolerance. The workflow decisions are now in `DEVELOPMENT-STANDARD.md` §4. The pilot (§6) was approved by the coach on 2026-12-21 and integrated into AOTG the same day (§7); the integrated movement geometry was then approved, with one refinement (§8), approved by the coach on 2026-12-21.
 
 Reviewed for this assessment:
 - `CLAUDE.md`;
@@ -298,7 +298,7 @@ Drawn through AOTG's own renderer in a scratch copy (never committed), the propo
 - **Other movement:** other actions, lessons and practice animations keep their own movement until their migration phases (roadmap inventory).
 - **Potential dribbles** still take no labels.
 
-## 8. `ball-screen.high` 0.2.0: live play at the attack target (2026-12-21; for coach review)
+## 8. `ball-screen.high` 0.2.0: live play at the attack target (approved by the coach 2026-12-21)
 
 The coach approved the integrated geometry and asked for 1's scripted drive in High Ball Screen to reach the attack destination shown in Creating Advantages With Ball Screens. Changed in the Lab's shared definition, then integrated by copying the block; there is no local override. The module code stays 0.1.0.
 
@@ -316,6 +316,6 @@ The coach approved the integrated geometry and asked for 1's scripted drive in H
 
 **Validated in AOTG:** 4-on-4 and 5-on-5, native and mirrored, end exactly where the static path ends, with no gap between the animated and static paths. All 13 static diagrams, including the four outcomes, draw identically before and after (drawing commands and pixels). Zoom, Pistol (three-player and 4-on-4), High Entry and Snap positions are identical throughout playback.
 
-**Copy:** the live note now reads "as 1 attacks the middle" (was "as 1 turns the corner"), since live play no longer starts at the turn. For coach approval.
+**Copy:** the live note now reads "as 1 attacks the middle" (was "as 1 turns the corner"), since live play no longer starts at the turn. Approved.
 
 **Note:** 1 arrives at speed and is then held at the live point, because nothing after it is scripted.
