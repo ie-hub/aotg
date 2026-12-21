@@ -2554,7 +2554,8 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbLCol ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px 20px}
 #noblesvilleView .nbLCol li{border-top:1px solid var(--line);padding-top:6px}
 #noblesvilleView .nbC{background:#E2DCCF;color:#111111;--ink:#111111;--mute:#5B5953;--line:rgba(17,17,17,.14)}
-#noblesvilleView .nbC .oaGrid{margin-top:0;border-top:0;padding-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:none;row-gap:clamp(22px,2.6cqi,34px)} /* each group spreads evenly across the width, wrapping at practical court sizes */
+#noblesvilleView .nbC .oaGrid{margin-top:0;border-top:0;padding-top:0;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;row-gap:clamp(22px,2.6cqi,34px)} /* each group spreads evenly across the width, wrapping at practical court sizes */
+@container (max-width:1120px){#noblesvilleView .nbC .oaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (max-width:560px){#noblesvilleView .nbC .oaGrid{grid-template-columns:minmax(0,1fr)}} /* four activities a row: 4, 2 or 1 across, never one alone */
 #noblesvilleView .nbGrp+.nbGrp{margin-top:clamp(28px,3.4cqi,46px)}
 #noblesvilleView .nbGrpH{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-top:1px solid var(--line);padding-top:10px;margin:0 0 clamp(12px,1.4cqi,18px)}
 #noblesvilleView .nbGrpH h3{font:clamp(20px,1.8cqi,24px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0}
@@ -2566,7 +2567,8 @@ body.v3 .rcom .cmute{margin-top:8px}
 #noblesvilleView .nbC .oaC h2{font-size:clamp(26px,2.4cqi,34px)}
 #noblesvilleView .nbC .oaC .oaP{font-size:14px;margin-bottom:10px}
 #noblesvilleView .nbC .oaCourt{background:#EAE5DA}
-:is(#noblesvilleView .nbC,#labV2 .v2Court2) .oaC>.oaBar{margin-left:calc(100% / 52 - 10px)} /* coach 2026-12-18: the Play icon lines up with the court's left sideline, 1 ft (1/52 of the canvas width) inside the canvas; -10px is the button's own padding */
+:is(#noblesvilleView .nbC,#labV2 .v2Court2) .oaC>.oaBar{margin-left:calc(100% / 52 - 10px)}
+#noblesvilleView .nbC .oaC>.oaBar{flex-wrap:wrap} /* High Ball Screen's two options wrap rather than overflow at four across */ /* coach 2026-12-18: the Play icon lines up with the court's left sideline, 1 ft (1/52 of the canvas width) inside the canvas; -10px is the button's own padding */
 #noblesvilleView .nbC .oaAct .v2Link{min-height:30px;padding:0;border:0;background:none;color:#111111;font:600 14px/1.3 Manrope,system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
 
 </style>
@@ -4942,7 +4944,7 @@ const NB7W={
         ex:'While 1 and 5 run the ball screen, 3 could screen down for 4, 4 could set a flare for 3, or 3 could go backdoor, depending on the defense. These happen with the ball screen, not after it.'}},
     takeaway:{h:'Make the defense do more.',p:'Defenders must see the ball and their assignment. Purposeful, simultaneous offensive movement challenges their ability to do both while also communicating, helping, recovering and adjusting responsibilities.',k:'The goal isn\'t more movement. It\'s more effective movement, at the right time.'}},
   read:{title:'Coaching Resources',note:'Interactive reads: play off penetration.',items:[{lab:'help-defender-reads-v2',rule:'OA-R003',title:'Help Defender Reads'}]}, /* Baseline Penetration off this page for now (coach 2026-12-18); the lesson stays in Basketball IQ. Return it here once it is refined to Help Defender Reads' standard (roadmap). Entry: {lab:'baseline-penetration',rule:'OA-R001',title:'Baseline Penetration'} */
-  court:{title:'Take It to the Court',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
+  court:{title:'Take It to the Court',from:'Help Defender Reads',titles:{'Movement & Execution':'Movement & Execution & Shooting'} /* displayed heading on 7th West only (coach 2026-12-18); the group key stays */,groups:{'Movement & Execution':'Build the screening, cutting and timing that connected offense depends on.','Actions & Live Play':'Start an action, then read the defense and respond together. Each action can also be used to initiate 5-on-5 play, with additional emphasis on spacing, weak-side awareness and purposeful movement.'}}}; /* the same drills as Help Defender Reads' Take it to the court (hdrCourt), not a list of its own */
 /* Playing Without the Ball: four-diagram comparison (7th West, coach briefs 2026-12-20). The courts show the actions; the captions explain the defensive
    load, so there is no defensive commentary on the courts and no defender arrows. Blue: offensive movement (drawPotential). All four share one starting
    alignment (NB_OFFBALL_START, coach 2026-12-20): 1 at the registry right high wing, 2 at the registry right low wing (more separation from 1, room to lift
@@ -4998,7 +5000,9 @@ function nbGhost(x,p,def,num){x.save();x.setLineDash([.35,.3]);x.lineWidth=.14;i
 function nbMoveLine(x,a,b,def,via){const pts=[a,...(via||[]),b],n=pts.length,q=pts[n-2],l=Math.hypot(b[0]-q[0],b[1]-q[1]),r=(def?VIS.def.r:VIS.player.r)+.35,e=[b[0]-(b[0]-q[0])/l*r,b[1]-(b[1]-q[1])/l*r];
   if(def){drawDefPot(x,[...pts.slice(0,-1),e]);return}const sm=trimEnd(sample([...pts.slice(0,-1),e]),0).slice(),s0=trimEnd(sm.slice().reverse(),VIS.player.r+.2).reverse(),P=VIS.potential;
   x.save();x.strokeStyle=x.fillStyle=P.color;x.lineWidth=P.lw;x.lineCap=x.lineJoin='round';x.setLineDash(P.dash);x.beginPath();s0.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);arrowHead(x,s0[Math.max(0,s0.length-3)],s0[s0.length-1]);x.restore()}
-function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+/* The one ball-screen initiation geometry (coach briefs 2026-12-20): Creating Advantages With Ball Screens (nbBallScreenDraw) and the High Ball Screen
+   activity (hbsPlay) both read it, so neither has its own copy. Built with 1 on the left; side 'R' mirrors every point and direction. */
+function nbBallScreenGeom(side){
   const q=AOTG_COURT.pos,B=NB_BS,hw=q('high-wing','L'),ws=q('wide-slot','L'),P1=[(hw[0]+ws[0])/2,(hw[1]+ws[1])/2],
     start={1:P1,2:q('corner','L'),3:q('wing','R'),4:q('corner','R'),5:q('block','R')},D0=defense(start,{x:P1[0],y:P1[1],h:1},'man'),X1=D0[1];
   const dv=[B.end[0]-P1[0],B.end[1]-P1[1]],dl=Math.hypot(...dv),d=[dv[0]/dl,dv[1]/dl],n=[-d[1],d[0]],uv=[d[0]+n[0]*.6,d[1]+n[1]*.6],ul=Math.hypot(...uv),u=[uv[0]/ul,uv[1]/ul],S=[X1[0]+u[0]*3,X1[1]+u[1]*3], /* in X1's path as X1 follows 1 toward the middle: 3 ft off X1, lifted off the drive line toward 1's side */
@@ -5006,6 +5010,13 @@ function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.widt
     drive=[setup,...sample([setup,off,[off[0]+d[0]*5.6-n[0]*.5,off[1]+d[1]*5.6-n[1]*.5],B.end]).slice(1)], /* one short setup step, then one continuous curve: shoulder to shoulder past 5 (2.7 ft off the screen, on the side away from X1), turning the corner downhill */
     b5=q('block','R'),ch=[S[0]-b5[0],S[1]-b5[1]],cl=Math.hypot(...ch),screen5=[[(b5[0]+S[0])/2+ch[1]/cl,(b5[1]+S[1])/2-ch[0]/cl],S], /* direct from the block with a 1 ft bow, so 5 arrives a little squarer to X1; the screen's angle (back) is set from X1, not from the approach */
     roll=[S,B.rollOpen,B.roll5,...B.rollOn]; /* one roll for every outcome: open toward the basket, down just outside the left lane line, then angle to the rim */
+  const K0=[off[0]+d[0]*5.6-n[0]*.5,off[1]+d[1]*5.6-n[1]*.5],K=[K0[0]+(B.end[0]-K0[0])*.35,K0[1]+(B.end[1]-K0[1])*.35],ki=drive.reduce((b,p,i)=>Math.hypot(p[0]-K[0],p[1]-K[1])<Math.hypot(drive[b][0]-K[0],drive[b][1]-K[1])?i:b,0),
+    turn=drive.slice(1,ki+1), /* the drive through the corner turn and the first downhill steps (where live play begins in High Ball Screen) */
+    g={P1,start,X1,d,u,S,setup,drive,turn,screen5,roll,hw};
+  if(side!=='R')return g;const m=v=>Array.isArray(v[0])?v.map(m):[-v[0],v[1]];
+  return {...g,P1:m(P1),start:Object.fromEntries(Object.entries(start).map(([k,v])=>[k,m(v)])),X1:m(X1),d:m(d),u:m(u),S:m(S),setup:m(setup),drive:m(drive),turn:m(turn),screen5:m(screen5),roll:m(roll),hw:m(hw)}}
+function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.width*45.4/52*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const B=NB_BS,{start,u,S,drive,screen5,hw}=nbBallScreenGeom('L');
   const pv=[],gh=[],mv=[];let pos=start,defs=null,focus=1;
   if(kind==='main'){pv.push({p:5,kind:'screen',path:screen5,back:u,label:'Ball screen',dx:-1.6,dy:-3.4},{p:1,kind:'dribble',path:drive})}
   else{const base={1:B.end,2:start[2],3:start[3],4:start[4],5:B.roll5};defs={1:B.x1,2:B.x2c,3:B.x3,4:B.x4,5:B.x5};focus=5;
@@ -5017,6 +5028,19 @@ function nbBallScreenDraw(cv,kind){const r=cv.getBoundingClientRect();if(!r.widt
   const c=compile({id:'nb-bs',name:'',defense:'man',court:'hs',ball:1,start:pos,phases:[{dur:1,moves:[],...(defs?{defs}:{})}]}),T=defs?1:0;
   const extra=x=>{gh.forEach(([p,df,n])=>nbGhost(x,p,df,n));mv.forEach(([a,b,df,via])=>nbMoveLine(x,a,b,df,via));if(kind==='main')noteText(x,'Attack the middle',B.end[0]-1,B.end[1]+2.8,'off')}; /* drawPotBall draws no labels */
   fdnCourt(cv,()=>{if(kind!=='main')VIS.note.size=1.9; /* the small courts: larger labels (fdnCourt restores the size) */draw(cv,c,T,{def:true,paths:false,focus,preview:pv,extra})})}
+/* High Ball Screen (7th West, Actions & Live Play, coach brief 2026-12-20): one action, two options on one card, 4-on-4 Live (1, 2, 4, 5) and 5-on-5
+   Live (adds 3 on the registry right wing). Alignment, screen, setup and drive all come from nbBallScreenGeom, the same geometry as Creating Advantages
+   With Ball Screens, so 3 changes nothing about the initiation. 5 comes from the block and sets the screen; 1 sets up X1, comes off tight and attacks the
+   middle with the right hand; live play starts as 1 turns the corner (the shared drive stops there). Nothing after that is scripted, not the roll or the
+   pop. Offense only, like the other actions. side 'R' mirrors it. 7th West only: no Drill Library record yet (roadmap). */
+const HBS_ID='nb7w-high-ball-screen';
+function hbsPlay(n,side){const g=nbBallScreenGeom(side),five=n===5,st={...g.start};if(!five)st[3]=[-30,40];
+  return {id:'nb-hbs-'+n,name:'High Ball Screen',showDefense:false,bar:true,ball:1,start:st,marks:five?{}:{3:{kind:'none'}},
+    phases:[{dur:1.6,note:'5 comes up from the right block and sets a high ball screen on 1’s defender. 1 sets up the defender with a step away.'+(five?' 3 and 4 can start weak-side movement now, as the screen develops, rather than waiting for it to finish.':''),
+        moves:[{p:5,t:'screen',path:g.screen5,back:g.u},{p:1,t:'dribble',delay:.55,path:[g.setup]}]},
+      {dur:1.2,note:'1 comes off the screen tight, shoulder to shoulder, and attacks the middle with the right hand.',moves:[{p:1,t:'dribble',path:g.turn}]},
+      {dur:1.6,note:'Live '+n+'-on-'+n+' from here, as 1 turns the corner: read the defense and respond. Roll or pop, lift, screen away, cut, keep the floor spaced, pass or finish. Nothing after this is scripted.'}]}}
+function hbsCard(){const p4=hbsPlay(4),p5=hbsPlay(5);p4.opts=[['4-on-4 Live',p4],['5-on-5 Live',p5]];return p4}
 RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k=>k.startsWith('nb7-')).forEach(k=>{OAC[k].playing=false;cancelAnimationFrame(OAC[k].raf);delete OAC[k]});
   head(pg,'Team development','Noblesville 7th West');
   {const pr=cel('div','nbPri');NB7W.priorities.forEach(([t,d])=>{const a=cel('div','nbPriItem'),h=cel('h2');h.append(t.slice(0,-1),cel('span',null,'.'));a.append(h,cel('p',null,d));pr.append(a)});pg.append(pr)}
@@ -5033,8 +5057,9 @@ RENDER.noblesville=()=>{const pg=$('#noblesvilleView');Object.keys(OAC).filter(k
     s.append(g,q,pr,cel('h2','nbSub',B.title),bs,nt,tk)}
   /* 3. Take It to the Court: Help Defender Reads' court cards, from the same list (hdrCourt) */
   {const s=sec('nbC','02',NB7W.court),{plays,groups}=hdrCourt();let n=0;
+    {const A=groups.find(([gn])=>gn==='Actions & Live Play');if(A){plays[HBS_ID]=hbsCard();A[1]=[...A[1],{id:HBS_ID,name:'High Ball Screen',local:true,sub:'A high ball screen that initiates live 4-on-4 or 5-on-5 play, creating opportunities to develop ball-screen reads, purposeful off-ball movement and collective offensive spacing.'}]}} /* 7th West only */
     groups.forEach(([gn,ds])=>{const gp=cel('div','nbGrp'),gh=cel('div','nbGrpH'),g=cel('div','oaGrid');gh.append(cel('h3',null,(NB7W.court.titles||{})[gn]||gn),cel('p',null,NB7W.court.groups[gn]||''));gp.append(gh,g);s.append(gp);
-    ds.forEach(d=>{const i=n++,P=plays[d.id],c=oaCard(['nb7-'+i,d.name,d.sub],i,{play:P,copy:true,actions:PRACTICE_ON?[['Explore drill →',()=>{ciqGo('drills');dlShow(d.id)}],['Add to practice',()=>plFromLibrary([d.id])]]:undefined});if(!c)return;
+    ds.forEach(d=>{const i=n++,P=plays[d.id],c=oaCard(['nb7-'+i,d.name,d.sub],i,{play:P,copy:true,actions:PRACTICE_ON&&!d.local?[['Explore drill →',()=>{ciqGo('drills');dlShow(d.id)}],['Add to practice',()=>plFromLibrary([d.id])]]:undefined});if(!c)return;
       c.querySelector('.mono').remove(); /* no drill numbering here */
       {const f=c.querySelector('.oaAct');if(f){c.querySelector('.oaBar').append(...f.children);f.remove()}}g.append(c)})})}
   /* 4. Additional Learning Resources (coach brief 2026-12-20): the Foundations lessons and Help Defender Reads as compact links in two columns, below the
@@ -5374,7 +5399,9 @@ function oaCard([id,title,purpose],n,o={}){const p=o.play||allPlays().find(x=>x.
   s.go=btn('Play',()=>{if(s.playing)return oaPause(s);if(s.T>=oaStop(s)-1e-6&&!s.f.pending)s.T=0;oaRun(s)},'oaGo');s.re=btn('Restart',()=>{oaPause(s);s.ch=[];oaCompile(s);s.T=0;oaDraw(s);oaUi(s)},'oaRe');
   bar.append(s.go,s.re);if(o.copy)bar.append(animCopyBtn(()=>({name:title,play:{...s.p,phases:s.f.phases},c:s.c})));const pp=cel('p','oaP',purpose);a.append(cel('span','mono',String(n+1).padStart(2,'0')),cel('h2',null,title),pp,cv,bar,note,rows);
   /* 4-on-4 Live (coach brief 2026-12-18): the same action with a fourth offensive player spaced on the weak side, then live play. Toggles the card's play; the description gives way to the coaching note */
-  {const alt=p.live4?p.live4():LIVE4[p.id]&&live4Play(p);if(alt){s.lv=btn('4-on-4 Live',()=>{const on=s.p===p;oaPause(s);s.p=on?alt:p;s.ch=[];oaCompile(s);s.T=0;oaDraw(s);oaUi(s);s.lv.setAttribute('aria-pressed',String(on));pp.textContent='';if(on)pp.append(cel('b',null,'4-on-4 Live. '),LIVE4_NOTE);else pp.textContent=purpose},'oaLv');s.lv.setAttribute('aria-pressed','false');s.re.before(s.lv)}}
+  /* options (High Ball Screen): one button per version, one pressed; the first is the card's play */
+  if(p.opts){const bs=p.opts.map(([l,pl],i)=>{const b=btn(l,()=>{oaPause(s);s.p=pl;s.ch=[];oaCompile(s);s.T=0;oaDraw(s);oaUi(s);bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))},'oaLv');b.setAttribute('aria-pressed',String(!i));s.re.before(b);return b})}
+  else{const alt=p.live4?p.live4():LIVE4[p.id]&&live4Play(p);if(alt){s.lv=btn('4-on-4 Live',()=>{const on=s.p===p;oaPause(s);s.p=on?alt:p;s.ch=[];oaCompile(s);s.T=0;oaDraw(s);oaUi(s);s.lv.setAttribute('aria-pressed',String(on));pp.textContent='';if(on)pp.append(cel('b',null,'4-on-4 Live. '),LIVE4_NOTE);else pp.textContent=purpose},'oaLv');s.lv.setAttribute('aria-pressed','false');s.re.before(s.lv)}}
   if(o.actions){const f=cel('div','oaAct');o.actions.forEach(([l,fn,c])=>f.append(btn(l,fn,c||'v2Link')));a.append(f)}return a}
 /* columns for n cards: as many as fit (up to 3, or 4 on wide screens), avoiding a single card on the last row */
 function oaBalance(g){const w=g.clientWidth||g.parentElement.clientWidth,gap=parseFloat(getComputedStyle(g).columnGap)||30,fit=Math.max(1,Math.floor((w+gap)/(240+gap))),n=g.children.length;

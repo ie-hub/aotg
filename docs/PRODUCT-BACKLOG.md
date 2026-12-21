@@ -256,6 +256,11 @@ The single source of truth is `AOTG_COURT` (see Development Standard §4). Incon
   - **Outcomes:** these are teaching moments with explicitly authored example defense (`NB_BS`): X1 trails, X5 steps up to contain, X4 helps on the roller, and X2 tags. They use the new original/current marker convention.
   - **Replaced:** Pistol mirroring is no longer used for this action.
   - **Not yet shared:** the convention helpers (`nbGhost`, `nbMoveLine`) are local to 7th West. Promote them to shared drawing when another diagram adopts the convention.
+- **High Ball Screen (added 2026-12-20, 7th West only):**
+  - not yet in the Drill Library or practice plans; a library record (Explore drill, Add to practice) needs coach approval;
+  - offense only, like the other actions;
+  - the mirrored version (`hbsPlay(n,'R')`) exists but is not shown;
+  - the other actions have no 5-on-5 animations, per the coach.
 - **Shared movement utility work (from the 2026-12-20 path pass):**
   - a path builder that takes few meaningful waypoints, supports a sharp setup or plant followed by a smooth curve, and never overshoots;
   - potential dribbles (`drawPotBall`) that take labels and smooth curves, which they currently do not;

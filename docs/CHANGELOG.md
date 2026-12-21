@@ -4,6 +4,23 @@ One consolidated history. Record future changes here, newest first, with the dat
 
 ---
 
+## 2026-12-20 — Noblesville 7th West: High Ball Screen activity, Actions & Live Play description
+
+- **New activity, High Ball Screen,** in Actions & Live Play beside Zoom, Pistol and High Entry (7th West only).
+  - One card with two options, 4-on-4 Live (the default) and 5-on-5 Live. There is no 3-on-0 option.
+  - 4-on-4: 1 between the left high wing and the wide slot, 2 left corner, 4 right corner, 5 right block. 5-on-5 adds 3 at the registry right wing.
+  - Both versions use one action definition (`hbsPlay`): 5 comes from the block and sets the high ball screen, 1 sets up the defender, comes off tight and attacks the middle with the right hand.
+  - Live play starts as 1 turns the corner. Nothing after that is scripted. In 5-on-5 the note says 3 and 4 can start weak-side movement as the screen develops.
+  - The description is the coach's copy.
+- **One ball-screen geometry (`nbBallScreenGeom`):** Creating Advantages With Ball Screens and High Ball Screen both read the alignment, screen, setup, drive and roll from it. It can mirror to the right side. The Creating Advantages diagrams are pixel-identical to before.
+- **Actions & Live Play description:** now "Start an action, then read the defense and respond together. Each action can also be used to initiate 5-on-5 play, with additional emphasis on spacing, weak-side awareness and purposeful movement." The individual cards are unchanged, and there are no new 5-on-5 animations for the existing actions.
+- **Layout:** both 7th West activity groups show four across on wide screens, two across below about 1120 px and one on phones. The card buttons wrap when they need to.
+- **Validated:**
+  - both versions at the action and the live point, at 1440 px and 1000 px;
+  - the option buttons switch the play;
+  - the mirrored version compiles;
+  - no console errors.
+
 ## 2026-12-20 — Noblesville 7th West: ball-screen movement geometry (coach review)
 
 The movement paths in Creating Advantages With Ball Screens only. Spacing, defense, windows, markers and layout are unchanged.
